@@ -172,7 +172,11 @@ h1,h2,h3{ margin:0; font-weight:300; letter-spacing:-.02em; line-height:1.02; }
   width:220px; height:220px; border-radius:50%;
   transform:translate3d(850px,430px,0);
   border:1px solid rgba(var(--cyan-rgb),.42);
-  background:radial-gradient(60% 60% at 50% 40%, rgba(var(--cyan-rgb),.16), rgba(var(--cyan-rgb),.03) 70%);
+  /* The final var(--bg) layer makes the disc opaque. Without it the tint is
+     only 16% alpha, so the pathways and particles behind the hub showed
+     straight through it and crossed the label. */
+  background:radial-gradient(60% 60% at 50% 40%, rgba(var(--cyan-rgb),.16), rgba(var(--cyan-rgb),.03) 70%),
+             var(--bg);
   box-shadow:0 0 0 1px rgba(var(--cyan-rgb),.08) inset, 0 24px 90px -30px rgba(var(--cyan-rgb),.55);
   opacity:0; pointer-events:none;
   display:grid; place-items:center; overflow:hidden;
@@ -212,7 +216,10 @@ h1,h2,h3{ margin:0; font-weight:300; letter-spacing:-.02em; line-height:1.02; }
 .actor{
   position:absolute; left:0; top:0; width:196px; height:128px;
   border-radius:14px; overflow:hidden; opacity:0; pointer-events:none;
-  background:linear-gradient(180deg, rgba(var(--bg-2-rgb),.92), rgba(var(--ink-2-rgb),.11));
+  /* Opaque base, as on #hub: these panels sit over the pathway layer and must
+     occlude it rather than letting lines run across their faces. */
+  background:linear-gradient(180deg, rgba(var(--bg-2-rgb),.92), rgba(var(--ink-2-rgb),.11)),
+             var(--bg);
   border:1px solid rgba(var(--ink-2-rgb),.22);
   transition:transform var(--t-morph) var(--ease-morph),
              width var(--t-morph) var(--ease-morph),
