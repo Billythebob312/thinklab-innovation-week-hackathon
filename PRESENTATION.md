@@ -63,21 +63,31 @@ homogenisation, or any reduction in human creativity, as an established conseque
 | 04 | The research question | 01 | 4 |
 | 05 | One prompt, six AI systems | 02 Findings and Literature | 5 |
 | 06 | Comparative response analysis | 02 | 3 |
-| 07 | Identification of patterns — **awaiting figure** | 02 | 2 |
-| 08 | Quantitative findings — **awaiting figure** | 02 | 2 |
+| 07 | Identification of patterns — source figure | 02 | 3 |
+| 08 | Quantitative findings — source figure | 02 | 3 |
 | 09 | Literature review (light editorial) | 02 | 8 |
 | 10 | Interpretation of findings | 02 | 5 |
 
-### Slides 07 and 08 are held blank
+### Slides 07 and 08 present the source figures
 
-Both slides show their heading and a labelled **"Figure to be supplied"** placeholder. The
-classification matrix and the convergence chart are built and working — they are switched off, not
-removed — because the source figure has not been provided yet, and the deck does not display
-analysis it has not been given.
+Both slides show the team's own figure at left with reading notes at right, building in three
+steps: heading, figure, notes. The figures are embedded as base64 `data:` URIs, so the deck remains
+a single self-contained file that works offline and survives **Export HTML**. The originals are
+kept unmodified in `figures/`, with their provenance and constraints in `figures/README.md`.
 
-To bring them back, open **Theme & display** in editing mode and turn on *Classification matrix
-(07)* and *Convergence chart (08)*. Each slide returns to its full build (9 and 3 steps) with the
-matrix, the morph into the bar chart and the headline statistics intact.
+| Slide | Figure | Shows |
+|---|---|---|
+| 07 | `figure-1-style-vectors.webp` | Each system's stylistic pattern as one arrow, plus the matrix of relationships between those patterns |
+| 08 | `figure-2-answer-graph.webp` | The 78 answers as a similarity graph, plus each group's single-system share |
+
+The deck's own classification matrix and convergence chart are built and working — switched off,
+not removed. Open **Theme & display** in editing mode and turn on *Classification matrix (07)* or
+*Convergence chart (08)* to replace the figure with the deck's live visualisation, which returns to
+its full build with the matrix, the morph into the bar chart and the headline statistics intact.
+
+Both slides carry an integrity note stating that the figures measure **style, not content**, and
+slide 08's records that answers grouping by author indicates consistency *within* a system rather
+than convergence *between* systems.
 
 Target speaking duration for these two sections: **3–5 minutes**.
 Suggested per-slide durations are in the presenter notes (`N`).

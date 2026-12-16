@@ -92,19 +92,35 @@ model id, for any save older than schema version 3; all edited content in such a
 
 ---
 
-## Open question before these drive slides 07 and 08
+## Study scope — resolved
 
-**The figures cover more than one prompt.** Slide 05 currently describes a single prompt issued
-to six systems. These figures describe 78 answers, and figure 1 is explicitly centred on "what each
-question demands" — wording that implies several questions. The experimental design on slide 05
-will need revising to match whatever the figures actually cover, or the figures' scope will need
-stating separately.
+The team confirmed **one prompt only**. The 78 answers are therefore repeated trials of that single
+prompt across the six systems, and the figures' "each question" wording is generic pipeline
+language rather than evidence of several prompts. Slide 05's "Identical prompt" stands unchanged.
+
+The **number of repetitions per system is still open**: the figures state 78 answers in total but
+give no per-system breakdown, so slide 05's *Number of repetitions* remains an editable placeholder
+rather than an assumed 13.
+
+Both figures are now shown on slides 07 and 08, embedded as base64 `data:` URIs so the deck stays
+self-contained. The files here remain the unmodified originals.
+
+---
+
+## Superseded note — the multi-prompt reading
+
+Kept for the record. **The figures appeared to cover more than one prompt.** Figure 1 is centred on
+"what each question demands", and one of its style measures is labelled "what the question itself
+calls for" — wording that reads as several questions. The team has since confirmed a single prompt,
+so this reading is withdrawn; the phrasing reflects an analysis pipeline written to generalise over
+questions and applied here to one.
 
 ---
 
 ## A reading worth testing
 
-Offered as interpretation, not as a finding, and not yet asserted anywhere in the deck.
+Offered as interpretation, not as a finding. A condensed form of the final paragraph now appears as
+slide 08's integrity note.
 
 Six of the nine groups are at or above 71% one AI, and C6 is wholly one AI. Because the grouping
 was blind to authorship, answers sorting themselves by author means the systems are **stylistically
