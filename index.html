@@ -604,6 +604,231 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
 .finalq .hl{ color:var(--lime); font-style:normal; font-family:var(--sans); font-weight:300; }
 #s10 .continues{ right:150px; top:132px; text-align:right; }
 
+/* ····· 11 · Proposed direction — a live interface prototype ·············· */
+/* The device is the #hub actor, placed from GEO.phone, so nothing here positions
+   it. These rules lay out only the slide's own text, to the right of the
+   device's column (x 167–493). */
+#s11 .kicker{ left:150px; top:132px; }
+#s11 .slide-title{ left:150px; top:176px; width:1150px; font-size:48px; }
+#s11 .livehint{ left:150px; top:976px; width:360px; text-align:center;
+  font-family:var(--mono); font-size:12px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--cyan); }
+#s11 .qbar{ left:560px; top:310px; width:1210px; }
+#s11 .twocol{ left:560px; top:416px; width:1210px;
+  display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+#s11 .caveat{ left:560px; top:762px; width:1210px;
+  font-size:17px; line-height:1.55; color:var(--ink-3);
+  border-top:1px solid rgba(var(--ink-2-rgb),.2); padding-top:18px; }
+#s11 .caveat b{ color:var(--ink-2); font-weight:600; }
+
+.qbar .ql{ font-family:var(--mono); font-size:13px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:12px; }
+.qbar .qq{ font-family:var(--serif); font-size:32px; font-style:italic; color:var(--ink); }
+
+.tcard{
+  border:1px solid rgba(var(--ink-2-rgb),.22); border-left:3px solid var(--a,var(--cyan));
+  border-radius:10px; background:var(--surface); padding:20px 24px 22px;
+}
+.tcard header{ display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+.tcard .tav{ width:38px; height:38px; flex:none; border-radius:50%; background:var(--a);
+  color:#FFFFFF; display:grid; place-items:center;
+  font-family:var(--mono); font-size:13px; letter-spacing:.04em; }
+.tcard header b{ display:block; font-size:20px; font-weight:600; color:var(--ink); }
+.tcard header i{ display:block; font-family:var(--mono); font-style:normal; font-size:11px;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); margin-top:4px; }
+.tcard p{ margin:0 0 11px; font-size:18px; line-height:1.5; color:var(--ink-2); }
+.tcard p:last-child{ margin-bottom:0; }
+.tcard:first-child{ --a:var(--cyan); }
+.tcard:last-child{ --a:var(--cambridge); }
+
+/* ····· The device: #hub wearing its box and app faces ····· */
+#hub.phone{
+  /* Flat and opaque — the shared-system tint would read as a screen glow. */
+  background:var(--bg);
+  border:1px solid rgba(var(--ink-2-rgb),.3);
+  box-shadow:0 0 0 8px rgba(var(--ink-2-rgb),.09),
+             0 44px 92px -44px rgba(var(--paper-ink-rgb),.55);
+}
+#hub.boxstage{
+  background:var(--bg);
+  border:1px solid rgba(var(--ink-2-rgb),.3);
+  box-shadow:0 26px 60px -34px rgba(var(--paper-ink-rgb),.5);
+}
+/* #morph is pointer-events:none so the deck's own click-to-advance keeps
+   working everywhere else; the device opts back in. */
+#hub.boxstage, #hub.phone{ pointer-events:auto; }
+#hub.boxstage{ cursor:pointer; }
+#hub.boxstage:hover{ border-color:rgba(var(--cyan-rgb),.65); }
+
+.mk{ display:grid; grid-template-columns:repeat(2,13px); gap:3px; }
+.mk i{ display:block; width:13px; height:13px; border-radius:3px; }
+.mk i:nth-child(1){ background:var(--cyan); }
+.mk i:nth-child(2){ background:var(--cambridge); }
+.mk i:nth-child(3){ background:var(--lime); }
+.mk i:nth-child(4){ background:#7A3F9E; }
+
+.face-box{
+  padding:0 26px; display:grid !important;
+  grid-template-columns:1fr auto 1fr; align-items:center; gap:16px;
+}
+.bx-brand{ justify-self:start; display:flex; align-items:center; gap:10px;
+  font-size:21px; font-weight:600; color:var(--ink); }
+.bx-start{ justify-self:center; font-size:26px; font-weight:300; color:var(--cyan); }
+.bx-end{ justify-self:end; font-size:24px; color:var(--ink-3); }
+
+.face-app{ padding:0; display:block; text-align:left; }
+.ap-bar{ position:absolute; left:0; top:0; right:0; height:30px;
+  display:flex; align-items:center; justify-content:space-between; padding:0 17px;
+  font-family:var(--mono); font-size:10px; color:var(--ink-3); }
+.ap-sig{ display:flex; gap:2px; align-items:flex-end; }
+.ap-sig i{ display:block; width:3px; background:var(--ink-3); border-radius:1px; }
+.ap-sig i:nth-child(1){ height:4px } .ap-sig i:nth-child(2){ height:7px }
+.ap-sig i:nth-child(3){ height:10px }
+.ap-body{ position:absolute; left:0; right:0; top:30px; bottom:0; overflow:hidden; }
+.ap-screen{ position:absolute; inset:0; display:none; flex-direction:column; }
+.ap-screen.on{ display:flex; }
+/* Scrollable, because a teacher's full answer is longer than the screen and
+   clipping it would hide the very thing the slide is demonstrating. */
+.ap-scroll{ flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain;
+  padding:0 16px; scrollbar-width:thin; }
+.ap-scroll::-webkit-scrollbar{ width:4px; }
+.ap-scroll::-webkit-scrollbar-thumb{ background:rgba(var(--ink-2-rgb),.3); border-radius:2px; }
+
+/* Grows from the icon out to the whole screen. Geometry, not transform:
+   transform and opacity are compositor-driven and freeze in a background tab,
+   while width and height keep running on the main thread. */
+.ap-open{ position:absolute; z-index:9; display:none; place-items:center;
+  background:var(--bg); overflow:hidden;
+  box-shadow:0 18px 50px -24px rgba(var(--paper-ink-rgb),.5);
+  transition:opacity 240ms var(--ease-out); }
+.ap-open.on{ display:grid; }
+.ap-open.fade{ opacity:0; }
+
+/* Home screen and the pan onto the app */
+.ap-home{ flex:1; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:26px; }
+.ap-wall{ display:grid; grid-template-columns:repeat(3,56px); gap:22px 26px;
+  justify-content:center;
+  transform:scale(1); transition:transform var(--t-morph) var(--ease-morph); }
+.ap-home.panned .ap-wall{ transform:scale(1.5); }
+.ap-tile{ width:56px; height:56px; border-radius:14px; background:var(--surface-2);
+  border:1px solid rgba(var(--ink-2-rgb),.18); display:block;
+  opacity:.5; transition:opacity var(--t-el) var(--ease-out); }
+.ap-home.panned .ap-tile{ opacity:.16; }
+.ap-icon{ appearance:none; border:none; background:none; padding:0; cursor:pointer;
+  width:56px; display:grid; justify-items:center; gap:6px; }
+.ap-icon .sq{ width:56px; height:56px; border-radius:14px; background:var(--bg);
+  border:1px solid rgba(var(--ink-2-rgb),.2); display:grid; place-items:center;
+  box-shadow:0 10px 24px -14px rgba(var(--paper-ink-rgb),.6); }
+.ap-icon .lb{ font-size:8px; font-weight:600; color:var(--ink-2);
+  opacity:0; transition:opacity var(--t-el) var(--ease-out) 240ms; }
+.ap-home.panned .ap-icon .lb{ opacity:1; }
+.ap-hint{ font-size:11px; color:var(--ink-3);
+  opacity:0; transition:opacity var(--t-el) var(--ease-out) 420ms; }
+.ap-home.panned .ap-hint{ opacity:1; }
+
+/* App chrome shared by the inner screens */
+.ap-top{ flex:none; display:flex; align-items:center; gap:10px;
+  padding:8px 16px 11px; border-bottom:1px solid rgba(var(--ink-2-rgb),.16); }
+.ap-back{ appearance:none; border:none; background:none; cursor:pointer; padding:2px 4px;
+  color:var(--cyan); font-size:19px; line-height:1; font-family:var(--sans); }
+.ap-top .t{ font-size:13px; font-weight:600; color:var(--ink); }
+.ap-top .s{ font-size:10px; color:var(--ink-3); margin-top:1px; }
+.ap-lbl{ font-family:var(--mono); font-size:8.5px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--ink-3); margin:14px 0 8px; }
+
+/* Institution picker */
+.ap-search{ width:100%; box-sizing:border-box; font-family:var(--sans); font-size:12px;
+  padding:9px 11px; margin-top:14px; border:1px solid rgba(var(--ink-2-rgb),.22);
+  border-radius:9px; background:var(--surface-2); color:var(--ink); }
+.ap-row{ appearance:none; cursor:pointer; text-align:left; font-family:var(--sans);
+  width:100%; display:flex; align-items:center; gap:10px; padding:9px 10px; margin-bottom:7px;
+  border:1px solid rgba(var(--ink-2-rgb),.18); border-radius:10px; background:var(--surface); }
+.ap-row:hover{ border-color:rgba(var(--cyan-rgb),.6); background:var(--surface-2); }
+.ap-crest{ width:30px; height:30px; flex:none; border-radius:8px; background:var(--a);
+  color:#FFFFFF; display:grid; place-items:center; font-size:10px; font-weight:700; }
+.ap-row .n{ display:block; font-size:12px; font-weight:600; color:var(--ink); }
+.ap-row .m{ display:block; font-size:10px; color:var(--ink-3); margin-top:1px; }
+.ap-row .cv{ margin-left:auto; color:var(--ink-3); font-size:15px; }
+.ap-note{ font-size:9.5px; line-height:1.5; color:var(--ink-3); margin:14px 0 0; }
+
+/* Sign in */
+.ap-signin{ flex:1; display:flex; flex-direction:column; padding:26px 4px 16px; }
+.ap-brand{ display:flex; align-items:center; gap:9px; font-size:17px; font-weight:600;
+  color:var(--ink); margin-bottom:20px; }
+.ap-h{ font-size:17px; font-weight:600; color:var(--ink); }
+.ap-sub{ font-size:11px; color:var(--ink-3); margin:4px 0 2px; }
+.ap-link{ appearance:none; background:none; border:none; cursor:pointer; padding:0;
+  font-family:var(--sans); font-size:10.5px; color:var(--cyan);
+  text-decoration:underline; margin:0 0 16px; align-self:flex-start; }
+.ap-field{ margin-bottom:11px; }
+.ap-field label{ display:block; font-family:var(--mono); font-size:8px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:4px; }
+.ap-field .v{ font-size:12px; color:var(--ink); padding:8px 10px;
+  border:1px solid rgba(var(--ink-2-rgb),.22); border-radius:8px; background:var(--surface-2); }
+.ap-btn{ appearance:none; border:none; cursor:pointer; font-family:var(--sans);
+  width:100%; padding:10px; border-radius:9px; background:var(--cyan); color:#FFFFFF;
+  font-size:13px; font-weight:600; margin-top:6px; }
+.ap-foot{ margin-top:auto; font-size:9.5px; color:var(--ink-3); text-align:center; }
+
+/* Classes */
+.ap-clbar{ flex:none; display:flex; align-items:center; justify-content:space-between;
+  gap:10px; padding:7px 16px 9px; border-bottom:1px solid rgba(var(--ink-2-rgb),.16);
+  font-size:10px; color:var(--ink-3); }
+.ap-clbar .ap-link{ margin:0; }
+.ap-hi{ margin-top:14px; }
+.ap-hi b{ display:block; font-size:17px; font-weight:600; color:var(--ink); }
+.ap-hi span{ display:block; font-size:10px; color:var(--ink-3); margin-top:3px; }
+.ap-card{ appearance:none; cursor:pointer; text-align:left; font-family:var(--sans);
+  width:100%; display:flex; gap:10px; align-items:center; padding:9px 10px; margin-bottom:7px;
+  border:1px solid rgba(var(--ink-2-rgb),.18); border-left:3px solid var(--a);
+  border-radius:9px; background:var(--surface-2); }
+.ap-card:hover{ background:var(--bg); border-color:rgba(var(--cyan-rgb),.5);
+  border-left-color:var(--a); }
+.ap-av{ width:28px; height:28px; flex:none; border-radius:8px; background:var(--a);
+  color:#FFFFFF; display:grid; place-items:center; font-family:var(--mono); font-size:9px; }
+.ap-card .n{ display:block; font-size:12px; font-weight:600; color:var(--ink); }
+.ap-card .w{ display:block; font-size:9.5px; color:var(--ink-2); }
+.ap-card .p{ display:block; font-family:var(--mono); font-size:7px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-3); margin-top:3px; }
+
+/* Teacher profile */
+.ap-tp{ padding-top:14px; }
+.ap-tphead{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.ap-tphead .n{ font-size:14px; font-weight:600; color:var(--ink); }
+.ap-tphead .r{ font-size:10px; color:var(--ink-3); margin-top:1px; }
+.ap-box{ border:1px solid rgba(var(--ink-2-rgb),.18); border-radius:10px;
+  background:var(--surface-2); padding:11px 12px; }
+.ap-box h4{ margin:0 0 8px; font-family:var(--mono); font-size:8px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--ink-3); font-weight:400; }
+.ap-meth{ list-style:none; margin:0; padding:0; }
+.ap-meth li{ display:flex; gap:8px; font-size:10.5px; line-height:1.45;
+  color:var(--ink-2); margin-bottom:7px; }
+.ap-meth .i{ font-family:var(--mono); font-size:8px; color:var(--a); flex:none; padding-top:1px; }
+.ap-src{ font-size:9px; line-height:1.5; color:var(--ink-3); margin:9px 0 0; }
+.ap-chip{ appearance:none; cursor:pointer; text-align:left; font-family:var(--sans);
+  width:100%; font-size:10.5px; line-height:1.4; color:var(--ink);
+  padding:8px 10px; margin-bottom:6px; border-radius:8px;
+  border:1px solid rgba(var(--cyan-rgb),.4); background:var(--bg); }
+.ap-chip:hover{ background:var(--surface-2); }
+
+/* Chat */
+.ap-thread{ padding:12px 0; }
+.ap-msg{ margin-bottom:10px; }
+.ap-msg .who{ display:flex; align-items:center; gap:5px; font-family:var(--mono);
+  font-size:7.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--a); margin-bottom:4px; }
+.ap-msg .who .d{ width:5px; height:5px; border-radius:50%; background:var(--a); }
+.ap-msg .b{ font-size:10.5px; line-height:1.5; color:var(--ink-2);
+  white-space:pre-wrap; padding:9px 11px; border-radius:10px;
+  background:var(--surface-2); border:1px solid rgba(var(--ink-2-rgb),.14); }
+.ap-msg.me .b{ background:var(--cyan); color:#FFFFFF; border-color:transparent;
+  margin-left:28px; }
+.ap-msg.ai .b{ border-left:2px solid var(--a); }
+.ap-scripted{ flex:none; font-family:var(--mono); font-size:7.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); text-align:center;
+  padding:7px 10px 9px; border-top:1px solid rgba(var(--ink-2-rgb),.16); }
+
 /* ── 06 · PRESENTATION CHROME ────────────────────────────────────────────── */
 #chrome .section-ind{
   position:absolute; left:150px; bottom:52px;
@@ -974,6 +1199,23 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
             <div class="pfoot">Historical research stimulus — reproduced exactly as issued</div>
           </div>
         </div>
+        <!-- Slide 11. The same persistent actor becomes the device: a box
+             carrying the name, then a working phone. Northvale and the other
+             schools, their staff and the pupil are invented for the prototype;
+             every reply is written to illustrate a teaching method and none is
+             produced by a model. The screens are built by the engine. -->
+        <div class="face face-box">
+          <span class="bx-brand"><span class="mk"><i></i><i></i><i></i><i></i></span><b>Mosaic</b></span>
+          <span class="bx-start">Start?</span>
+          <span class="bx-end" aria-hidden="true">›</span>
+        </div>
+        <div class="face face-app">
+          <div class="ap-open" id="ap-open" aria-hidden="true">
+            <span class="mk"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="ap-bar"><span>09:41</span><span class="ap-sig"><i></i><i></i><i></i></span></div>
+          <div class="ap-body" id="ap-body"></div>
+        </div>
       </div>
       <!-- .actor × 6 and .cell × 36 are generated by the engine -->
     </div>
@@ -1174,7 +1416,51 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
           <ul class="limits-body" id="limits-body"></ul>
         </div>
         <div class="finalq" data-step="4">If AI increasingly shapes the answers we <span class="hl">receive</span>, how might it shape the ideas we <span class="hl">conceive?</span></div>
-        <div class="continues kicker" data-step="5">Section 03 — Proposed solutions · in development</div>
+        <div class="continues kicker" data-step="5">Section 03 — Proposed direction</div>
+      </section>
+
+      <!-- ─── 11 · Proposed direction: a live interface prototype ───────── -->
+      <section class="slide" id="s11" data-slide="11">
+        <div class="kicker" data-step="1">Section 03 · Proposed direction</div>
+        <h2 class="slide-title" data-step="1" style="--i:1">What if the assistant inherited the
+          <em>teacher</em>, not the platform?</h2>
+
+        <div class="livehint" data-step="3">This device is live — tap it.</div>
+
+        <div class="qbar" data-step="4">
+          <div class="ql">One question, put to two Primary 5 mathematics assistants at the same school</div>
+          <div class="qq">“Why is 3/4 bigger than 2/3?”</div>
+        </div>
+
+        <div class="twocol">
+          <article class="tcard" data-step="4" style="--i:1">
+            <header>
+              <span class="tav" style="--a:var(--cyan)">MT</span>
+              <div><b>Ms Tan’s assistant</b><i>Concrete → pictorial → abstract</i></div>
+            </header>
+            <p>Draw two bars the same length. Shade 3 of 4, then 2 of 3. Which looks
+              longer? Decide before you read on.</p>
+            <p>Then cut both into twelfths — 9 against 8. The drawing and the numbers agree.</p>
+          </article>
+          <article class="tcard" data-step="4" style="--i:2">
+            <header>
+              <span class="tav" style="--a:var(--cambridge)">MJ</span>
+              <div><b>Mrs Jones’s assistant</b><i>Socratic · context first</i></div>
+            </header>
+            <p>You share a cake with three friends and eat 3 of the 4 slices. Then the
+              same cake with two friends, and 2 of the 3.</p>
+            <p>Which cake had the bigger slices? Tell me what you picture, and why,
+              before I show you how to check.</p>
+          </article>
+        </div>
+
+        <div class="caveat" data-step="5">
+          <b>Interface prototype — a design proposal, not a tested intervention.</b>
+          The school, its staff and its pupil are invented, and every reply is written to
+          illustrate a teaching method rather than produced by a model. Whether
+          teacher-matched assistants preserve divergent reasoning is an empirical question
+          this paper does not answer; it is put forward here to be tested.
+        </div>
       </section>
 
     </div>
@@ -1183,7 +1469,7 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
     <div id="chrome">
       <div class="section-ind"><span class="sn" id="sec-no">01</span> <span id="sec-name">Introduction</span></div>
       <div class="steps" id="step-dots"></div>
-      <div class="slide-no"><b id="cur-no">01</b> / <span id="tot-no">10</span></div>
+      <div class="slide-no"><b id="cur-no">01</b> / <span id="tot-no">11</span></div>
       <div id="progress"></div>
     </div>
   </div>
@@ -1377,7 +1663,11 @@ const GEO = {
   panels:{ x:[150,685,1220], y:[300,625], w:510, h:300,
            exp:{ x:330, y:252, w:1260, h:628 } },
   fan:   { y:860, x0:1150, step:108, size:92 },
-  chip:  { y:820, x0:560, step:200, w:186, h:34 }
+  chip:  { y:820, x0:560, step:200, w:186, h:34 },
+  /* Slide 11. Box and phone share a centre, so the box is seen becoming the
+     device. Both sit inside the 150px margin: the box spans x 150–510, the
+     phone x 167–493, and the slide's text column starts at x 560. */
+  phone: { cx:330, cy:635, w:325, h:650, boxW:360, boxH:132 }
 };
 const ringPoint = i => {
   const a = (-90 + i*60) * Math.PI/180;
@@ -1676,6 +1966,281 @@ function setFace(a, name){
 }
 function delay(el, ms){ el.style.transitionDelay = ms ? ms + 'ms' : ''; }
 
+/* ── 07b · SLIDE 11 · THE INTERFACE PROTOTYPE ────────────────────────────────
+   A small self-contained application living inside the #hub actor. Everything
+   here is invented for the prototype: the schools, the staff and the pupil do
+   not exist, and every reply is written to illustrate a documented teaching
+   method rather than produced by a model. Nothing in this block feeds the
+   deck's findings; it illustrates a proposal.
+
+   The content sits in code rather than in the editable seed because it is the
+   prototype's structure, not presentation copy. Changing a teacher or a reply
+   means editing this constant. */
+const PROTO = {
+  schools:[
+    { id:'northvale', name:'Northvale Primary School',  meta:'Northvale · 412 pupils', crest:'NV', a:'var(--cyan)' },
+    { id:'eastbrook', name:'Eastbrook Primary Academy', meta:'Eastbrook · 538 pupils', crest:'EB', a:'var(--cambridge)' },
+    { id:'aldate',    name:'St Aldate’s CE Primary', meta:'Oxford · 206 pupils',  crest:'SA', a:'#7A3F9E' },
+    { id:'rivermead', name:'Rivermead Primary School',  meta:'Rivermead · 377 pupils', crest:'RM', a:'var(--lime)' }
+  ],
+  classes:[
+    { id:'maths', subject:'Mathematics', code:'Primary 5B', teacher:'Ms Tan', initials:'MT',
+      a:'var(--cyan)', method:'Concrete → pictorial → abstract',
+      principles:['Something you can draw or hold comes before any symbol.',
+                  'The student decides what they think before the method checks it.',
+                  'Patterns are extended by the student; the rule is the conclusion.'],
+      source:'Built from Ms Tan’s lesson plans, worked examples and marking notes for Primary 5B, reviewed and approved by her each term.',
+      chips:[
+        { q:'Why is 3/4 bigger than 2/3?',
+          a:'Don’t compare the numbers yet. Draw them.\n\nTwo bars, exactly the same length.\n\nBar A: split into 4 equal parts. Shade 3 of them.\nBar B: split into 3 equal parts. Shade 2 of them.\n\nLook at the two shaded lengths. Which one is longer? Decide before you read on.\n\nNow make the parts match. Cut each of Bar A’s quarters into 3. Cut each of Bar B’s thirds into 4. Both bars now have 12 equal parts.\n\nBar A: 9 shaded out of 12.\nBar B: 8 shaded out of 12.\n\nThe drawing and the numbers agree. 9 twelfths is more than 8 twelfths, so 3/4 is more than 2/3.\n\nNow draw the same two bars for 5/6 and 7/9.' },
+        { q:'Why can’t I just add the tops and the bottoms?',
+          a:'Test it on a question you already know the answer to.\n\nHalf a pizza plus half a pizza. You know that makes one whole pizza.\n\nNow add it your way. Tops: 1 + 1 = 2. Bottoms: 2 + 2 = 4. That gives 2/4.\n\nDraw 2/4 of a pizza. That is half a pizza.\n\nSo your method says half, and you already know the answer is a whole one. The method broke on a question you could check.\n\nThat is why we make the bottoms match first. The bottom number tells you how big each piece is, and you cannot add pieces of different sizes.' }
+      ] },
+    { id:'science', subject:'Science', code:'Primary 5', teacher:'Dr Okafor', initials:'DO',
+      a:'#7A3F9E', method:'Phenomenon first',
+      principles:['Every topic opens with something observed, not something stated.',
+                  'The student says what they expect before any explanation.',
+                  'The explanation is introduced as a description of what was seen.'],
+      source:'Built from Dr Okafor’s practical plans and classroom demonstrations, reviewed and approved by him each term.',
+      chips:[
+        { q:'Does a heavy thing always fall faster than a light thing?',
+          a:'Let’s find out before we explain anything.\n\nGet a book and a sheet of paper. Hold them up at the same height and drop them together. Write down what you see.\n\nNow lay the sheet of paper flat on top of the book, so the book is underneath it. Drop them again. Write down what you see this time.\n\nBefore you read on: what was different between the two drops? One sentence, written down.\n\nIn the first drop the paper had air pushing up against it the whole way down. In the second, the book cleared the air out of the way for it.\n\nOnce the air stops mattering, the weight stops mattering too. Now try it with a flat sheet and a tightly crumpled one.' }
+      ] },
+    { id:'english', subject:'English', code:'Primary 5', teacher:'Ms Reyes', initials:'MR',
+      a:'var(--cambridge)', method:'Model, then compose',
+      principles:['A model sentence is taken apart before the student writes their own.',
+                  'Everything written is read aloud before it is judged.',
+                  'Redrafting is planned from the start, not given as a punishment.'],
+      source:'Built from Ms Reyes’s model texts, writing frames and feedback notes, reviewed and approved by her each term.',
+      chips:[
+        { q:'How do I make my story opening better?',
+          a:'Before we touch yours, let’s take someone else’s apart.\n\nHere is an opening: "The gate was open. It had never been open before."\n\nRead it out loud. Now tell me what the second sentence does that the first one doesn’t.\n\nIt makes an ordinary thing strange. A gate is not interesting. A gate being open when it never is, that is interesting.\n\nNow read your own opening out loud, exactly as you wrote it. Where did your voice slow down? Where did it speed up and lose you?\n\nRewrite only your second sentence, so that it makes your first sentence strange.' }
+      ] },
+    { id:'history', subject:'History', code:'Primary 5', teacher:'Mr Haddad', initials:'MH',
+      a:'var(--lime)', method:'Misconception first',
+      principles:['The common wrong answer is raised on purpose and taken seriously.',
+                  'The student explains why it is tempting before it is corrected.',
+                  'The right answer is built against the error, not instead of it.'],
+      source:'Built from Mr Haddad’s diagnostic questions and class discussion notes, reviewed and approved by him each term.',
+      chips:[
+        { q:'Did people in the past really only live to 40?',
+          a:'Almost everyone says yes, and I want to take that seriously before we change it.\n\nYou have probably read that life expectancy used to be about 40. That is a real number taken from real records, so believing it is not careless.\n\nSay this part first: why does that number make you picture a village with no old people in it?\n\nNow the part the number leaves out. It is an average, and it includes the very large number of babies and small children who died. A great many people who survived childhood went on to live into their sixties and seventies.\n\nSo the number is true and the picture is wrong. The mistake was not in the arithmetic. It was assuming an average describes a typical person.' }
+      ] }
+  ]
+};
+
+const proto = (() => {
+  const esc = s => String(s).replace(/[&<>"]/g, c =>
+    ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+  const byClass  = id => PROTO.classes.filter(c => c.id === id)[0];
+  const bySchool = id => PROTO.schools.filter(s => s.id === id)[0];
+  const ORDER = ['home','school','signin','classes','teacher','chat'];
+
+  let st = { screen:'home', cls:'maths', school:'northvale', chip:0, opened:false };
+  let timers = [], anim = null, built = false, panTimer = null;
+  const clearTimers = () => { timers.forEach(clearTimeout); timers = []; clearTimeout(panTimer); };
+
+  /* ····· Screens ····· */
+  function shell(){
+    $('#ap-body').innerHTML = ORDER.map(n =>
+      `<section class="ap-screen" id="ap-${n}"></section>`).join('');
+    $('#ap-home').innerHTML =
+      '<div class="ap-home" id="ap-homewrap"><div class="ap-wall">' +
+      Array(4).fill('<span class="ap-tile"></span>').join('') +
+      '<button class="ap-icon" id="ap-launch" aria-label="Open Mosaic">' +
+      '<span class="sq"><span class="mk"><i></i><i></i><i></i><i></i></span></span>' +
+      '<span class="lb">Mosaic</span></button>' +
+      Array(4).fill('<span class="ap-tile"></span>').join('') +
+      '</div><div class="ap-hint">Tap Mosaic to open it</div></div>';
+    built = true;
+  }
+
+  function drawSchool(filter){
+    const q = (filter || '').trim().toLowerCase();
+    const hits = PROTO.schools.filter(s =>
+      !q || s.name.toLowerCase().indexOf(q) > -1 || s.meta.toLowerCase().indexOf(q) > -1);
+    $('#ap-school').innerHTML =
+      '<div class="ap-top"><button class="ap-back" data-nav="home" aria-label="Back to the home screen">‹</button>' +
+      '<div><div class="t">Choose your institution</div><div class="s">Step 1 of 2</div></div></div>' +
+      '<div class="ap-scroll">' +
+      `<input class="ap-search" id="ap-q" placeholder="Search for your school" autocomplete="off" value="${esc(filter || '')}">` +
+      '<div class="ap-lbl">Schools using Mosaic</div>' +
+      (hits.length ? hits.map(s =>
+        `<button class="ap-row" data-school="${s.id}">` +
+        `<span class="ap-crest" style="--a:${s.a}">${esc(s.crest)}</span>` +
+        `<span><span class="n">${esc(s.name)}</span><span class="m">${esc(s.meta)}</span></span>` +
+        '<span class="cv">›</span></button>').join('')
+        : '<p class="ap-note">No school matches that name.</p>') +
+      '<p class="ap-note">Mockup. No directory is searched — the list is fixed, and every ' +
+      'school on it is invented for this demonstration.</p></div>';
+  }
+
+  function drawSignin(){
+    const s = bySchool(st.school);
+    $('#ap-signin').innerHTML =
+      '<div class="ap-scroll"><div class="ap-signin">' +
+      '<div class="ap-brand"><span class="mk"><i></i><i></i><i></i><i></i></span>Mosaic</div>' +
+      '<div class="ap-h">Sign in to your classes</div>' +
+      `<div class="ap-sub">${esc(s.name)} · student access</div>` +
+      '<button class="ap-link" data-nav="school">Not your school? Change</button>' +
+      '<div class="ap-field"><label>Student ID</label><div class="v">NV-P5B-0417</div></div>' +
+      '<div class="ap-field"><label>Password</label><div class="v">•••••••••</div></div>' +
+      '<button class="ap-btn" data-nav="classes">Sign in</button>' +
+      '<p class="ap-foot">Mockup screen. No credentials are checked, stored or sent.</p>' +
+      '</div></div>';
+  }
+
+  function drawClasses(){
+    const s = bySchool(st.school);
+    $('#ap-classes').innerHTML =
+      `<div class="ap-clbar"><span>${esc(s.name)}</span>` +
+      '<button class="ap-link" data-nav="signin">Sign out</button></div>' +
+      '<div class="ap-scroll"><div class="ap-hi"><b>Hello, Wei Lin</b>' +
+      '<span>Primary 5B · Spring term, week 6</span></div>' +
+      '<div class="ap-lbl">Your classes</div>' +
+      PROTO.classes.map(c =>
+        `<button class="ap-card" style="--a:${c.a}" data-class="${c.id}">` +
+        `<span class="ap-av" style="--a:${c.a}">${esc(c.initials)}</span>` +
+        `<span><span class="n">${esc(c.subject)}</span>` +
+        `<span class="w">${esc(c.teacher)} · ${esc(c.code)}</span>` +
+        `<span class="p">${esc(c.method)}</span></span></button>`).join('') +
+      '</div>';
+  }
+
+  function drawTeacher(){
+    const c = byClass(st.cls);
+    $('#ap-teacher').innerHTML =
+      '<div class="ap-top"><button class="ap-back" data-nav="classes" aria-label="Back to classes">‹</button>' +
+      `<div><div class="t">${esc(c.subject)}</div><div class="s">${esc(c.teacher)} · ${esc(c.code)}</div></div></div>` +
+      `<div class="ap-scroll" style="--a:${c.a}"><div class="ap-tp">` +
+      `<div class="ap-tphead"><span class="ap-av" style="--a:${c.a}">${esc(c.initials)}</span>` +
+      `<div><div class="n">${esc(c.teacher)}</div><div class="r">${esc(c.subject)} · ${esc(c.code)}</div></div></div>` +
+      '<div class="ap-box"><h4>How this assistant teaches</h4><ul class="ap-meth">' +
+      c.principles.map((p,i) => `<li><span class="i">0${i+1}</span><span>${esc(p)}</span></li>`).join('') +
+      `</ul><p class="ap-src">${esc(c.source)}</p></div>` +
+      '<div class="ap-lbl">Start with</div>' +
+      c.chips.map((ch,i) => `<button class="ap-chip" data-chip="${i}">${esc(ch.q)}</button>`).join('') +
+      '</div></div>';
+  }
+
+  function drawChat(){
+    const c = byClass(st.cls), ch = c.chips[st.chip] || c.chips[0];
+    $('#ap-chat').innerHTML =
+      '<div class="ap-top"><button class="ap-back" data-nav="teacher" aria-label="Back to the class">‹</button>' +
+      `<div><div class="t">${esc(c.teacher)}’s assistant</div>` +
+      `<div class="s">${esc(c.subject)} · ${esc(c.code)}</div></div></div>` +
+      `<div class="ap-scroll" style="--a:${c.a}"><div class="ap-thread">` +
+      `<div class="ap-msg me"><div class="b">${esc(ch.q)}</div></div>` +
+      `<div class="ap-msg ai"><div class="who"><span class="d"></span>${esc(c.teacher)}’s method</div>` +
+      `<div class="b">${esc(ch.a)}</div></div>` +
+      '</div></div>' +
+      '<div class="ap-scripted">Scripted · written to illustrate the method · no model is called</div>';
+  }
+
+  function render(){
+    if(!built) shell();
+    if(st.screen === 'school')  drawSchool($('#ap-q') ? $('#ap-q').value : '');
+    if(st.screen === 'signin')  drawSignin();
+    if(st.screen === 'classes') drawClasses();
+    if(st.screen === 'teacher') drawTeacher();
+    if(st.screen === 'chat')    drawChat();
+    ORDER.forEach(n => $('#ap-' + n).classList.toggle('on', n === st.screen));
+  }
+
+  function go(name){
+    st.screen = name;
+    render();
+    const wrap = $('#ap-homewrap');
+    if(wrap) wrap.classList.toggle('panned', name === 'home' && st.opened);
+  }
+
+  /* ····· Opening the app ····· */
+  function resetOverlay(){
+    const ov = $('#ap-open');
+    if(anim){ try { anim.cancel(); } catch(e){} anim = null; }
+    ov.className = 'ap-open'; ov.style.cssText = '';
+  }
+
+  function launch(){
+    clearTimers(); resetOverlay();
+    if(reducedMotion){ go('school'); return; }
+    const ov = $('#ap-open');
+    const body = $('#ap-body').getBoundingClientRect();
+    const icon = $('#ap-launch .sq').getBoundingClientRect();
+    /* The stage is scaled to fit the display, so client rectangles are in
+       screen pixels. Divide back into stage pixels before positioning. */
+    const k = 1920 / $('#stage').getBoundingClientRect().width;
+    ov.className = 'ap-open on';
+    /* element.animate, not a CSS transition: start and end are both given
+       explicitly, and fill:'forwards' leaves the panel open even where frames
+       are never painted. */
+    anim = ov.animate([
+      { left:((icon.left - body.left) * k) + 'px', top:((icon.top - body.top) * k) + 'px',
+        width:(icon.width * k) + 'px', height:(icon.height * k) + 'px', borderRadius:'14px' },
+      { left:'0px', top:'0px',
+        width:(body.width * k) + 'px', height:(body.height * k) + 'px', borderRadius:'0px' }
+    ], { duration:520, easing:'cubic-bezier(.65,0,.35,1)', fill:'forwards' });
+    timers.push(setTimeout(() => { go('school'); ov.classList.add('fade'); }, 520));
+    timers.push(setTimeout(resetOverlay, 820));
+  }
+
+  /* ····· Driven by the slide's build steps ····· */
+  function sync(step){
+    if(!built) shell();
+    if(step < 2){
+      /* Back in the box: start the prototype over. */
+      clearTimers(); resetOverlay();
+      st = { screen:'home', cls:'maths', school:'northvale', chip:0, opened:false };
+      go('home');
+      return;
+    }
+    if(!st.opened){
+      st.opened = true;
+      go('home');
+      clearTimeout(panTimer);
+      panTimer = setTimeout(() => {
+        const wrap = $('#ap-homewrap');
+        if(wrap && st.screen === 'home') wrap.classList.add('panned');
+      }, reducedMotion ? 0 : 900);
+    }
+  }
+
+  function leave(){ clearTimers(); resetOverlay(); }
+
+  /* One delegated listener for the whole device. stopPropagation keeps the
+     deck's click-to-advance from firing behind a tap on the screen. */
+  $('#hub').addEventListener('click', ev => {
+    const hub = $('#hub');
+    if(hub.classList.contains('boxstage')){ ev.stopPropagation(); go2step2(); return; }
+    if(!hub.classList.contains('phone')) return;
+    ev.stopPropagation();
+    const t = ev.target;
+    if(t.closest('#ap-launch'))        { launch(); return; }
+    const nav = t.closest('[data-nav]');
+    if(nav)                            { go(nav.getAttribute('data-nav')); return; }
+    const school = t.closest('[data-school]');
+    if(school){ st.school = school.getAttribute('data-school'); go('signin'); return; }
+    const cls = t.closest('[data-class]');
+    if(cls){ st.cls = cls.getAttribute('data-class'); go('teacher'); return; }
+    const chip = t.closest('[data-chip]');
+    if(chip){ st.chip = +chip.getAttribute('data-chip'); go('chat'); return; }
+  });
+  $('#hub').addEventListener('input', ev => {
+    if(ev.target.id === 'ap-q'){ ev.stopPropagation(); drawSchool(ev.target.value); $('#ap-q').focus(); }
+  });
+  /* Typing in the search field must not reach the deck's shortcuts. */
+  $('#hub').addEventListener('keydown', ev => {
+    if(ev.target.id === 'ap-q') ev.stopPropagation();
+  });
+
+  return { sync, leave, launch, go, state:() => st };
+})();
+
+/* Opening the box advances the slide, so the deck's step state stays the single
+   source of truth for the device's shape. Declared after `proto` because it
+   calls the navigator defined further down. */
+function go2step2(){ go(11, 2); }
+
 /* ── 08 · SCENE DIRECTOR ─────────────────────────────────────────────────────
    One declarative function maps (slide, step) → the state of every persistent
    object. Because it is declarative, reversing is simply re-applying the
@@ -1704,7 +2269,10 @@ function applyScene(slide, step){
     7 : { mode:'ambient',   alpha:.26,  link:0,   hub:{x:960,y:540,r:60} },
     8 : { mode:'ambient',   alpha:.26,  link:0,   hub:{x:960,y:540,r:60} },
     9 : { mode:'ambient',   alpha:0,    link:0,   hub:{x:960,y:540,r:60} },
-    10: { mode:'disperse',  alpha:1,    link:0,   hub:{x:960,y:540,r:60} }
+    10: { mode:'disperse',  alpha:1,    link:0,   hub:{x:960,y:540,r:60} },
+    /* Held low behind the device: the field is the backdrop here, not the
+       subject, and it must not compete with a screen the audience is reading. */
+    11: { mode:'ambient',   alpha:.2,   link:0,   hub:{x:GEO.phone.cx,y:GEO.phone.cy,r:70} }
   }[S];
   if(DATA.visibility.showParticles === false) fieldPlan.alpha = 0;
   field.hub = fieldPlan.hub;
@@ -1721,18 +2289,32 @@ function applyScene(slide, step){
     3 : { cx:1480, cy:540, w:270, h:270, r:'50%', face:'core' },
     4 : { cx:1420, cy:250, w:130, h:130, r:'50%', face:'core', sm:true },
     5 : { cx:GEO.ring.cx, cy:GEO.ring.cy, w:GEO.ring.card.w, h:GEO.ring.card.h, r:'18px', face:'prompt' },
-    6 : null, 7:null, 8:null, 9:null, 10:null
+    6 : null, 7:null, 8:null, 9:null, 10:null,
+    /* The object that was the shared AI system, and then the verbatim prompt
+       card, returns as a box and becomes the device. */
+    11: st >= 2
+      ? { cx:GEO.phone.cx, cy:GEO.phone.cy, w:GEO.phone.w, h:GEO.phone.h,
+          r:'38px', face:'app', phone:true }
+      : { cx:GEO.phone.cx, cy:GEO.phone.cy, w:GEO.phone.boxW, h:GEO.phone.boxH,
+          r:'20px', face:'box', box:true }
   }[S];
   if(hubPlan){
     hub.classList.add('on');
     hub.classList.toggle('sm', !!hubPlan.sm);
+    hub.classList.toggle('phone', !!hubPlan.phone);
+    hub.classList.toggle('boxstage', !!hubPlan.box);
     place(hub, hubPlan.cx - hubPlan.w/2, hubPlan.cy - hubPlan.h/2, hubPlan.w, hubPlan.h);
     hub.style.borderRadius = hubPlan.r;
     $$('.face', hub).forEach(f => f.classList.toggle('on', f.classList.contains('face-'+hubPlan.face)));
-    $('.ring', hub).style.display = hubPlan.face === 'prompt' ? 'none' : '';
+    /* The pulsing ring belongs to the shared-system circle only. */
+    $('.ring', hub).style.display = hubPlan.face === 'core' ? '' : 'none';
+    /* Step 1 is the closed box, so the prototype restarts whenever the
+       presenter returns to it; later steps leave the app where it was. */
+    if(S === 11) proto.sync(st);
   } else {
-    hub.classList.remove('on');
+    hub.classList.remove('on','phone','boxstage');
     $$('.face', hub).forEach(f => f.classList.remove('on'));
+    proto.leave();
   }
 
   /* ····· The six AI systems ····· */
@@ -1941,9 +2523,10 @@ const SLIDES = [
       ? 3 : 3 + DATA.responsePatterns.length },
   { n:8,  section:2, nav:'Quantitative findings', steps:()=>3 },
   { n:9,  section:2, nav:'Literature review',         steps:()=>8 },
-  { n:10, section:2, nav:'Interpretation',            steps:()=>5 }
+  { n:10, section:2, nav:'Interpretation',            steps:()=>5 },
+  { n:11, section:3, nav:'Proposed direction',        steps:()=>5 }
 ];
-const SECTIONS = { 1:'Introduction', 2:'Findings and Literature' };
+const SECTIONS = { 1:'Introduction', 2:'Findings and Literature', 3:'Proposed Direction' };
 
 /** Resolve a dotted path against DATA. */
 function dataAt(path){
@@ -2291,9 +2874,17 @@ const DEFAULT_NOTES = {
   10:{ duration:'40–50 seconds',
       points:['Three findings, then the limitations — open the limitations panel deliberately.',
               'End on the question and stop talking.',
-              'Do not offer solutions; that is the next section of the white paper.'],
+              'Do not offer the solution yet — it is the next slide.'],
       visual:'The converged particles are released and return to independent trajectories, closing the loop opened on slide one.',
-      next:'Hand over, or take questions. Section 03 is in development.' }
+      next:'Straight into the proposed direction — the shared system returns, but as a device.' },
+  11:{ duration:'70–90 seconds',
+      points:['Click the box and say nothing until it has become the phone. The movement is the argument.',
+              'The device is live. Open the app, pick the school, sign in, then open Mathematics in front of the audience.',
+              'Name the mechanism once: the assistant is built from one teacher’s own materials, with that teacher’s approval.',
+              'Read one of the two answers aloud, not both. The audience can see the other.',
+              'Say plainly that this is a proposal, not a result. Do not claim it preserves creativity — that is the study we have not run.'],
+      visual:'The shared AI system — last seen as the verbatim prompt card on slide 05 — returns as a box carrying the name, grows into a phone, and settles on the app among the others. From there the prototype is driven live: institution, sign-in, four classes under four teachers, and an assistant that answers in its own teacher’s method.',
+      next:'Invite questions, or hand to the implementation section once it is written.' }
 };
 
 function noteFor(n){
@@ -2755,13 +3346,16 @@ document.addEventListener('keydown', ev => {
 
 /* Click to advance — ignores interactive objects and overlay panels. */
 $('#viewport').addEventListener('click', ev => {
-  if(ev.target.closest('a, button, .actor, .cell, #editor, #notes, #overview, #help')) return;
+  if(ev.target.closest('a, button, .actor, .cell, #hub, #editor, #notes, #overview, #help')) return;
   next(); wake();
 });
 
 /* Touch navigation */
 let touchX = null, touchY = null;
 $('#viewport').addEventListener('touchstart', ev => {
+  /* A swipe that begins on the slide 11 device is the prototype's, not the
+     deck's: scrolling an answer must not flip the slide. */
+  if(ev.target.closest('#hub')){ touchX = null; return; }
   touchX = ev.touches[0].clientX; touchY = ev.touches[0].clientY;
 }, { passive:true });
 $('#viewport').addEventListener('touchend', ev => {
