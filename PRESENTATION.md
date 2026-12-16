@@ -76,27 +76,41 @@ It shows **Mosaic**, a prototype in which each teacher's class carries an assist
 from that teacher's own materials, as a counter-proposal to one shared assistant answering
 every pupil the same way.
 
-**The device is the same persistent actor** that was the shared AI system on slides 02–04 and
-the verbatim prompt card on slide 05. On slide 11 it returns as a box carrying the name and
-a `Start?` prompt; clicking it grows the box into a phone. Only the width, height and corner
-radius change, so the shared system is seen *becoming* the alternative rather than being
-swapped for a new picture.
+**The slide opens on the question alone.** "What if the assistant inherited the teacher, not
+the platform?" holds the centre of the stage with nothing else on it. Advancing fades the
+question upward and brings a box carrying the name and a `Start?` prompt into the space it
+has just left, on the same centre line.
+
+**That box is the same persistent actor** that was the shared AI system on slides 02–04 and
+the verbatim prompt card on slide 05. Clicking it grows the box into a phone, still centre
+stage. Only the width, height and corner radius change, so the shared system is seen
+*becoming* the alternative rather than being swapped for a new picture.
+
+The fade is driven by a `.gone` class applied in `applyScene()` from step 2 onward. It has to
+out-specify `[data-step].revealed`, which it does by being declared later in the stylesheet at
+equal weight — if the slide 11 rules are ever moved above the progressive-disclosure block,
+the question will stop fading.
 
 **The phone is live and driven by clicking it, not by the build steps.** Tapping the Mosaic
 icon plays an opening animation that grows from the icon's own rectangle to fill the screen,
 then the app runs: choose an institution (the search filters), sign in, pick one of four
 classes, read how that teacher's assistant is built, and ask one of its questions. Back
 navigation works throughout, and the chosen school carries into the sign-in screen and the
-class list. The five build steps are only the heading, the box, the "live" cue, the
+class list. The five build steps are only the question, the box, the "live" cue, the
 comparison columns and the caveat — the app's own state is independent of them, so the
 presenter can demonstrate freely without advancing the slide.
+
+**Everything is centred on the stage midline.** The device stands in the middle; the two
+written answers arrive either side of it, in a three-column grid whose empty middle column is
+the space the device occupies. The question bar sits above and the caveat below, both
+centred. Stepping back to the question restarts the prototype from the closed box.
 
 Two things make that safe. `#morph` is `pointer-events:none`, and the device opts back in,
 so the rest of the stage still advances on click as before. The deck's click-to-advance and
 touch-swipe handlers both ignore anything inside `#hub`, so tapping a class or scrolling an
 answer never flips the slide.
 
-Returning to step 1 restarts the prototype from the closed box. Under reduced motion the box
+Under reduced motion the box
 opens instantly, the pan is skipped and the opening animation does not play, but every screen
 still works.
 

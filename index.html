@@ -606,24 +606,32 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
 
 /* ····· 11 · Proposed direction — a live interface prototype ·············· */
 /* The device is the #hub actor, placed from GEO.phone, so nothing here positions
-   it. These rules lay out only the slide's own text, to the right of the
-   device's column (x 167–493). */
-#s11 .kicker{ left:150px; top:132px; }
-#s11 .slide-title{ left:150px; top:176px; width:1150px; font-size:48px; }
-#s11 .livehint{ left:150px; top:976px; width:360px; text-align:center;
+   it. These rules lay out only the slide's own text, around the device's
+   central column (x 797–1123). */
+#s11 .kicker{ left:0; top:118px; width:1920px; text-align:center; }
+/* The question holds the centre of the stage on its own, then fades as the box
+   arrives in the space it has just left. .gone has to out-specify
+   [data-step].revealed, which it does by being declared later at equal weight. */
+#s11 .slide-title{ left:310px; top:452px; width:1300px;
+  font-size:68px; text-align:center; }
+#s11 .slide-title.gone{ opacity:0; transform:translateY(-14px); }
+#s11 .livehint{ left:0; top:876px; width:1920px; text-align:center;
   font-family:var(--mono); font-size:12px; letter-spacing:.18em;
   text-transform:uppercase; color:var(--cyan); }
-#s11 .qbar{ left:560px; top:310px; width:1210px; }
-#s11 .twocol{ left:560px; top:416px; width:1210px;
-  display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
-#s11 .caveat{ left:560px; top:762px; width:1210px;
-  font-size:17px; line-height:1.55; color:var(--ink-3);
-  border-top:1px solid rgba(var(--ink-2-rgb),.2); padding-top:18px; }
+#s11 .qbar{ left:310px; top:158px; width:1300px; text-align:center; }
+/* Three columns with the middle one empty: the device stands in that gap. */
+#s11 .twocol{ left:150px; top:448px; width:1620px;
+  display:grid; grid-template-columns:575px 470px 575px; align-items:start; }
+#s11 .tcard:first-child{ grid-column:1; }
+#s11 .tcard:last-child{ grid-column:3; }
+#s11 .caveat{ left:310px; top:912px; width:1300px; text-align:center;
+  font-size:16px; line-height:1.55; color:var(--ink-3);
+  border-top:1px solid rgba(var(--ink-2-rgb),.2); padding-top:16px; }
 #s11 .caveat b{ color:var(--ink-2); font-weight:600; }
 
 .qbar .ql{ font-family:var(--mono); font-size:13px; letter-spacing:.2em;
-  text-transform:uppercase; color:var(--ink-3); margin-bottom:12px; }
-.qbar .qq{ font-family:var(--serif); font-size:32px; font-style:italic; color:var(--ink); }
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:11px; }
+.qbar .qq{ font-family:var(--serif); font-size:31px; font-style:italic; color:var(--ink); }
 
 .tcard{
   border:1px solid rgba(var(--ink-2-rgb),.22); border-left:3px solid var(--a,var(--cyan));
@@ -1427,7 +1435,7 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
 
         <div class="livehint" data-step="3">This device is live — tap it.</div>
 
-        <div class="qbar" data-step="4">
+        <div class="qbar" data-step="4" style="--i:1">
           <div class="ql">One question, put to two Primary 5 mathematics assistants at the same school</div>
           <div class="qq">“Why is 3/4 bigger than 2/3?”</div>
         </div>
@@ -1664,10 +1672,10 @@ const GEO = {
            exp:{ x:330, y:252, w:1260, h:628 } },
   fan:   { y:860, x0:1150, step:108, size:92 },
   chip:  { y:820, x0:560, step:200, w:186, h:34 },
-  /* Slide 11. Box and phone share a centre, so the box is seen becoming the
-     device. Both sit inside the 150px margin: the box spans x 150–510, the
-     phone x 167–493, and the slide's text column starts at x 560. */
-  phone: { cx:330, cy:635, w:325, h:650, boxW:360, boxH:132 }
+  /* Slide 11. Box and phone share a centre on the stage's midline, so the
+     question fades out and the box appears in the space it just left. The two
+     teacher cards sit either side, clear of the device's column (x 797–1123). */
+  phone: { cx:960, cy:558, w:325, h:600, boxW:360, boxH:132 }
 };
 const ringPoint = i => {
   const a = (-90 + i*60) * Math.PI/180;
@@ -2187,8 +2195,9 @@ const proto = (() => {
   /* ····· Driven by the slide's build steps ····· */
   function sync(step){
     if(!built) shell();
-    if(step < 2){
-      /* Back in the box: start the prototype over. */
+    if(step < 3){
+      /* Still the question or the closed box: start the prototype over, so
+         stepping back and forward always replays it from the beginning. */
       clearTimers(); resetOverlay();
       st = { screen:'home', cls:'maths', school:'northvale', chip:0, opened:false };
       go('home');
@@ -2239,7 +2248,7 @@ const proto = (() => {
 /* Opening the box advances the slide, so the deck's step state stays the single
    source of truth for the device's shape. Declared after `proto` because it
    calls the navigator defined further down. */
-function go2step2(){ go(11, 2); }
+function go2step2(){ go(11, 3); }
 
 /* ── 08 · SCENE DIRECTOR ─────────────────────────────────────────────────────
    One declarative function maps (slide, step) → the state of every persistent
@@ -2272,7 +2281,7 @@ function applyScene(slide, step){
     10: { mode:'disperse',  alpha:1,    link:0,   hub:{x:960,y:540,r:60} },
     /* Held low behind the device: the field is the backdrop here, not the
        subject, and it must not compete with a screen the audience is reading. */
-    11: { mode:'ambient',   alpha:.2,   link:0,   hub:{x:GEO.phone.cx,y:GEO.phone.cy,r:70} }
+    11: { mode:'ambient',   alpha:.2,   link:0,   hub:{x:GEO.phone.cx,y:GEO.phone.cy,r:80} }
   }[S];
   if(DATA.visibility.showParticles === false) fieldPlan.alpha = 0;
   field.hub = fieldPlan.hub;
@@ -2290,9 +2299,11 @@ function applyScene(slide, step){
     4 : { cx:1420, cy:250, w:130, h:130, r:'50%', face:'core', sm:true },
     5 : { cx:GEO.ring.cx, cy:GEO.ring.cy, w:GEO.ring.card.w, h:GEO.ring.card.h, r:'18px', face:'prompt' },
     6 : null, 7:null, 8:null, 9:null, 10:null,
-    /* The object that was the shared AI system, and then the verbatim prompt
-       card, returns as a box and becomes the device. */
-    11: st >= 2
+    /* Step 1 is the question alone. The object that was the shared AI system,
+       and then the verbatim prompt card, arrives as a box at step 2 — in the
+       space the question has just vacated — and becomes the device at step 3. */
+    11: st < 2 ? null
+      : st >= 3
       ? { cx:GEO.phone.cx, cy:GEO.phone.cy, w:GEO.phone.w, h:GEO.phone.h,
           r:'38px', face:'app', phone:true }
       : { cx:GEO.phone.cx, cy:GEO.phone.cy, w:GEO.phone.boxW, h:GEO.phone.boxH,
@@ -2308,13 +2319,16 @@ function applyScene(slide, step){
     $$('.face', hub).forEach(f => f.classList.toggle('on', f.classList.contains('face-'+hubPlan.face)));
     /* The pulsing ring belongs to the shared-system circle only. */
     $('.ring', hub).style.display = hubPlan.face === 'core' ? '' : 'none';
-    /* Step 1 is the closed box, so the prototype restarts whenever the
-       presenter returns to it; later steps leave the app where it was. */
-    if(S === 11) proto.sync(st);
   } else {
     hub.classList.remove('on','phone','boxstage');
     $$('.face', hub).forEach(f => f.classList.remove('on'));
-    proto.leave();
+    if(S !== 11) proto.leave();
+  }
+  /* Slide 11's own bookkeeping, outside the hub branch because step 1 has no
+     hub at all: the question holds the centre alone, then clears for the box. */
+  if(S === 11){
+    $('#s11 .slide-title').classList.toggle('gone', st >= 2);
+    proto.sync(st);
   }
 
   /* ····· The six AI systems ····· */
@@ -2878,12 +2892,13 @@ const DEFAULT_NOTES = {
       visual:'The converged particles are released and return to independent trajectories, closing the loop opened on slide one.',
       next:'Straight into the proposed direction — the shared system returns, but as a device.' },
   11:{ duration:'70–90 seconds',
-      points:['Click the box and say nothing until it has become the phone. The movement is the argument.',
+      points:['Let the question sit on screen alone. Read it once, then stop and let it land.',
+              'Advance: the question clears and the box arrives in its place. Click the box and say nothing until it has become the phone.',
               'The device is live. Open the app, pick the school, sign in, then open Mathematics in front of the audience.',
               'Name the mechanism once: the assistant is built from one teacher’s own materials, with that teacher’s approval.',
               'Read one of the two answers aloud, not both. The audience can see the other.',
               'Say plainly that this is a proposal, not a result. Do not claim it preserves creativity — that is the study we have not run.'],
-      visual:'The shared AI system — last seen as the verbatim prompt card on slide 05 — returns as a box carrying the name, grows into a phone, and settles on the app among the others. From there the prototype is driven live: institution, sign-in, four classes under four teachers, and an assistant that answers in its own teacher’s method.',
+      visual:'The question holds the centre of the stage alone, then fades upward as a box carrying the name arrives in the space it has left — the same object that was the shared AI system on slides 02–04 and the verbatim prompt card on slide 05. Clicking the box grows it into a phone, still centre stage, and the prototype is then driven live: institution, sign-in, four classes under four teachers, and an assistant that answers in its own teacher’s method. The two written answers arrive either side of the device.',
       next:'Invite questions, or hand to the implementation section once it is written.' }
 };
 
