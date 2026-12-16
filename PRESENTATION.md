@@ -1,0 +1,393 @@
+# The Silent Convergence
+
+**Investigating the Impact of Generative AI on Cognitive Diversity, Creativity and Independent Thinking**
+
+An interactive research presentation developed for the University of Cambridge
+**ThinkLab Innovation Week & Hackathon 2026**, Jesus College, Cambridge, 14–18 December 2026.
+
+Project type: research-based white paper
+Sections built so far: **01 — Introduction** and **02 — Findings and Literature** (10 slides)
+
+---
+
+## Quick start
+
+Open `index.html` in Chrome, Edge, Firefox or Safari. That is the whole installation procedure.
+There is no build step, no server, no Node.js, no npm and no API key. It runs offline.
+
+| | |
+|---|---|
+| Present | Press `F` for full screen, then `→` / `Space` |
+| Edit content | Press `E`, or click **Edit** |
+| Presenter notes | Press `N` |
+| Slide overview | Press `O` |
+| All shortcuts | Press `?` |
+
+---
+
+## Research background
+
+The project investigates whether widespread organisational adoption of generative AI could
+reduce cognitive diversity, creativity and independent thinking.
+
+**Central problem statement**
+> As corporations increasingly integrate generative AI into their workflows, excessive reliance on
+> standardised AI systems risks homogenising employee perspectives, diminishing independent critical
+> thinking and collective creativity, ultimately undermining organisational innovation and
+> competitive advantage.
+
+**Central research question**
+> To what extent could the widespread adoption of generative AI influence cognitive diversity,
+> creativity and independent problem-solving within organisations?
+
+The presentation deliberately frames this as an open investigation. It does not present cognitive
+homogenisation, or any reduction in human creativity, as an established consequence of AI adoption.
+
+### Research objectives
+
+1. Investigate recurring response patterns across different AI systems.
+2. Identify similarities and differences between AI-generated responses to identical prompts.
+3. Examine whether particular AI systems demonstrate consistent patterns of information prioritisation.
+4. Investigate the potential implications of AI-assisted thinking for human cognitive diversity.
+5. Establish an evidence-based foundation for future organisational recommendations.
+
+---
+
+## Slide structure
+
+| # | Slide | Section | Builds |
+|---|---|---|---|
+| 01 | Title | 01 Introduction | 3 |
+| 02 | The opening hook — a thought experiment | 01 | 6 |
+| 03 | The problem — cognitive homogenisation | 01 | 4 |
+| 04 | The research question | 01 | 4 |
+| 05 | One prompt, six AI systems | 02 Findings and Literature | 5 |
+| 06 | Comparative response analysis | 02 | 3 |
+| 07 | Identification of patterns — **awaiting figure** | 02 | 2 |
+| 08 | Quantitative findings — **awaiting figure** | 02 | 2 |
+| 09 | Literature review (light editorial) | 02 | 8 |
+| 10 | Interpretation of findings | 02 | 5 |
+
+### Slides 07 and 08 are held blank
+
+Both slides show their heading and a labelled **"Figure to be supplied"** placeholder. The
+classification matrix and the convergence chart are built and working — they are switched off, not
+removed — because the source figure has not been provided yet, and the deck does not display
+analysis it has not been given.
+
+To bring them back, open **Theme & display** in editing mode and turn on *Classification matrix
+(07)* and *Convergence chart (08)*. Each slide returns to its full build (9 and 3 steps) with the
+matrix, the morph into the bar chart and the headline statistics intact.
+
+Target speaking duration for these two sections: **3–5 minutes**.
+Suggested per-slide durations are in the presenter notes (`N`).
+
+Sections not yet built — proposed solutions, corporate implementation framework, business model,
+financial feasibility, recommendations, future development and conclusion — can be added without
+rebuilding anything. See **Adding slides** below.
+
+---
+
+## Navigation
+
+| Action | Key |
+|---|---|
+| Next build / next slide | `→` · `Space` · click anywhere · swipe left |
+| Previous build / previous slide | `←` · swipe right |
+| Next / previous slide, skipping builds | `Page Down` / `Page Up` (or `↓` / `↑`) |
+| First slide | `Home` |
+| Last slide | `End` |
+| Jump to slide 1–9 / 10 | `1`–`9` / `0` |
+| Reveal every build on this slide | `A` |
+| Full screen | `F` |
+| Exit full screen, collapse a panel, close a drawer | `Esc` |
+| Slide overview | `O` |
+| Presenter notes | `N` |
+| Editing mode | `E` |
+| Keyboard help | `?` |
+
+Slides never advance on their own. Every reveal is under the presenter's control, forwards and
+backwards. Navigation controls fade out after a few seconds of inactivity while presenting.
+
+---
+
+## Editing mode
+
+Press `E`. The drawer has eight tabs, and every change is applied to the live slides as you type.
+No knowledge of the code is required, and presentation shortcuts are suspended while a field has
+focus so you can type freely.
+
+| Tab | What you can change |
+|---|---|
+| **Title & team** | Title lines, subtitle, team name, members, affiliations, event, venue |
+| **Experiment** | The verbatim prompt, date, repetitions, model settings, conditions |
+| **AI systems** | Model name, confirmed version, original response, keywords, identified pattern, unique observations, colour |
+| **Patterns & matrix** | Add/remove response patterns, set each pattern's category, click the matrix to classify, edit the colour-coded legend and its highlight terms |
+| **Chart & findings** | Headline figures, matrix observations, the three interpretation findings, limitations list |
+| **References** | Authors, year, title, venue, DOI, key figures, points, notes |
+| **Notes** | Per-slide speaking duration, talking points and transition notes |
+| **Theme & display** | The nine palette colours, show/hide individual elements, reduce motion |
+
+### Saving and exporting
+
+| Button | Effect |
+|---|---|
+| **Save changes** | Stores your edits in this browser (`localStorage`) so they survive a reload |
+| **Export JSON** | Downloads `presentation-data.json` — your content, portable and diff-friendly |
+| **Import JSON** | Loads a previously exported data file |
+| **Export HTML** | Downloads a complete standalone `index.html` with your changes baked in |
+| **Reset** | Returns everything to the original placeholders, after a confirmation |
+
+> If you saved edits in a browser **before** the deck moved to the white palette, that save still
+> holds the old dark colours. On load, a save older than the current `schemaVersion` has its stored
+> palette discarded so the new one applies; **all of your content edits are kept**.
+
+`Export HTML` is the one to use before publishing: the downloaded file is fully self-contained and
+needs no other file to run.
+
+### Classifying the matrix
+
+On slide 07 you can click any matrix cell during the presentation itself to cycle it:
+
+```
+unclassified (?)  →  present (✓)  →  absent (–)  →  unclassified
+```
+
+The slide 08 bar chart is derived from the matrix automatically — bar lengths, segment colours and
+the numeric labels all follow from it. There is no second copy of the data to keep in step.
+
+---
+
+## Data model
+
+All content lives in one JSON object inside `index.html`:
+
+```html
+<script type="application/json" id="seed-data"> … </script>
+```
+
+`presentation-data.json` is an identical copy you can edit in a text editor and import.
+
+```
+meta                 title, subtitle, team, event, venue
+experiment           verbatim prompt, date, repetitions, settings, conditions
+models[]             id, name, version, response, keywords, pattern, observations, colour
+responsePatterns[]   id, label, category, note
+classificationMatrix 2-D array  [pattern][model]  →  true | false | null
+legend[]             label, colour, terms[]   (terms are highlighted in responses)
+observations[]       the three slide-07 observations
+stats                the three slide-08 headline figures
+findings[]           the three slide-10 interpretation blocks
+limitations[]        the research limitations list
+references[]         authors, year, title, venue, doi, stats[], points[], note
+presenterNotes       per-slide overrides for the built-in notes
+theme / visibility   palette and element visibility
+```
+
+A console API is also exposed for bulk edits:
+
+```js
+SilentConvergence.data                 // read the current data
+SilentConvergence.data = {...}         // replace it and re-render
+SilentConvergence.exportJSON()
+SilentConvergence.go(7, 3)             // slide 7, build 3
+```
+
+---
+
+## Data integrity
+
+This deck is built for an academic setting, so the rendering rules are deliberately conservative.
+
+- **Nothing is invented.** Every experimental finding ships as an editable `[PLACEHOLDER]`. No AI
+  responses, percentages, counts or observations have been generated.
+- **Null is not zero.** An unclassified matrix cell is held as `null`. A pattern with no
+  classifications at all reads *"no classification data recorded"* rather than showing a zero bar.
+- **Partial rows are flagged, not completed.** A row is only reported as *"n / 6"* once all six
+  cells are classified. Until then the bar shows the systems actually observed and carries an
+  explicit `n unclassified` badge, so a blank is never silently read as an absence.
+- **Prompt-required similarities are separated.** Every response pattern carries a category —
+  *required by the prompt*, *independently introduced*, *unique to one system*, or *not yet set* —
+  and the slide states that prompt-required similarities are not independent evidence of
+  homogenisation.
+- **The 10,000 employees on slide 02 are labelled on-slide as a thought experiment**, not a statistic.
+- **The experimental prompt is reproduced verbatim**, including its original spelling,
+  capitalisation and punctuation. It is displayed as a historical research stimulus and is never
+  answered within the presentation.
+- **Published literature is visually separated** from the team's own work: slide 09 switches to a
+  light editorial surface, is labelled *Published Research*, and states explicitly that these
+  studies do not validate the team's specific experimental results.
+- **Model names are the labels supplied by the research team.** Versions are left blank for you to
+  confirm; none have been inferred or substituted.
+
+British English is used throughout.
+
+---
+
+## Design and technology
+
+Built with plain HTML5, CSS3, JavaScript, SVG and Canvas. **No frameworks and no external
+libraries** — nothing is fetched at runtime except an optional Google Fonts stylesheet, which
+degrades silently to local fonts when there is no network. The deck is therefore safe to present
+offline.
+
+### Colour
+
+The deck is presented **on white**, so that supplied figures and charts — which are themselves on
+white — sit flush with the stage rather than floating in a dark panel.
+
+| Token | Value | Role |
+| --- | --- | --- |
+| `--bg` | `#FFFFFF` | Stage |
+| `--bg-2` | `#EDF1F5` | Panels, headers, chips |
+| `--ink` | `#0B1A26` | Headings and primary text |
+| `--ink-2` | `#4F6274` | Body and secondary text |
+| `--ink-3` | `#5E6F80` | Placeholders, captions, integrity notes |
+| `--cambridge` | `#2E6B52` | Primary accent |
+| `--cyan` | `#0E6E8C` | Secondary accent, "present" classification |
+| `--lime` | `#5F7314` | Highlight accent |
+| `--paper` | `#F2EFE6` | Published-research surface (slide 09) |
+
+Accents are deliberately darker than a dark-field palette would use: a colour legible against navy
+is rarely legible against white. Every text colour in the deck clears **WCAG AA** against the
+surface it sits on (4.5:1 for body text, 3:1 for large text) — the build was checked by measuring
+the computed colour of every text node on all ten slides.
+
+Two consequences worth knowing if you edit the palette:
+
+- Each token has an **`-rgb` companion** (`--cyan-rgb: 14,110,140`), which every translucent rule,
+  border and wash refers to. `applyTheme()` recalculates these from the hex values, so changing a
+  colour in **Theme & display** moves all of its tints with it rather than leaving a hundred
+  frozen `rgba()` values behind.
+- Secondary text uses the solid `--ink-3` rather than a faded `--ink-2`. Fading a dark ink towards
+  a white background loses contrast very quickly, which is why the light build needs its own
+  tertiary token.
+
+The six AI systems keep distinct identity colours (`#0E6E8C`, `#2E6B52`, `#8A6D10`, `#3B4FA8`,
+`#B04A28`, `#7A3F9E`) across the matrix, the bar chart and the legend; these are editable per
+system under **AI systems**.
+
+### Morph transitions
+
+The deck does not cross-fade between pictures of things. A single set of persistent objects lives
+in the page for its whole duration and is repositioned per slide, which is what produces the
+PowerPoint Morph / Keynote Magic Move behaviour:
+
+- **~380 canvas particles** — free drift → a structured workforce → convergence on a shared system →
+  compression into channels → six clusters → ambient margins → release into independent
+  trajectories on the closing slide.
+- **Six "actor" elements** — one per AI system. They are, in turn: the endpoints of the six
+  pathways on slide 04, the hexagonal ring of systems on 05, the response panels on 06, the matrix
+  column headers on 07, and the chart's colour key on 08.
+- **Thirty-six "cell" elements** — one per pattern × system. They emerge from the response panels,
+  form the matrix, then slide sideways and pack into the bar segments on 08, each keeping its
+  system colour.
+- **The hub** — a circle that zooms, splits and finally morphs into the prompt card.
+- **SVG pathways** with numeric path interpolation for the merging and fanning diagrams.
+
+Timing follows the brief: 1100 ms primary transitions, 320–520 ms secondary, 45–90 ms staggers,
+with `cubic-bezier(.22,.61,.24,1)` easing and no bounce.
+
+State is a pure function of `{ slide, step }`, which is why reverse navigation animates correctly —
+going back simply re-applies the earlier state and every object travels home. Named tweens are
+cancelled on re-entry, so rapid navigation cannot leave two timelines fighting over one element.
+
+### Accessibility and performance
+
+- `prefers-reduced-motion` is honoured automatically, and there is a manual toggle in
+  **Theme & display**. In reduced-motion mode every slide renders in its final state instantly.
+- The particle loop pauses when the tab is hidden, and the particle count drops on machines
+  reporting four or fewer cores.
+- Matrix cells carry `aria-label` and tooltip text; DOI links are real anchors.
+- Every text colour clears WCAG AA contrast against its surface; see **Colour** above.
+- Layout is a fixed 1920 × 1080 canvas scaled proportionally, so the 16:9 ratio holds on any display.
+
+---
+
+## Adding slides and sections
+
+The deck is built to be extended. To add a slide:
+
+1. Add a `<section class="slide" id="s11" data-slide="11">` block inside `#slides`, using
+   `data-step="n"` on anything that should appear progressively.
+2. Add one entry to the `SLIDES` array in the script:
+   ```js
+   { n:11, section:3, nav:'Proposed solutions', steps:()=>4 }
+   ```
+3. Add a label for the new section to `SECTIONS`, e.g. `3:'Proposed Solutions'`.
+4. Optionally add an entry to `DEFAULT_NOTES` for presenter notes.
+5. If the new slide should reuse the persistent objects, add a branch for it in `applyScene()`
+   and, if needed, a particle layout in `setFieldLayout()`.
+
+Slide numbering, the progress bar, the overview grid and the section indicator all update themselves.
+
+---
+
+## Published location
+
+Repository: <https://github.com/Billythebob312/thinklab-innovation-week-hackathon>
+
+Live presentation (once GitHub Pages is enabled):
+**<https://billythebob312.github.io/thinklab-innovation-week-hackathon/>**
+
+To enable Pages: **Settings → Pages → Source: Deploy from a branch → `main` → `/ (root)` → Save.**
+The first build takes a minute or two. The deck is a single static file, so Pages needs no other
+configuration.
+
+### Updating the published version
+
+Browser-stored edits do **not** travel with the repository. After entering your content in editing
+mode, use **Export HTML** and replace `index.html` in the repo with the downloaded file. Pages
+rebuilds automatically on push.
+
+If the live page looks stale after an update, it is browser cache — reload with `Ctrl`/`Cmd` +
+`Shift` + `R`.
+
+---
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `index.html` | The complete presentation. Runs independently of every other file here. |
+| `PRESENTATION.md` | This document. |
+| `presentation-data.json` | The editable content, with placeholders, for import. |
+| `the-silent-convergence.zip` | All of the above, packaged, for archiving. |
+
+---
+
+## Academic references
+
+Cited on slide 09 as published literature, distinct from this team's own experimental work.
+
+**Jiang et al. (2025).** *Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and
+Beyond).* NeurIPS 2025. DOI: <https://doi.org/10.52202/085713-2732>
+Dataset of ~26,000 real-world open-ended user queries; 70+ language models investigated. Identifies
+intra-model repetition and inter-model homogeneity. The systematic model comparison was conducted on
+a selected subset of these queries.
+
+**Anderson, Shah and Kreminski (2024).** *Homogenization Effects of Large Language Models on Human
+Creative Ideation.* ACM Creativity & Cognition 2024. DOI: <https://doi.org/10.1145/3635636.3656204>
+36 participants initially recruited. Participants using ChatGPT produced more, and more detailed,
+ideas; however the ideas generated across different ChatGPT users were less semantically distinct
+than those produced with an alternative creativity support tool.
+
+> Verify both DOIs and all citation details against the published record before presenting.
+
+---
+
+## Known limitations of this build
+
+- Webfonts (Inter, Playfair Display, IBM Plex Mono) load from Google Fonts when a network is
+  available. Offline, the deck falls back to local system fonts; metrics shift slightly but no
+  layout breaks. To remove the dependency entirely, delete the `<link>` in `<head>` and self-host
+  the font files.
+- `localStorage` is unavailable in some sandboxed contexts (for example certain in-app previews, or
+  a browser with site data blocked). The deck detects this, says so in **Theme & display**, and
+  keeps working — use **Export JSON** to preserve your work in that case.
+- No static PDF backup is included. A PDF of a deck still full of placeholders would be of little
+  use and would be stale as soon as you enter your findings. Once your data is in, print to PDF from
+  the browser one slide at a time (press `A` to reveal every build, then `Ctrl` / `Cmd` + `P`), or
+  export HTML and present from the file itself as the backup.
+- The repeated-trial grouped chart on slide 08 is present as a visibility switch but stays off until
+  repeated-trial data exists; it was not built out, as no trial data has been supplied.

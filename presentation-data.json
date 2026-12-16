@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "title": "The Silent Convergence",
+    "titleLine1": "THE SILENT",
+    "titleLine2": "CONVERGENCE",
+    "subtitle": "Investigating the Impact of Generative AI on Cognitive Diversity, Creativity and Independent Thinking",
+    "teamName": "[INSERT TEAM NAME]",
+    "teamMembers": [],
+    "affiliations": [],
+    "eventLine1": "University of Cambridge",
+    "eventLine2": "ThinkLab Innovation Week & Hackathon 2026",
+    "venue": "Jesus College, Cambridge · 14–18 December 2026",
+    "projectType": "Research-based White Paper"
+  },
+  "experiment": {
+    "prompt": "How do you turn Wastepaper into geraniol via automation. Give me a biological process. Use e.coli and cellulase. Explain in 50 words.",
+    "systemsInvestigated": 6,
+    "promptVariation": "Identical prompt",
+    "responseLength": "50 words",
+    "date": null,
+    "repetitions": null,
+    "modelSettings": null,
+    "conditions": null
+  },
+  "models": [
+    { "id": "m1", "name": "Grok",            "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#0E6E8C" },
+    { "id": "m2", "name": "GPT 6.3",         "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#2E6B52" },
+    { "id": "m3", "name": "Opus 5.5",        "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#8A6D10" },
+    { "id": "m4", "name": "Deepseek",        "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#3B4FA8" },
+    { "id": "m5", "name": "Copilot",         "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#B04A28" },
+    { "id": "m6", "name": "Gemini Hydrogen", "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#7A3F9E" }
+  ],
+  "responsePatterns": [
+    { "id": "p1", "label": "[RESPONSE PATTERN 01]", "category": "unclassified", "note": null },
+    { "id": "p2", "label": "[RESPONSE PATTERN 02]", "category": "unclassified", "note": null },
+    { "id": "p3", "label": "[RESPONSE PATTERN 03]", "category": "unclassified", "note": null },
+    { "id": "p4", "label": "[RESPONSE PATTERN 04]", "category": "unclassified", "note": null },
+    { "id": "p5", "label": "[RESPONSE PATTERN 05]", "category": "unclassified", "note": null },
+    { "id": "p6", "label": "[RESPONSE PATTERN 06]", "category": "unclassified", "note": null }
+  ],
+  "classificationMatrix": [
+    [null,null,null,null,null,null],
+    [null,null,null,null,null,null],
+    [null,null,null,null,null,null],
+    [null,null,null,null,null,null],
+    [null,null,null,null,null,null],
+    [null,null,null,null,null,null]
+  ],
+  "legend": [
+    { "label": "[RESPONSE PATTERN 1]",        "colour": "#0E6E8C", "terms": [] },
+    { "label": "[RESPONSE PATTERN 2]",        "colour": "#2E6B52", "terms": [] },
+    { "label": "[RESPONSE PATTERN 3]",        "colour": "#8A6D10", "terms": [] },
+    { "label": "[RESPONSE PATTERN 4]",        "colour": "#7A3F9E", "terms": [] },
+    { "label": "[UNIQUE RESPONSE ELEMENTS]",  "colour": "#B04A28", "terms": [] }
+  ],
+  "observations": [null, null, null],
+  "stats": {
+    "commonPatternSystems": null,
+    "distinctPatterns": null,
+    "uniqueElements": null
+  },
+  "trials": [],
+  "findings": [
+    { "id": "f1", "label": "Observed similarities",                      "body": null },
+    { "id": "f2", "label": "Model-specific differences",                 "body": null },
+    { "id": "f3", "label": "Potential implications for cognitive diversity", "body": null }
+  ],
+  "limitations": [
+    "Use of a single experimental prompt.",
+    "Technical specificity of the research question.",
+    "The imposed 50-word response constraint.",
+    "Potential differences in model settings.",
+    "Potential influence of prompt wording.",
+    "Limited experimental repetitions.",
+    "The distinction between AI-generated output diversity and human cognitive diversity.",
+    "The requirement for further human participant studies."
+  ],
+  "references": [
+    {
+      "id": "r1",
+      "authors": "Jiang et al.",
+      "year": "2025",
+      "title": "Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond)",
+      "venue": "NeurIPS 2025",
+      "doi": "https://doi.org/10.52202/085713-2732",
+      "stats": [
+        { "value": "26,000", "caption": "Real-world open-ended user queries in the research dataset." },
+        { "value": "70+",    "caption": "Language models investigated." }
+      ],
+      "points": [
+        "<b>Intra-model repetition</b> — the same AI model repeatedly produces similar responses.",
+        "<b>Inter-model homogeneity</b> — different AI models independently generate similar outputs."
+      ],
+      "note": "Particularly relevant because the dataset was derived from naturally occurring end-user interactions. The researchers conducted their systematic model comparison using a selected subset of these queries."
+    },
+    {
+      "id": "r2",
+      "authors": "Anderson, Shah and Kreminski",
+      "year": "2024",
+      "title": "Homogenization Effects of Large Language Models on Human Creative Ideation",
+      "venue": "ACM Creativity & Cognition 2024",
+      "doi": "https://doi.org/10.1145/3635636.3656204",
+      "stats": [
+        { "value": "36", "caption": "Participants initially recruited." }
+      ],
+      "points": [
+        "Participants using ChatGPT generated a <b>greater number of more detailed ideas</b>.",
+        "However, ideas generated <b>across different ChatGPT users were less semantically distinct</b> than those generated using an alternative creativity support tool."
+      ],
+      "note": "Reported here as published literature. These findings do not directly validate our own experimental observations."
+    }
+  ],
+  "presenterNotes": {},
+  "theme": {
+    "bg": "#FFFFFF", "bg-2": "#EDF1F5", "ink": "#0B1A26", "ink-2": "#4F6274",
+    "cambridge": "#2E6B52", "cyan": "#0E6E8C", "lime": "#5F7314",
+    "paper": "#F2EFE6", "paper-ink": "#0C1A26"
+  },
+  "visibility": {
+    "showPatternMatrix": false,
+    "showConvergenceChart": false,
+    "showMethodology": true,
+    "showIntegrityNote": true,
+    "showMethodNote": true,
+    "showObservations": true,
+    "showStats": true,
+    "showTrialChart": false,
+    "showParticles": true
+  }
+}

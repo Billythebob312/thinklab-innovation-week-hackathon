@@ -1,0 +1,2825 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Silent Convergence</title>
+<meta name="description" content="An interactive research presentation investigating generative AI, cognitive homogenisation and diversity of thought. Cambridge ThinkLab Innovation Week &amp; Hackathon 2026.">
+
+<!-- Webfonts load as progressive enhancement only. If there is no network (offline
+     presentation), the local fallback stacks below are used and the design holds. -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE SILENT CONVERGENCE — interactive research presentation
+   ───────────────────────────────────────────────────────────────────────────
+   STYLE SHEET CONTENTS
+     01  Design tokens
+     02  Reset & stage scaffolding
+     03  Typography primitives
+     04  Persistent morph actors (hub, AI systems, matrix cells, pathways)
+     05  Slide-specific layout
+     06  Presentation chrome (numbering, section, progress, controls)
+     07  Overview mode
+     08  Editing mode (drawer + forms)
+     09  Presenter notes
+     10  Reduced motion & responsive behaviour
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 01 · DESIGN TOKENS ──────────────────────────────────────────────────── */
+:root{
+  /* Palette — editable at runtime via the Theme panel in editing mode.
+     The deck is presented on white so that supplied figures and charts, which
+     are themselves on white, sit flush with the stage. Every accent is
+     darkened from the original dark-field palette to hold at least a 4.5:1
+     contrast ratio against the white background. */
+  --bg:        #FFFFFF;   /* white stage */
+  --bg-2:      #EDF1F5;   /* cool light panel */
+  --ink:       #0B1A26;   /* near-black navy */
+  --ink-2:     #4F6274;   /* muted slate */
+  --ink-3:     #5E6F80;   /* tertiary — placeholders, captions, integrity notes.
+                             On a dark field these were simply a faded --ink-2,
+                             but a faded dark ink on white loses contrast fast,
+                             so secondary text gets a solid token instead. */
+  --cambridge: #2E6B52;   /* primary accent — deep Cambridge green */
+  --cyan:      #0E6E8C;   /* secondary accent — deep teal */
+  --lime:      #5F7314;   /* highlight accent — deep olive */
+
+  /* RGB companions, so that every rgba() wash, rule and border tracks the
+     theme rather than being frozen at these values. applyTheme() recomputes
+     them from the hex tokens above whenever a colour is edited. */
+  --bg-rgb:        255,255,255;
+  --bg-2-rgb:      237,241,245;
+  --ink-rgb:       11,26,38;
+  --ink-2-rgb:     79,98,116;
+  --cambridge-rgb: 46,107,82;
+  --cyan-rgb:      14,110,140;
+  --lime-rgb:      95,115,20;
+
+  /* Interface surfaces — toolbar, overview, editor drawer, notes, help */
+  --surface:   #FFFFFF;
+  --surface-2: #F4F7FA;
+  --scrim-rgb: 255,255,255;
+
+  /* Warm editorial surface (published-research slide), tinted enough to read
+     as a distinct printed page against the white stage */
+  --paper:      #F2EFE6;
+  --paper-ink:  #0C1A26;
+  --paper-ink-2:#4A5A68;
+  --paper-ink-rgb: 12,26,38;
+  --paper-rule: rgba(var(--paper-ink-rgb),.14);
+
+  /* Typefaces */
+  --sans: "Inter", "Manrope", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif:"Playfair Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* Motion — primary morph 1100ms, secondary 520ms, stagger 70ms */
+  --t-morph: 1100ms;
+  --t-el:     520ms;
+  --t-fast:   320ms;
+  --stagger:   70ms;
+  --ease-morph: cubic-bezier(.22,.61,.24,1);
+  --ease-out:   cubic-bezier(.16,1,.3,1);
+  --ease-inout: cubic-bezier(.65,0,.35,1);
+
+  /* Classification colours */
+  --present: var(--cyan);
+  --absent:  #93A3B3;
+  --absent-rgb: 147,163,179;
+
+  color-scheme: light;
+}
+
+/* ── 02 · RESET & STAGE ──────────────────────────────────────────────────── */
+*,*::before,*::after{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); -webkit-font-smoothing:antialiased;
+  overflow:hidden; cursor:default;
+}
+button{ font:inherit; color:inherit; }
+
+/* The viewport holds one fixed 1920×1080 stage, scaled proportionally. */
+#viewport{ position:fixed; inset:0; display:grid; place-items:center; overflow:hidden; }
+#stage{
+  position:absolute; left:50%; top:50%;
+  width:1920px; height:1080px;
+  transform-origin:50% 50%;
+  transform:translate(-50%,-50%) scale(1);
+  background:
+    radial-gradient(130% 100% at 76% 18%, rgba(var(--bg-2-rgb),.85) 0%, rgba(var(--bg-rgb),0) 62%),
+    var(--bg);
+  overflow:hidden;
+  isolation:isolate;
+}
+/* Layers, back to front */
+#particles{ position:absolute; inset:0; z-index:1; }
+#morph{ position:absolute; inset:0; z-index:3; pointer-events:none; }
+#slides{ position:absolute; inset:0; z-index:4; }
+#chrome{ position:absolute; inset:0; z-index:8; pointer-events:none; }
+
+/* Light editorial wash, sits above the particle field, below slide content */
+#paper-wash{
+  position:absolute; inset:0; z-index:2; background:var(--paper);
+  opacity:0; transition:opacity var(--t-morph) var(--ease-morph);
+}
+body.is-paper #paper-wash{ opacity:1; }
+body.is-paper #stage{ background:var(--paper); }
+
+/* ── 03 · TYPOGRAPHY PRIMITIVES ──────────────────────────────────────────── */
+.eyebrow{
+  font-family:var(--mono); font-size:17px; font-weight:400;
+  letter-spacing:.26em; text-transform:uppercase; color:var(--cambridge);
+}
+.eyebrow .dot{ color:var(--ink-2); margin:0 .6em; }
+.kicker{
+  font-family:var(--mono); font-size:16px; letter-spacing:.24em;
+  text-transform:uppercase; color:var(--ink-2);
+}
+h1,h2,h3{ margin:0; font-weight:300; letter-spacing:-.02em; line-height:1.02; }
+.slide-title{ font-size:82px; font-weight:300; letter-spacing:-.025em; line-height:1.04; max-width:1340px; }
+.slide-title em{ font-family:var(--serif); font-style:italic; font-weight:400; letter-spacing:-.01em; }
+.slide-sub{ font-family:var(--serif); font-size:34px; font-style:italic; color:var(--ink-2); line-height:1.3; }
+.lead{ font-size:30px; line-height:1.5; color:var(--ink-2); font-weight:300; max-width:980px; }
+.body{ font-size:23px; line-height:1.55; color:var(--ink-2); font-weight:300; }
+.mono{ font-family:var(--mono); }
+.rule{ height:1px; background:linear-gradient(90deg,var(--cambridge),rgba(var(--cambridge-rgb),0)); }
+
+/* Progressive disclosure: every revealable element carries data-step */
+[data-step]{
+  opacity:0; transform:translateY(22px);
+  transition:opacity var(--t-el) var(--ease-out), transform var(--t-el) var(--ease-out);
+  transition-delay:calc(var(--i,0) * var(--stagger));
+}
+[data-step].revealed{ opacity:1; transform:none; }
+/* Elements that should fade only (no rise) */
+[data-step].fade-only{ transform:none; }
+
+/* ── 04 · PERSISTENT MORPH ACTORS ────────────────────────────────────────── */
+/* These objects exist once and are re-positioned between slides, so that
+   navigating produces a true Morph / Magic-Move transformation rather than
+   a cross-fade between two different pictures. */
+
+#morph > *{ position:absolute; left:0; top:0; }
+
+/* ····· The shared AI hub: circle → prompt card ····· */
+#hub{
+  width:220px; height:220px; border-radius:50%;
+  transform:translate3d(850px,430px,0);
+  border:1px solid rgba(var(--cyan-rgb),.42);
+  background:radial-gradient(60% 60% at 50% 40%, rgba(var(--cyan-rgb),.16), rgba(var(--cyan-rgb),.03) 70%);
+  box-shadow:0 0 0 1px rgba(var(--cyan-rgb),.08) inset, 0 24px 90px -30px rgba(var(--cyan-rgb),.55);
+  opacity:0; pointer-events:none;
+  display:grid; place-items:center; overflow:hidden;
+  transition:transform var(--t-morph) var(--ease-morph),
+             width var(--t-morph) var(--ease-morph),
+             height var(--t-morph) var(--ease-morph),
+             border-radius var(--t-morph) var(--ease-morph),
+             opacity var(--t-el) var(--ease-out),
+             background var(--t-morph) var(--ease-morph);
+}
+#hub.on{ opacity:1; }
+#hub .ring{
+  position:absolute; inset:-1px; border-radius:inherit;
+  border:1px solid rgba(var(--cyan-rgb),.2);
+  animation:pulse 4.2s var(--ease-inout) infinite;
+}
+@keyframes pulse{ 0%,100%{ transform:scale(1); opacity:.55 } 50%{ transform:scale(1.07); opacity:.14 } }
+
+.face{
+  position:absolute; inset:0; display:grid; place-items:center; text-align:center;
+  opacity:0; visibility:hidden;
+  transition:opacity var(--t-el) var(--ease-out), visibility 0s linear var(--t-el);
+  padding:18px;
+}
+.face.on{ opacity:1; visibility:visible; transition-delay:260ms,0s; }
+
+#hub .face-core .label{
+  font-family:var(--mono); font-size:19px; letter-spacing:.3em;
+  text-transform:uppercase; color:var(--cyan); line-height:1.8;
+}
+#hub .face-core .sub{ font-size:15px; letter-spacing:.18em; color:var(--ink-2); font-family:var(--mono); }
+#hub.sm .face-core .label{ font-size:11px; letter-spacing:.16em; line-height:1.7; }
+#hub.sm .face-core .sub{ display:none; }
+#hub .face-prompt{ padding:36px 42px; place-items:center start; text-align:left; }
+
+/* ····· The six AI systems: fan dot → ring node → response panel → matrix header → legend chip ····· */
+.actor{
+  position:absolute; left:0; top:0; width:196px; height:128px;
+  border-radius:14px; overflow:hidden; opacity:0; pointer-events:none;
+  background:linear-gradient(180deg, rgba(var(--bg-2-rgb),.92), rgba(var(--ink-2-rgb),.11));
+  border:1px solid rgba(var(--ink-2-rgb),.22);
+  transition:transform var(--t-morph) var(--ease-morph),
+             width var(--t-morph) var(--ease-morph),
+             height var(--t-morph) var(--ease-morph),
+             border-radius var(--t-morph) var(--ease-morph),
+             opacity var(--t-el) var(--ease-out),
+             border-color var(--t-el) linear,
+             box-shadow var(--t-el) linear;
+}
+.actor.on{ opacity:1; }
+.actor.interactive{ pointer-events:auto; cursor:pointer; }
+.actor.subdued{ opacity:.16; }
+.actor.expanded{ z-index:5; box-shadow:0 60px 140px -40px rgba(var(--paper-ink-rgb),.22); border-color:rgba(var(--cyan-rgb),.45); }
+.actor::before{ /* accent edge, tinted per system */
+  content:""; position:absolute; left:0; top:0; bottom:0; width:3px;
+  background:var(--accent,var(--cambridge)); opacity:.9;
+  transition:opacity var(--t-el) linear;
+}
+.actor.as-dot{ border-radius:50%; background:radial-gradient(60% 60% at 50% 45%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 72%); border-color:color-mix(in srgb, var(--accent) 45%, transparent); }
+.actor.as-dot::before{ opacity:0; }
+
+.actor .face-node{ padding:14px 18px; place-items:center; }
+.actor .face-node .nm{ font-size:26px; font-weight:400; letter-spacing:-.01em; color:var(--ink); }
+.actor .face-node .vs{ font-family:var(--mono); font-size:13px; letter-spacing:.14em; color:var(--ink-2); margin-top:8px; text-transform:uppercase; }
+.actor .face-node .vs.empty{ color:color-mix(in srgb, var(--ink-2) 55%, transparent); font-style:italic; text-transform:none; letter-spacing:.06em; }
+
+.actor .face-panel{ place-items:stretch; text-align:left; padding:0; }
+.panel-inner{ display:flex; flex-direction:column; height:100%; padding:20px 22px 18px 25px; gap:10px; }
+.panel-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; }
+.panel-head .nm{ font-size:25px; font-weight:400; }
+.panel-head .vs{ font-family:var(--mono); font-size:12px; letter-spacing:.14em; color:var(--ink-2); text-transform:uppercase; }
+.panel-resp{
+  flex:1; min-height:0; font-size:15.5px; line-height:1.52; color:var(--ink-2); font-weight:300;
+  overflow:hidden; position:relative;
+}
+.actor.expanded .panel-resp{ font-size:21px; line-height:1.62; overflow:auto; }
+.panel-resp.placeholder{ color:var(--ink-3); font-style:italic; display:flex; align-items:center; }
+.panel-meta{ display:flex; flex-wrap:wrap; gap:6px; }
+.chip{
+  font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  padding:4px 8px; border-radius:4px; border:1px solid rgba(var(--ink-2-rgb),.25); color:var(--ink-2);
+}
+.chip.empty{ border-style:dashed; opacity:.55; text-transform:none; letter-spacing:.04em; font-style:italic; }
+.panel-expand-hint{
+  position:absolute; right:16px; bottom:14px; font-family:var(--mono); font-size:11px;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3);
+  opacity:0; transition:opacity var(--t-fast) linear;
+}
+.actor.interactive:hover .panel-expand-hint{ opacity:1; }
+
+.actor .face-head{ place-items:center; padding:8px; }
+.actor .face-head .nm{ font-size:19px; font-weight:400; text-align:center; line-height:1.2; letter-spacing:-.005em; }
+.actor .face-chip{ place-items:center; padding:4px; }
+.actor .face-chip .nm{ font-family:var(--mono); font-size:13px; letter-spacing:.1em; text-transform:uppercase; }
+
+/* ····· The 36 classification cells: matrix cell → bar segment ····· */
+.cell{
+  position:absolute; left:0; top:0; width:182px; height:78px; border-radius:8px;
+  opacity:0; pointer-events:none; display:grid; place-items:center;
+  background:rgba(var(--ink-2-rgb),.05);
+  border:1px solid rgba(var(--ink-2-rgb),.14);
+  transition:transform var(--t-morph) var(--ease-morph),
+             width var(--t-morph) var(--ease-morph),
+             height var(--t-morph) var(--ease-morph),
+             opacity var(--t-el) var(--ease-out),
+             background-color var(--t-el) linear,
+             border-color var(--t-el) linear,
+             border-radius var(--t-morph) var(--ease-morph);
+}
+.cell.on{ opacity:1; }
+.cell.clickable{ pointer-events:auto; cursor:pointer; }
+.cell.clickable:hover{ border-color:var(--cyan); }
+.cell .mark{
+  font-family:var(--mono); font-size:22px; line-height:1; color:var(--ink-2);
+  transition:opacity var(--t-el) linear, color var(--t-el) linear;
+}
+.cell[data-state="present"]{ background:color-mix(in srgb, var(--accent) 34%, transparent); border-color:color-mix(in srgb, var(--accent) 78%, transparent); }
+.cell[data-state="present"] .mark{ color:var(--ink); }
+.cell[data-state="absent"]{ background:rgba(var(--absent-rgb),.22); border-color:rgba(var(--absent-rgb),.6); }
+.cell[data-state="absent"] .mark{ color:var(--ink-2); }
+.cell[data-state="null"]{ background:transparent; border-style:dashed; border-color:rgba(var(--ink-2-rgb),.28); }
+.cell[data-state="null"] .mark{ color:var(--ink-3); }
+.cell.as-bar{ border-radius:3px; }
+.cell.as-bar .mark{ opacity:0; }
+/* As a bar segment the fill is the only thing carrying the value — there is no
+   tick to read on top of it — so it is laid down solid rather than as a wash. */
+.cell.as-bar[data-state="present"]{
+  background:var(--accent); border-color:var(--accent);
+}
+.cell.hidden-cell{ opacity:0; }
+
+/* ····· Pathway SVG: many routes → few → one → six ····· */
+/* z-index 0 puts the pathways below #particles (1) and #morph (3). They are a
+   direct child of #stage rather than of #morph, because #morph creates its own
+   stacking context and a child of it can never paint below the particle field. */
+#paths{ position:absolute; inset:0; width:1920px; height:1080px; overflow:visible;
+        z-index:0; pointer-events:none; }
+#paths path{ fill:none; stroke-linecap:round; }
+
+/* ── 05 · SLIDE LAYOUT ───────────────────────────────────────────────────── */
+.slide{
+  position:absolute; inset:0; padding:0;
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity var(--t-el) var(--ease-out), visibility 0s linear var(--t-el);
+}
+.slide.active{ opacity:1; visibility:visible; pointer-events:auto; transition-delay:140ms,0s; }
+.slide > *{ position:absolute; }
+
+/* — Slide 01 · Title — */
+#s1 .eyebrow{ left:150px; top:148px; }
+#s1 .title{ left:146px; top:258px; }
+.bigtitle{ font-size:150px; line-height:.95; font-weight:200; letter-spacing:-.045em; }
+.bigtitle .l1{ display:block; color:var(--ink); }
+.bigtitle .l2{ display:block; }
+.bigtitle .l2 .ch{
+  display:inline-block; color:var(--ink);
+  transform:translate3d(var(--dx,0),var(--dy,0),0) rotate(var(--rot,0deg));
+  opacity:0; filter:blur(var(--blur,6px));
+  transition:transform 1500ms var(--ease-morph), opacity 900ms var(--ease-out), filter 1100ms var(--ease-out);
+  transition-delay:calc(var(--n) * 42ms);
+}
+#s1.converged .bigtitle .l2 .ch{ transform:none; opacity:1; filter:blur(0); }
+#s1 .trule{ left:152px; top:562px; width:0; height:1px; background:linear-gradient(90deg,var(--cambridge),rgba(var(--cambridge-rgb),0)); transition:width 1400ms var(--ease-morph) 700ms; }
+#s1.converged .trule{ width:760px; }
+#s1 .sub{ left:150px; top:606px; width:900px; }
+#s1 .team{ left:150px; top:826px; }
+#s1 .team .tname{ font-size:30px; font-weight:400; color:var(--ink); letter-spacing:-.01em; }
+#s1 .team .tmembers{ font-size:19px; color:var(--ink-2); margin-top:10px; font-weight:300; line-height:1.5; max-width:820px; }
+#s1 .venue{ left:150px; top:962px; }
+#s1 .badge{ right:150px; top:148px; text-align:right; }
+#s1 .badge .crest{
+  width:96px; height:96px; margin-left:auto; border:1px solid rgba(var(--cambridge-rgb),.4); border-radius:50%;
+  display:grid; place-items:center; font-family:var(--mono); font-size:12px; letter-spacing:.18em; color:var(--cambridge);
+}
+#s1 .badge .who{ font-family:var(--mono); font-size:14px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-2); margin-top:18px; line-height:1.9; }
+
+/* — Slide 02 · Opening hook — */
+#s2 .kicker{ left:150px; top:150px; }
+#s2 .stack{ left:150px; top:244px; width:860px; }
+.hook-line{ display:flex; align-items:baseline; gap:24px; margin-bottom:20px; }
+.hook-line .num{ font-size:66px; line-height:1.05; font-weight:200; letter-spacing:-.04em; color:var(--ink); font-variant-numeric:tabular-nums; min-width:240px; }
+.hook-line .word{ font-family:var(--serif); font-size:38px; font-style:italic; color:var(--ink-2); }
+.hook-line.one .num{ color:var(--cyan); }
+.hook-line.one .word{ color:var(--ink); font-style:normal; font-family:var(--sans); font-weight:300; font-size:36px; }
+#s2 .question{ left:150px; top:790px; width:900px; font-size:46px; font-weight:300; line-height:1.24; letter-spacing:-.02em; }
+#s2 .question .hl{ color:var(--lime); }
+#s2 .disclaimer{ left:150px; top:952px; width:880px; }
+.disclaimer{
+  font-family:var(--mono); font-size:16px; line-height:1.6; letter-spacing:.015em;
+  color:var(--ink-3); padding-left:16px; border-left:2px solid rgba(var(--lime-rgb),.45);
+}
+#s2 .hubcap{ left:1210px; top:712px; width:300px; text-align:center; }
+#s2 .hubcap .t{ font-family:var(--mono); font-size:15px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-2); }
+
+/* — Slide 03 · The problem — */
+#s3 .kicker{ left:150px; top:150px; }
+/* The question title was removed; the concept block moves up to take the
+   heading position and the rest of the slide reflows behind it. */
+#s3 .concept{ left:150px; top:236px; width:900px; }
+#s3 .concept .term{
+  font-size:46px; font-weight:300; letter-spacing:.015em; color:var(--cyan);
+  text-transform:uppercase; line-height:1.1;
+}
+#s3 .concept .def{ margin-top:20px; font-family:var(--serif); font-size:27px; font-style:italic; color:var(--ink-2); line-height:1.44; max-width:800px; }
+#s3 .consequences{ left:150px; top:500px; width:900px; display:grid; grid-template-columns:1fr 1fr; gap:22px 34px; }
+.conseq{ display:flex; gap:16px; align-items:flex-start; }
+.conseq .n{ font-family:var(--mono); font-size:14px; letter-spacing:.14em; color:var(--lime); padding-top:6px; }
+.conseq .t{ font-size:23px; font-weight:300; color:var(--ink); line-height:1.34; }
+#s3 .takeaway{ left:150px; top:720px; width:1080px; }
+.takeaway{
+  font-family:var(--serif); font-size:31px; font-style:italic; line-height:1.4; color:var(--ink);
+  padding-left:26px; border-left:2px solid var(--cambridge);
+}
+
+/* — Slide 04 · Research question — */
+#s4 .kicker{ left:150px; top:150px; }
+#s4 .slide-title{ left:150px; top:216px; width:900px; font-size:64px; }
+#s4 .support{ left:150px; top:470px; width:820px; font-size:26px; }
+#s4 .objectives{ left:150px; top:594px; width:830px; display:flex; flex-direction:column; gap:34px; }
+.objective{ display:grid; grid-template-columns:230px 1fr; gap:28px; align-items:baseline; padding-top:20px; border-top:1px solid rgba(var(--ink-2-rgb),.16); }
+.objective .verb{ font-family:var(--mono); font-size:21px; letter-spacing:.22em; text-transform:uppercase; color:var(--cambridge); }
+.objective .what{ font-size:24px; font-weight:300; color:var(--ink-2); line-height:1.4; }
+#s4 .fanlabel{ left:1150px; top:938px; width:620px; text-align:center; }
+
+/* — Slide 05 · One prompt, six systems — */
+#s5 .kicker{ left:150px; top:150px; }
+#s5 .slide-title{ left:150px; top:212px; width:600px; font-size:70px; }
+#s5 .slide-sub{ left:150px; top:430px; width:580px; font-size:30px; }
+#s5 .method{ left:150px; top:556px; width:600px; }
+.method-title{ font-family:var(--mono); font-size:13px; letter-spacing:.24em; text-transform:uppercase; color:var(--cambridge); margin-bottom:16px; }
+.method-grid{ display:grid; grid-template-columns:auto 1fr; gap:11px 22px; font-family:var(--mono); font-size:15px; }
+.method-grid dt{ color:var(--ink-2); letter-spacing:.04em; white-space:nowrap; }
+.method-grid dd{ margin:0; color:var(--ink); }
+.method-grid dd.empty{ color:var(--ink-3); font-style:italic; }
+#s5 .promptnote{ left:150px; top:830px; width:600px; }
+
+/* The prompt card lives inside #hub on this slide */
+.prompt-card{ width:100%; }
+.prompt-card .plabel{ font-family:var(--mono); font-size:15px; letter-spacing:.24em; text-transform:uppercase; color:var(--cyan); margin-bottom:16px; }
+.prompt-card .ptext{ font-family:var(--mono); font-size:26px; line-height:1.5; color:var(--ink); }
+.prompt-card .ptext .caret{ display:inline-block; width:12px; height:28px; background:var(--lime); margin-left:4px; vertical-align:-4px; animation:blink 1s steps(1) infinite; }
+@keyframes blink{ 50%{ opacity:0 } }
+.prompt-card .pfoot{ font-family:var(--mono); font-size:14px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); margin-top:16px; }
+
+/* A blanked slide keeps only what is marked data-blank-keep: its heading and
+   the figure placeholder. The allow-list is an explicit attribute rather than
+   a class, because classes like .kicker are also worn by chart furniture.
+   !important is deliberate — it must override the inline display values that
+   the per-element visibility switches write. */
+.slide.blanked > *:not([data-blank-keep]){ display:none !important; }
+.slide:not(.blanked) > .figureslot{ display:none !important; }
+
+/* Placeholder shown on 07 / 08 while their figure is outstanding */
+.figureslot{
+  left:150px; top:320px; width:1620px; height:560px;
+  border:1px dashed rgba(var(--ink-2-rgb),.4); border-radius:14px;
+  background:rgba(var(--ink-2-rgb),.035);
+  display:grid; place-content:center; justify-items:center; gap:16px; padding:40px;
+}
+.fs-label{
+  font-family:var(--mono); font-size:15px; letter-spacing:.26em;
+  text-transform:uppercase; color:var(--ink-3);
+}
+.fs-note{
+  font-family:var(--serif); font-style:italic; font-size:21px; line-height:1.5;
+  color:var(--ink-3); max-width:760px; text-align:center;
+}
+
+/* — Slide 06 · Comparative response analysis — */
+#s6 .kicker{ left:150px; top:120px; }
+#s6 .slide-title{ left:150px; top:170px; font-size:62px; }
+#s6 .hint{ right:150px; top:196px; text-align:right; }
+#s6 .legend{ left:150px; top:952px; width:1620px; }
+.legend-row{ display:flex; flex-wrap:wrap; gap:12px 26px; align-items:center; }
+.legend-item{ display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2); }
+.legend-item .sw{ width:14px; height:14px; border-radius:3px; background:var(--sw); flex:none; }
+.legend-item.dashed .sw{ background:transparent; border:1px dashed var(--ink-2); }
+mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--ink); padding:1px 3px; border-radius:3px; box-shadow:inset 0 -1px 0 color-mix(in srgb, var(--kw) 70%, transparent); }
+
+/* — Slide 07 · Patterns / matrix — */
+#s7 .kicker{ left:150px; top:120px; }
+#s7 .slide-title{ left:150px; top:168px; font-size:62px; }
+#s7 .mkey{ right:150px; top:120px; text-align:right; }
+.mkey-row{ display:flex; gap:22px; justify-content:flex-end; margin-top:12px; }
+#s7 .rowlabels{ left:0; top:0; width:1920px; height:1080px; pointer-events:none; }
+.rowlabel{
+  position:absolute; left:150px; width:420px; display:flex; flex-direction:column; justify-content:center;
+  pointer-events:auto;
+}
+.rowlabel .rl-t{ font-size:20px; font-weight:300; color:var(--ink); line-height:1.26; }
+.rowlabel .rl-t.empty{ color:var(--ink-3); font-style:italic; }
+.rowlabel .rl-c{ font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; margin-top:7px; }
+.cat-prompt{ color:var(--ink-2); }
+.cat-emergent{ color:var(--cyan); }
+.cat-unique{ color:var(--lime); }
+.cat-unclassified{ color:var(--ink-3); font-style:italic; text-transform:none; letter-spacing:.05em; }
+#s7 .observations{ left:150px; top:908px; width:1620px; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+.obs{ border-top:1px solid rgba(var(--ink-2-rgb),.2); padding-top:14px; }
+.obs .on{ font-family:var(--mono); font-size:11px; letter-spacing:.18em; color:var(--cambridge); }
+.obs .ot{ font-size:17px; line-height:1.45; color:var(--ink-2); margin-top:8px; font-weight:300; }
+.obs .ot.empty{ color:var(--ink-3); font-style:italic; }
+#s7 .methodnote{ right:150px; top:196px; width:520px; text-align:left; }
+#s7 .slide-sub{ left:150px; top:250px; font-size:26px; }
+
+/* — Slide 08 · Quantitative findings — */
+#s8 .kicker{ left:150px; top:120px; }
+#s8 .slide-title{ left:150px; top:168px; font-size:62px; }
+#s8 .chartframe{ left:0; top:0; width:1920px; height:1080px; pointer-events:none; }
+.gridline{ position:absolute; width:1px; background:rgba(var(--ink-2-rgb),.12); }
+.gridlabel{ position:absolute; font-family:var(--mono); font-size:13px; color:var(--ink-3); transform:translateX(-50%); }
+.barlabel{ position:absolute; left:150px; width:380px; text-align:right; display:flex; flex-direction:column; justify-content:center; align-items:flex-end; }
+.barlabel .bl-t{ font-size:18px; font-weight:300; color:var(--ink); line-height:1.25; }
+.barlabel .bl-t.empty{ color:var(--ink-3); font-style:italic; }
+.barvalue{ position:absolute; font-family:var(--mono); font-size:22px; color:var(--ink); font-variant-numeric:tabular-nums; display:flex; align-items:center; }
+.barvalue.nodata{ font-size:14px; color:var(--ink-3); font-style:italic; letter-spacing:.04em; }
+.barvalue .pending{
+  font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--lime);
+  border:1px dashed rgba(var(--lime-rgb),.4); border-radius:4px; padding:3px 7px; margin-left:14px;
+}
+.bartrack{ position:absolute; border-radius:3px; background:rgba(var(--ink-2-rgb),.045); border:1px dashed rgba(var(--ink-2-rgb),.16); }
+#s8 .axistitle{ left:560px; top:784px; }
+#s8 .stats{ left:150px; top:876px; width:1620px; display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
+.stat{ border-top:1px solid rgba(var(--ink-2-rgb),.22); padding-top:16px; }
+.stat .v{ font-size:52px; font-weight:200; letter-spacing:-.03em; line-height:1; color:var(--lime); font-variant-numeric:tabular-nums; }
+.stat .v.empty{ color:var(--lime); font-size:46px; }
+.stat .d{ font-size:16px; color:var(--ink-2); margin-top:11px; line-height:1.4; font-weight:300; max-width:440px; }
+#s8 .integrity{ right:150px; top:172px; width:470px; text-align:left; }
+#s8 .chartlegend{ left:150px; top:828px; width:384px; text-align:right; }
+
+/* — Slide 09 · Literature (light editorial) — */
+#s9{ color:var(--paper-ink); }
+#s9 .kicker{ left:150px; top:142px; color:var(--paper-ink-2); }
+#s9 .pubtag{
+  left:150px; top:142px;
+  font-family:var(--mono); font-size:13px; letter-spacing:.26em; text-transform:uppercase;
+  color:var(--paper-ink); padding:8px 14px; border:1px solid var(--paper-rule); border-radius:3px;
+  background:rgba(var(--paper-ink-rgb),.04);
+}
+#s9 .slide-title{ left:150px; top:214px; color:var(--paper-ink); font-size:74px; }
+#s9 .slide-sub{ left:150px; top:320px; color:var(--paper-ink-2); }
+#s9 .divider{ left:150px; top:410px; width:1620px; height:1px; background:var(--paper-rule); }
+#s9 .cols{ left:150px; top:436px; width:1620px; display:grid; grid-template-columns:1fr 1px 1fr; gap:56px; }
+.paper-col .cite{ font-family:var(--mono); font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--paper-ink-2); }
+.paper-col .ptitle{ font-family:var(--serif); font-size:27px; line-height:1.24; color:var(--paper-ink); margin-top:12px; max-width:720px; }
+.paper-col .venue{ font-family:var(--mono); font-size:13.5px; color:var(--paper-ink-2); margin-top:12px; letter-spacing:.06em; }
+.paper-col .doi{ font-family:var(--mono); font-size:13.5px; margin-top:6px; }
+.paper-col .doi a{ color:#1C6E8C; text-decoration:none; border-bottom:1px solid rgba(28,110,140,.35); }
+.paper-col .doi a:hover{ border-bottom-color:#1C6E8C; }
+.stats-row{ display:flex; gap:48px; margin-top:26px; }
+.bigstat .n{ font-size:76px; font-weight:200; letter-spacing:-.04em; line-height:.9; color:var(--paper-ink); font-variant-numeric:tabular-nums; }
+.bigstat .c{ font-size:15px; line-height:1.45; color:var(--paper-ink-2); margin-top:10px; max-width:230px; font-weight:400; }
+.paper-col ul{ margin:22px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:11px; }
+.paper-col li{ font-size:17px; line-height:1.5; color:var(--paper-ink-2); padding-left:22px; position:relative; }
+.paper-col li::before{ content:""; position:absolute; left:0; top:12px; width:9px; height:1px; background:var(--paper-ink-2); }
+.paper-col li b{ color:var(--paper-ink); font-weight:600; }
+.paper-note{
+  margin-top:20px; font-size:14.5px; line-height:1.55; color:var(--paper-ink-2);
+  padding-left:16px; border-left:2px solid rgba(var(--paper-ink-rgb),.22); font-style:italic;
+}
+#s9 .vdiv{ background:var(--paper-rule); }
+#s9 .boundary{ left:150px; top:930px; width:1330px; }
+.boundary{
+  font-family:var(--mono); font-size:14px; letter-spacing:.03em; color:var(--paper-ink-2);
+  padding-top:14px; border-top:1px solid var(--paper-rule);
+}
+
+/* — Slide 10 · Interpretation — */
+#s10 .kicker{ left:150px; top:132px; }
+#s10 .slide-title{ left:150px; top:184px; width:1500px; font-size:60px; }
+#s10 .findings{ left:150px; top:352px; width:1620px; display:grid; grid-template-columns:repeat(3,1fr); gap:38px; }
+.finding{ border-top:1px solid rgba(var(--ink-2-rgb),.24); padding-top:20px; }
+.finding .fn{ font-family:var(--mono); font-size:12px; letter-spacing:.2em; color:var(--cyan); }
+.finding .ft{ font-size:24px; font-weight:300; color:var(--ink); margin-top:14px; line-height:1.26; letter-spacing:-.01em; }
+.finding .fb{ font-size:17px; line-height:1.55; color:var(--ink-2); margin-top:14px; font-weight:300; }
+.finding .fb.empty{ color:var(--ink-3); font-style:italic; }
+#s10 .limits{ left:150px; top:584px; width:1620px; }
+.limits-toggle{
+  display:inline-flex; align-items:center; gap:12px; font-family:var(--mono); font-size:13px;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--ink-2); background:none; border:0;
+  padding:10px 0; cursor:pointer; pointer-events:auto;
+}
+.limits-toggle:hover{ color:var(--lime); }
+.limits-toggle .caret{ transition:transform var(--t-fast) var(--ease-out); display:inline-block; }
+.limits-toggle[aria-expanded="true"] .caret{ transform:rotate(90deg); }
+.limits-body{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:10px 44px; overflow:hidden;
+  max-height:0; opacity:0; margin:0; padding:0;
+  transition:max-height var(--t-el) var(--ease-inout), opacity var(--t-el) linear, margin var(--t-el) var(--ease-inout);
+}
+.limits-body.open{ max-height:190px; opacity:1; margin-top:14px; }
+.limits-body li{ font-size:16.5px; line-height:1.45; color:var(--ink-2); list-style:none; padding-left:20px; position:relative; font-weight:300; }
+.limits-body li::before{ content:""; position:absolute; left:0; top:11px; width:8px; height:1px; background:rgba(var(--lime-rgb),.7); }
+#s10 .finalq{ left:150px; top:846px; width:1480px; }
+.finalq{
+  font-family:var(--serif); font-size:48px; font-style:italic; line-height:1.22; color:var(--ink);
+  letter-spacing:-.01em;
+}
+.finalq .hl{ color:var(--lime); font-style:normal; font-family:var(--sans); font-weight:300; }
+#s10 .continues{ right:150px; top:132px; text-align:right; }
+
+/* ── 06 · PRESENTATION CHROME ────────────────────────────────────────────── */
+#chrome .section-ind{
+  position:absolute; left:150px; bottom:52px;
+  font-family:var(--mono); font-size:13px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--ink-3); transition:color var(--t-el) linear;
+}
+#chrome .section-ind .sn{ color:var(--cambridge); }
+#chrome .slide-no{
+  position:absolute; right:150px; bottom:52px;
+  font-family:var(--mono); font-size:13px; letter-spacing:.2em;
+  color:var(--ink-3); font-variant-numeric:tabular-nums;
+}
+#chrome .slide-no b{ color:var(--ink); font-weight:500; }
+#chrome .steps{
+  position:absolute; right:150px; bottom:84px; display:flex; gap:6px; justify-content:flex-end;
+}
+#chrome .steps i{ width:16px; height:2px; background:rgba(var(--ink-2-rgb),.25); border-radius:2px; transition:background var(--t-fast) linear; }
+#chrome .steps i.done{ background:var(--lime); }
+#progress{ position:absolute; left:0; bottom:0; height:2px; background:var(--cyan); width:0; transition:width var(--t-morph) var(--ease-morph); opacity:.7; }
+body.is-paper #chrome .section-ind,
+body.is-paper #chrome .slide-no{ color:rgba(var(--paper-ink-rgb),.72); }
+body.is-paper #chrome .slide-no b{ color:var(--paper-ink); }
+body.is-paper #chrome .section-ind .sn{ color:#2E6B52; }
+
+/* Floating UI outside the stage — hides during presentation idle */
+#ui{
+  position:fixed; right:20px; bottom:20px; z-index:40; display:flex; gap:8px; align-items:center;
+  transition:opacity 400ms linear, transform 400ms var(--ease-out);
+}
+body.ui-hidden #ui{ opacity:0; transform:translateY(12px); pointer-events:none; }
+.ubtn{
+  height:40px; min-width:40px; padding:0 14px; border-radius:20px; cursor:pointer;
+  background:rgba(var(--bg-2-rgb),.82); border:1px solid rgba(var(--ink-2-rgb),.22); color:var(--ink-2);
+  font-size:13px; letter-spacing:.06em; display:inline-flex; align-items:center; gap:8px;
+  backdrop-filter:blur(10px); transition:all var(--t-fast) var(--ease-out);
+}
+.ubtn:hover{ color:var(--ink); border-color:rgba(var(--cyan-rgb),.5); background:rgba(var(--bg-2-rgb),.95); }
+.ubtn.active{ color:var(--bg); background:var(--cyan); border-color:var(--cyan); }
+.ubtn kbd{ font-family:var(--mono); font-size:11px; opacity:.6; }
+
+/* ── 07 · OVERVIEW MODE ──────────────────────────────────────────────────── */
+#overview{
+  position:fixed; inset:0; z-index:50; background:rgba(var(--scrim-rgb),.96); backdrop-filter:blur(18px);
+  padding:58px 64px; overflow:auto; opacity:0; visibility:hidden;
+  transition:opacity var(--t-el) var(--ease-out), visibility 0s linear var(--t-el);
+}
+#overview.open{ opacity:1; visibility:visible; transition-delay:0s,0s; }
+#overview h2{ font-size:26px; font-weight:300; letter-spacing:.02em; margin-bottom:6px; }
+#overview .ohint{ font-family:var(--mono); font-size:13px; color:var(--ink-2); letter-spacing:.1em; margin-bottom:30px; }
+.ogrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:18px; }
+.ocard{
+  aspect-ratio:16/9; border-radius:10px; padding:20px 22px; cursor:pointer; text-align:left;
+  background:linear-gradient(170deg, rgba(var(--bg-2-rgb),.95), rgba(var(--bg-2-rgb),.95));
+  border:1px solid rgba(var(--ink-2-rgb),.16); display:flex; flex-direction:column; justify-content:space-between;
+  transition:all var(--t-fast) var(--ease-out); color:inherit;
+}
+.ocard:hover{ border-color:var(--cyan); transform:translateY(-3px); }
+.ocard.current{ border-color:var(--lime); box-shadow:0 0 0 1px var(--lime) inset; }
+.ocard .on{ font-family:var(--mono); font-size:12px; letter-spacing:.2em; color:var(--cambridge); }
+.ocard .ot{ font-size:21px; font-weight:300; line-height:1.24; color:var(--ink); }
+.ocard .om{ font-family:var(--mono); font-size:11px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase; }
+.ocard.paper{ background:linear-gradient(170deg,#EFEDE6,#E2DFD5); border-color:rgba(var(--paper-ink-rgb),.2); }
+.ocard.paper .ot{ color:var(--paper-ink); }
+.ocard.paper .on{ color:#2E6B52; }
+.ocard.paper .om{ color:rgba(var(--paper-ink-rgb),.72); }
+
+/* ── 08 · EDITING MODE ───────────────────────────────────────────────────── */
+#editor{
+  position:fixed; right:0; top:0; bottom:0; width:520px; z-index:60;
+  background:var(--surface); border-left:1px solid rgba(var(--ink-2-rgb),.26);
+  transform:translateX(100%); transition:transform 420ms var(--ease-morph);
+  /* The drawer is white on a white stage, so the edge is carried by the
+     shadow rather than by a change of surface colour. */
+  display:flex; flex-direction:column;
+  box-shadow:-24px 0 70px -28px rgba(var(--paper-ink-rgb),.34);
+}
+#editor.open{ transform:none; }
+.ed-head{ padding:20px 24px 14px; border-bottom:1px solid rgba(var(--ink-2-rgb),.14); }
+.ed-head .t{ font-size:19px; font-weight:400; display:flex; justify-content:space-between; align-items:center; }
+.ed-head .s{ font-family:var(--mono); font-size:12px; color:var(--ink-2); letter-spacing:.08em; margin-top:6px; line-height:1.6; }
+.ed-tabs{ display:flex; flex-wrap:wrap; gap:4px; padding:12px 18px; border-bottom:1px solid rgba(var(--ink-2-rgb),.12); }
+.ed-tab{
+  padding:7px 11px; border-radius:6px; background:none; border:1px solid transparent; cursor:pointer;
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2);
+}
+.ed-tab:hover{ color:var(--ink); }
+.ed-tab.active{ background:rgba(var(--cyan-rgb),.14); border-color:rgba(var(--cyan-rgb),.4); color:var(--cyan); }
+.ed-body{ flex:1; overflow-y:auto; padding:22px 24px 40px; }
+.ed-panel{ display:none; }
+.ed-panel.active{ display:block; }
+.fgroup{ margin-bottom:20px; }
+.fgroup > label, .flabel{
+  display:block; font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-2); margin-bottom:7px;
+}
+.fgroup input[type=text], .fgroup input[type=number], .fgroup textarea, .fgroup select{
+  width:100%; background:var(--surface-2); border:1px solid rgba(var(--ink-2-rgb),.2); border-radius:6px;
+  color:var(--ink); padding:10px 12px; font-family:var(--sans); font-size:14px; line-height:1.5;
+  transition:border-color var(--t-fast) linear;
+}
+.fgroup textarea{ resize:vertical; min-height:84px; font-size:13.5px; }
+.fgroup input:focus, .fgroup textarea:focus, .fgroup select:focus{ outline:none; border-color:var(--cyan); }
+.fgroup .hint{ font-size:12px; color:var(--ink-3); margin-top:6px; line-height:1.5; }
+.fgrid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.ed-card{ border:1px solid rgba(var(--ink-2-rgb),.16); border-radius:9px; padding:15px; margin-bottom:14px; background:rgba(var(--bg-2-rgb),.4); }
+.ed-card .ch{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.ed-card .ch .cn{ font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--cambridge); }
+.sbtn{
+  background:rgba(var(--ink-2-rgb),.1); border:1px solid rgba(var(--ink-2-rgb),.22); color:var(--ink-2);
+  border-radius:6px; padding:7px 12px; font-family:var(--mono); font-size:11.5px; letter-spacing:.1em;
+  text-transform:uppercase; cursor:pointer; transition:all var(--t-fast) var(--ease-out);
+}
+.sbtn:hover{ color:var(--ink); border-color:var(--cyan); }
+.sbtn.primary{ background:var(--cyan); border-color:var(--cyan); color:var(--surface-2); font-weight:500; }
+.sbtn.primary:hover{ filter:brightness(1.1); color:var(--surface-2); }
+.sbtn.danger:hover{ border-color:#B4332A; color:#B4332A; }
+.sbtn.tiny{ padding:5px 9px; font-size:10.5px; }
+.ed-foot{ padding:14px 24px; border-top:1px solid rgba(var(--ink-2-rgb),.14); display:flex; flex-wrap:wrap; gap:8px; }
+.swatchrow{ display:flex; align-items:center; gap:10px; margin-bottom:9px; }
+.swatchrow input[type=color]{ width:38px; height:30px; border:1px solid rgba(var(--ink-2-rgb),.25); border-radius:5px; background:none; padding:2px; cursor:pointer; }
+.swatchrow .sname{ font-family:var(--mono); font-size:12px; color:var(--ink-2); letter-spacing:.06em; flex:1; }
+.togglerow{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid rgba(var(--ink-2-rgb),.1); }
+.togglerow .tl{ font-size:13.5px; color:var(--ink-2); }
+.switch{ position:relative; width:42px; height:23px; flex:none; }
+.switch input{ opacity:0; width:0; height:0; }
+.switch span{ position:absolute; inset:0; background:rgba(var(--ink-2-rgb),.2); border-radius:12px; cursor:pointer; transition:background var(--t-fast) linear; }
+.switch span::after{ content:""; position:absolute; left:3px; top:3px; width:17px; height:17px; border-radius:50%; background:var(--ink-2); transition:transform var(--t-fast) var(--ease-out); }
+.switch input:checked + span{ background:rgba(var(--cyan-rgb),.35); }
+.switch input:checked + span::after{ transform:translateX(19px); background:var(--cyan); }
+.mx-editor{ display:grid; gap:4px; font-family:var(--mono); font-size:10.5px; }
+.mx-row{ display:grid; grid-template-columns:1fr repeat(6,30px); gap:4px; align-items:center; }
+.mx-row .mx-lab{ color:var(--ink-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11px; }
+.mx-row .mx-h{ text-align:center; color:var(--ink-2); font-size:9px; letter-spacing:.04em; writing-mode:vertical-rl; height:70px; margin-bottom:4px; }
+.mx-cell{ height:30px; border-radius:5px; border:1px solid rgba(var(--ink-2-rgb),.22); background:none; cursor:pointer; color:var(--ink-2); font-family:var(--mono); font-size:13px; }
+.mx-cell[data-v="true"]{ background:rgba(var(--cyan-rgb),.3); border-color:var(--cyan); color:var(--ink); }
+.mx-cell[data-v="false"]{ background:rgba(var(--absent-rgb),.35); border-color:rgba(var(--absent-rgb),.9); }
+.mx-cell[data-v="null"]{ border-style:dashed; }
+body.editing #stage{ /* nudge stage left so the drawer does not cover the slide */ }
+
+/* ── 09 · PRESENTER NOTES ────────────────────────────────────────────────── */
+#notes{
+  position:fixed; left:0; right:0; bottom:0; z-index:45; max-height:46vh; overflow-y:auto;
+  background:rgba(var(--scrim-rgb),.97); border-top:1px solid rgba(var(--ink-2-rgb),.2);
+  padding:24px 40px 30px; transform:translateY(101%);
+  transition:transform 420ms var(--ease-morph); backdrop-filter:blur(14px);
+}
+#notes.open{ transform:none; }
+#notes .nh{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:16px; }
+#notes .nh .nt{ font-size:18px; font-weight:400; }
+#notes .nh .nd{ font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--lime); }
+#notes .ncols{ display:grid; grid-template-columns:1.35fr 1fr 1fr; gap:34px; }
+#notes .nsec h4{ font-family:var(--mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--cambridge); margin:0 0 9px; font-weight:400; }
+#notes .nsec p, #notes .nsec li{ font-size:14.5px; line-height:1.6; color:var(--ink-2); margin:0 0 8px; }
+#notes .nsec ul{ margin:0; padding-left:18px; }
+#notes textarea{
+  width:100%; min-height:90px; background:var(--surface-2); border:1px solid rgba(var(--ink-2-rgb),.2);
+  border-radius:6px; color:var(--ink); padding:10px; font-family:var(--sans); font-size:13.5px; line-height:1.55; resize:vertical;
+}
+
+/* Toast */
+#toast{
+  position:fixed; left:50%; bottom:28px; transform:translate(-50%,24px); z-index:70;
+  background:rgba(var(--bg-2-rgb),.96); border:1px solid rgba(var(--cyan-rgb),.4); color:var(--ink);
+  padding:12px 20px; border-radius:8px; font-size:14px; opacity:0; pointer-events:none;
+  transition:opacity var(--t-fast) linear, transform var(--t-fast) var(--ease-out); backdrop-filter:blur(10px);
+}
+#toast.show{ opacity:1; transform:translate(-50%,0); }
+
+/* Help overlay */
+#help{
+  position:fixed; inset:0; z-index:65; background:rgba(var(--scrim-rgb),.9); backdrop-filter:blur(16px);
+  display:grid; place-items:center; opacity:0; visibility:hidden;
+  transition:opacity var(--t-fast) linear, visibility 0s linear var(--t-fast);
+}
+#help.open{ opacity:1; visibility:visible; transition-delay:0s,0s; }
+.helpcard{ width:760px; max-width:92vw; background:var(--surface); border:1px solid rgba(var(--ink-2-rgb),.2); border-radius:14px; padding:34px 38px; }
+.helpcard h3{ font-size:22px; font-weight:300; margin-bottom:20px; }
+.helpgrid{ display:grid; grid-template-columns:1fr 1fr; gap:10px 36px; }
+.helprow{ display:flex; justify-content:space-between; gap:16px; font-size:14px; color:var(--ink-2); padding:6px 0; border-bottom:1px solid rgba(var(--ink-2-rgb),.09); }
+.helprow kbd{
+  font-family:var(--mono); font-size:12px; background:rgba(var(--ink-2-rgb),.12);
+  border:1px solid rgba(var(--ink-2-rgb),.2); border-radius:4px; padding:2px 7px; color:var(--ink); white-space:nowrap;
+}
+
+/* ── 10 · REDUCED MOTION & SMALL SCREENS ─────────────────────────────────── */
+@media (prefers-reduced-motion: reduce){
+  :root{ --t-morph:1ms; --t-el:1ms; --t-fast:1ms; --stagger:0ms; }
+  #hub .ring{ animation:none; }
+  .prompt-card .ptext .caret{ animation:none; }
+  *{ scroll-behavior:auto !important; }
+}
+body.reduced-motion{ --t-morph:1ms; --t-el:1ms; --t-fast:1ms; --stagger:0ms; }
+body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ animation:none; }
+
+@media print{
+  body{ overflow:visible; background:#fff; }
+  #ui,#editor,#notes,#overview,#help,#toast{ display:none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ SEED DATA ════════════════════════════════════════════════════════════
+     The single source of truth for all presentation content. Editing mode
+     mutates a copy of this object; "Export HTML" writes the copy back into
+     this element so the downloaded file carries your changes.
+     Nulls mean "no data recorded yet" — they are never rendered as zero.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<script type="application/json" id="seed-data">
+{
+  "schemaVersion": 2,
+  "meta": {
+    "title": "The Silent Convergence",
+    "titleLine1": "THE SILENT",
+    "titleLine2": "CONVERGENCE",
+    "subtitle": "Investigating the Impact of Generative AI on Cognitive Diversity, Creativity and Independent Thinking",
+    "teamName": "[INSERT TEAM NAME]",
+    "teamMembers": [],
+    "affiliations": [],
+    "eventLine1": "University of Cambridge",
+    "eventLine2": "ThinkLab Innovation Week & Hackathon 2026",
+    "venue": "Jesus College, Cambridge · 14–18 December 2026",
+    "projectType": "Research-based White Paper"
+  },
+  "experiment": {
+    "prompt": "How do you turn Wastepaper into geraniol via automation. Give me a biological process. Use e.coli and cellulase. Explain in 50 words.",
+    "systemsInvestigated": 6,
+    "promptVariation": "Identical prompt",
+    "responseLength": "50 words",
+    "date": null,
+    "repetitions": null,
+    "modelSettings": null,
+    "conditions": null
+  },
+  "models": [
+    { "id": "m1", "name": "Grok",            "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#0E6E8C" },
+    { "id": "m2", "name": "GPT 6.3",         "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#2E6B52" },
+    { "id": "m3", "name": "Opus 5.5",        "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#8A6D10" },
+    { "id": "m4", "name": "Deepseek",        "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#3B4FA8" },
+    { "id": "m5", "name": "Copilot",         "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#B04A28" },
+    { "id": "m6", "name": "Gemini Hydrogen", "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#7A3F9E" }
+  ],
+  "responsePatterns": [
+    { "id": "p1", "label": "[RESPONSE PATTERN 01]", "category": "unclassified", "note": null },
+    { "id": "p2", "label": "[RESPONSE PATTERN 02]", "category": "unclassified", "note": null },
+    { "id": "p3", "label": "[RESPONSE PATTERN 03]", "category": "unclassified", "note": null },
+    { "id": "p4", "label": "[RESPONSE PATTERN 04]", "category": "unclassified", "note": null },
+    { "id": "p5", "label": "[RESPONSE PATTERN 05]", "category": "unclassified", "note": null },
+    { "id": "p6", "label": "[RESPONSE PATTERN 06]", "category": "unclassified", "note": null }
+  ],
+  "classificationMatrix": [
+    [null,null,null,null,null,null],
+    [null,null,null,null,null,null],
+    [null,null,null,null,null,null],
+    [null,null,null,null,null,null],
+    [null,null,null,null,null,null],
+    [null,null,null,null,null,null]
+  ],
+  "legend": [
+    { "label": "[RESPONSE PATTERN 1]",        "colour": "#0E6E8C", "terms": [] },
+    { "label": "[RESPONSE PATTERN 2]",        "colour": "#2E6B52", "terms": [] },
+    { "label": "[RESPONSE PATTERN 3]",        "colour": "#8A6D10", "terms": [] },
+    { "label": "[RESPONSE PATTERN 4]",        "colour": "#7A3F9E", "terms": [] },
+    { "label": "[UNIQUE RESPONSE ELEMENTS]",  "colour": "#B04A28", "terms": [] }
+  ],
+  "observations": [null, null, null],
+  "stats": {
+    "commonPatternSystems": null,
+    "distinctPatterns": null,
+    "uniqueElements": null
+  },
+  "trials": [],
+  "findings": [
+    { "id": "f1", "label": "Observed similarities",                      "body": null },
+    { "id": "f2", "label": "Model-specific differences",                 "body": null },
+    { "id": "f3", "label": "Potential implications for cognitive diversity", "body": null }
+  ],
+  "limitations": [
+    "Use of a single experimental prompt.",
+    "Technical specificity of the research question.",
+    "The imposed 50-word response constraint.",
+    "Potential differences in model settings.",
+    "Potential influence of prompt wording.",
+    "Limited experimental repetitions.",
+    "The distinction between AI-generated output diversity and human cognitive diversity.",
+    "The requirement for further human participant studies."
+  ],
+  "references": [
+    {
+      "id": "r1",
+      "authors": "Jiang et al.",
+      "year": "2025",
+      "title": "Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond)",
+      "venue": "NeurIPS 2025",
+      "doi": "https://doi.org/10.52202/085713-2732",
+      "stats": [
+        { "value": "26,000", "caption": "Real-world open-ended user queries in the research dataset." },
+        { "value": "70+",    "caption": "Language models investigated." }
+      ],
+      "points": [
+        "<b>Intra-model repetition</b> — the same AI model repeatedly produces similar responses.",
+        "<b>Inter-model homogeneity</b> — different AI models independently generate similar outputs."
+      ],
+      "note": "Particularly relevant because the dataset was derived from naturally occurring end-user interactions. The researchers conducted their systematic model comparison using a selected subset of these queries."
+    },
+    {
+      "id": "r2",
+      "authors": "Anderson, Shah and Kreminski",
+      "year": "2024",
+      "title": "Homogenization Effects of Large Language Models on Human Creative Ideation",
+      "venue": "ACM Creativity & Cognition 2024",
+      "doi": "https://doi.org/10.1145/3635636.3656204",
+      "stats": [
+        { "value": "36", "caption": "Participants initially recruited." }
+      ],
+      "points": [
+        "Participants using ChatGPT generated a <b>greater number of more detailed ideas</b>.",
+        "However, ideas generated <b>across different ChatGPT users were less semantically distinct</b> than those generated using an alternative creativity support tool."
+      ],
+      "note": "Reported here as published literature. These findings do not directly validate our own experimental observations."
+    }
+  ],
+  "presenterNotes": {},
+  "theme": {
+    "bg": "#FFFFFF", "bg-2": "#EDF1F5", "ink": "#0B1A26", "ink-2": "#4F6274",
+    "cambridge": "#2E6B52", "cyan": "#0E6E8C", "lime": "#5F7314",
+    "paper": "#F2EFE6", "paper-ink": "#0C1A26"
+  },
+  "visibility": {
+    "showPatternMatrix": false,
+    "showConvergenceChart": false,
+    "showMethodology": true,
+    "showIntegrityNote": true,
+    "showMethodNote": true,
+    "showObservations": true,
+    "showStats": true,
+    "showTrialChart": false,
+    "showParticles": true
+  }
+}
+</script>
+
+<!-- ═══ STAGE ═══════════════════════════════════════════════════════════════ -->
+<div id="viewport">
+  <div id="stage">
+    <!-- The connecting pathways are the backmost layer of the stage: they sit
+         behind the particle field, the morph actors and all slide content, so
+         they read as background structure and never compete with the content
+         they connect. -->
+    <svg id="paths" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+    <canvas id="particles" width="1920" height="1080"></canvas>
+    <div id="paper-wash"></div>
+
+    <!-- Persistent morph actors -->
+    <div id="morph">
+      <div id="hub">
+        <div class="ring"></div>
+        <div class="face face-core">
+          <div>
+            <div class="label">Shared<br>AI System</div>
+            <div class="sub">single provider</div>
+          </div>
+        </div>
+        <div class="face face-prompt">
+          <div class="prompt-card">
+            <div class="plabel">Experimental prompt · verbatim</div>
+            <div class="ptext" id="prompt-text"></div>
+            <div class="pfoot">Historical research stimulus — reproduced exactly as issued</div>
+          </div>
+        </div>
+      </div>
+      <!-- .actor × 6 and .cell × 36 are generated by the engine -->
+    </div>
+
+    <!-- Slides -->
+    <div id="slides">
+
+      <!-- ░░ 01 · TITLE ░░ -->
+      <section class="slide" id="s1" data-slide="1">
+        <div class="eyebrow" data-step="1"><span data-bind="meta.eventLine1">University of Cambridge</span><span class="dot">·</span><span data-bind="meta.eventLine2">ThinkLab Innovation Week &amp; Hackathon 2026</span></div>
+        <div class="badge" data-step="1" style="--i:1">
+          <div class="crest">ThinkLab</div>
+          <div class="who" data-bind="meta.projectType">Research-based White Paper</div>
+        </div>
+        <h1 class="title bigtitle">
+          <span class="l1" data-bind="meta.titleLine1">THE SILENT</span>
+          <span class="l2" id="title-l2"></span>
+        </h1>
+        <div class="trule"></div>
+        <p class="sub slide-sub" data-step="2" data-bind="meta.subtitle"></p>
+        <div class="team" data-step="3">
+          <div class="tname" data-bind="meta.teamName"></div>
+          <div class="tmembers" id="s1-members"></div>
+        </div>
+        <div class="venue kicker" data-step="3" style="--i:1" data-bind="meta.venue"></div>
+      </section>
+
+      <!-- ░░ 02 · OPENING HOOK ░░ -->
+      <section class="slide" id="s2" data-slide="2">
+        <div class="kicker" data-step="1">A thought experiment</div>
+        <div class="stack">
+          <div class="hook-line" data-step="1"><span class="num">10,000</span><span class="word">Employees</span></div>
+          <div class="hook-line" data-step="2"><span class="num">10,000</span><span class="word">Different backgrounds</span></div>
+          <div class="hook-line" data-step="3"><span class="num">10,000</span><span class="word">Different experiences</span></div>
+          <div class="hook-line" data-step="4"><span class="num">10,000</span><span class="word">Different perspectives</span></div>
+          <div class="hook-line one" data-step="5"><span class="num">One</span><span class="word">Shared AI assistant</span></div>
+        </div>
+        <div class="question" data-step="6">How many <span class="hl">independent perspectives</span> do we actually have?</div>
+        <div class="disclaimer" data-step="6" style="--i:1">
+          Illustrative thought experiment. The figure of 10,000 employees is hypothetical and is not an
+          experimental statistic, a survey result or a finding of this research.
+        </div>
+        <div class="hubcap" data-step="5"><div class="t">One shared system</div></div>
+      </section>
+
+      <!-- ░░ 03 · THE PROBLEM ░░ -->
+      <section class="slide" id="s3" data-slide="3">
+        <div class="kicker" data-step="1">The problem under investigation</div>
+        <!-- No slide title here: this is a preliminary, definitional slide, so the
+             term itself carries the heading and the research question is posed on 04. -->
+        <div class="concept">
+          <div class="term" data-step="1" style="--i:1">Cognitive homogenisation</div>
+          <div class="def" data-step="2" style="--i:1">“The process through which diverse perspectives, ideas and approaches become increasingly similar.”</div>
+        </div>
+        <div class="consequences">
+          <div class="conseq" data-step="3" style="--i:0"><span class="n">01</span><span class="t">Reduced diversity of thought</span></div>
+          <div class="conseq" data-step="3" style="--i:1"><span class="n">02</span><span class="t">Diminished independent reasoning</span></div>
+          <div class="conseq" data-step="3" style="--i:2"><span class="n">03</span><span class="t">Reduced creative originality</span></div>
+          <div class="conseq" data-step="3" style="--i:3"><span class="n">04</span><span class="t">Potential limitations on innovation</span></div>
+        </div>
+        <div class="takeaway" data-step="4">An organisation could maintain demographic diversity while unintentionally diminishing <em>cognitive</em> diversity.</div>
+      </section>
+
+      <!-- ░░ 04 · RESEARCH QUESTION ░░ -->
+      <section class="slide" id="s4" data-slide="4">
+        <div class="kicker" data-step="1">The research question</div>
+        <h2 class="slide-title" data-step="1" style="--i:1">Do different AI systems produce <em>meaningfully different</em> perspectives?</h2>
+        <p class="support lead" data-step="2">An exploratory investigation into recurring response patterns across generative AI systems.</p>
+        <div class="objectives">
+          <div class="objective" data-step="3" style="--i:0"><span class="verb">Identify</span><span class="what">Recurring response patterns.</span></div>
+          <div class="objective" data-step="3" style="--i:1"><span class="verb">Compare</span><span class="what">Similarities and differences between AI systems.</span></div>
+          <div class="objective" data-step="3" style="--i:2"><span class="verb">Investigate</span><span class="what">Potential implications for cognitive diversity.</span></div>
+        </div>
+        <div class="fanlabel kicker" data-step="4">Six generative AI systems</div>
+      </section>
+
+      <!-- ░░ 05 · ONE PROMPT, SIX SYSTEMS ░░ -->
+      <section class="slide" id="s5" data-slide="5">
+        <div class="kicker" data-step="1">Experimental design</div>
+        <h2 class="slide-title" data-step="1" style="--i:1">One prompt.<br>Six AI systems.</h2>
+        <p class="slide-sub" data-step="2">How different are their responses?</p>
+        <div class="method" data-step="4">
+          <div class="method-title">Experimental methodology</div>
+          <dl class="method-grid" id="s5-method"></dl>
+        </div>
+        <div class="promptnote disclaimer" data-step="3">
+          The prompt is reproduced verbatim as a historical research stimulus. It is displayed for
+          methodological transparency only and is not answered within this presentation.
+        </div>
+      </section>
+
+      <!-- ░░ 06 · COMPARATIVE RESPONSE ANALYSIS ░░ -->
+      <section class="slide" id="s6" data-slide="6">
+        <div class="kicker" data-step="1">Comparative response analysis</div>
+        <h2 class="slide-title" data-step="1" style="--i:1">Same prompt. <em>Different responses?</em></h2>
+        <div class="hint kicker" data-step="2">Click a panel to expand · Esc to collapse</div>
+        <div class="legend" data-step="3">
+          <div class="legend-row" id="s6-legend"></div>
+        </div>
+      </section>
+
+      <!-- ░░ 07 · PATTERNS / MATRIX ░░ -->
+      <section class="slide" id="s7" data-slide="7">
+        <div class="kicker" data-step="1" data-blank-keep>Identification of patterns</div>
+        <h2 class="slide-title" data-step="1" style="--i:1" data-blank-keep>What patterns <em>emerged?</em></h2>
+        <p class="slide-sub" data-step="1" style="--i:2" data-blank-keep>Comparative analysis of AI-generated responses.</p>
+        <div class="mkey" data-step="2">
+          <div class="kicker">Classification</div>
+          <div class="mkey-row" id="s7-key"></div>
+        </div>
+        <div class="methodnote disclaimer" data-step="2" style="--i:1">
+          Similarities explicitly required by the prompt are classified separately and are not treated
+          as independent evidence of cognitive homogenisation.
+        </div>
+        <div class="rowlabels" id="s7-rowlabels"></div>
+        <div class="observations" id="s7-observations"></div>
+        <div class="figureslot" id="s7-figure" data-step="2" data-blank-keep>
+          <div class="fs-label">Figure to be supplied</div>
+          <div class="fs-note">Pattern classification figure. No values are shown until the
+            figure is provided — nothing here is inferred or estimated.</div>
+        </div>
+      </section>
+
+      <!-- ░░ 08 · QUANTITATIVE FINDINGS ░░ -->
+      <section class="slide" id="s8" data-slide="8">
+        <div class="kicker" data-step="1" data-blank-keep>Quantitative findings</div>
+        <h2 class="slide-title" data-step="1" style="--i:1" data-blank-keep>Visualising response <em>convergence</em></h2>
+        <div class="integrity disclaimer" data-step="1" style="--i:2">
+          Chart values are derived directly from the classification matrix. Unclassified cells are held
+          as null and are never counted as zero.
+        </div>
+        <div class="chartframe" id="s8-frame"></div>
+        <div class="axistitle kicker" data-step="2">Number of AI systems exhibiting each pattern  ·  scale 0–6</div>
+        <div class="chartlegend kicker" data-step="2" style="--i:1">AI system colour coding</div>
+        <div class="stats" id="s8-stats"></div>
+        <div class="figureslot" id="s8-figure" data-step="2" data-blank-keep>
+          <div class="fs-label">Figure to be supplied</div>
+          <div class="fs-note">Response-convergence figure. No chart is drawn until the figure
+            is provided — no values are inferred from incomplete data.</div>
+        </div>
+      </section>
+
+      <!-- ░░ 09 · LITERATURE (LIGHT EDITORIAL) ░░ -->
+      <section class="slide" id="s9" data-slide="9" data-theme="paper">
+        <div class="pubtag" data-step="1">Published research</div>
+        <h2 class="slide-title" data-step="1" style="--i:1">Beyond our experiment</h2>
+        <p class="slide-sub" data-step="1" style="--i:2">What does existing research tell us?</p>
+        <div class="divider" data-step="1" style="--i:3"></div>
+        <div class="cols" id="s9-cols"></div>
+        <div class="boundary" data-step="8">
+          Published literature, presented separately from this team’s original experimental observations.
+          These studies are not offered as validation of our specific experimental results.
+        </div>
+      </section>
+
+      <!-- ░░ 10 · INTERPRETATION ░░ -->
+      <section class="slide" id="s10" data-slide="10">
+        <div class="kicker" data-step="1">Interpretation of findings</div>
+        <h2 class="slide-title" data-step="1" style="--i:1">Are we thinking differently, or simply <em>receiving different answers?</em></h2>
+        <div class="findings" id="s10-findings"></div>
+        <div class="limits">
+          <button class="limits-toggle" id="limits-toggle" aria-expanded="false" data-step="3">
+            <span class="caret">›</span><span>Research limitations</span>
+          </button>
+          <ul class="limits-body" id="limits-body"></ul>
+        </div>
+        <div class="finalq" data-step="4">If AI increasingly shapes the answers we <span class="hl">receive</span>, how might it shape the ideas we <span class="hl">conceive?</span></div>
+        <div class="continues kicker" data-step="5">Section 03 — Proposed solutions · in development</div>
+      </section>
+
+    </div>
+
+    <!-- Presentation chrome -->
+    <div id="chrome">
+      <div class="section-ind"><span class="sn" id="sec-no">01</span> <span id="sec-name">Introduction</span></div>
+      <div class="steps" id="step-dots"></div>
+      <div class="slide-no"><b id="cur-no">01</b> / <span id="tot-no">10</span></div>
+      <div id="progress"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FLOATING UI ═════════════════════════════════════════════════════════ -->
+<div id="ui">
+  <button class="ubtn" id="btn-prev" title="Previous (←)">‹</button>
+  <button class="ubtn" id="btn-next" title="Next (→ or Space)">›</button>
+  <button class="ubtn" id="btn-overview" title="Slide overview (O)">Overview</button>
+  <button class="ubtn" id="btn-notes" title="Presenter notes (N)">Notes</button>
+  <button class="ubtn" id="btn-edit" title="Editing mode (E)">Edit</button>
+  <button class="ubtn" id="btn-full" title="Full screen (F)">⤢</button>
+  <button class="ubtn" id="btn-help" title="Keyboard shortcuts (?)">?</button>
+</div>
+
+<!-- ═══ OVERVIEW ════════════════════════════════════════════════════════════ -->
+<div id="overview" role="dialog" aria-label="Slide overview">
+  <h2>Slide overview</h2>
+  <div class="ohint">Click a slide to jump · press O or Escape to close</div>
+  <div class="ogrid" id="ogrid"></div>
+</div>
+
+<!-- ═══ PRESENTER NOTES ═════════════════════════════════════════════════════ -->
+<div id="notes" role="region" aria-label="Presenter notes">
+  <div class="nh">
+    <div class="nt" id="notes-title">Presenter notes</div>
+    <div class="nd" id="notes-dur">—</div>
+  </div>
+  <div class="ncols" id="notes-body"></div>
+</div>
+
+<!-- ═══ EDITING DRAWER ══════════════════════════════════════════════════════ -->
+<aside id="editor" role="dialog" aria-label="Editing mode">
+  <div class="ed-head">
+    <div class="t"><span>Editing mode</span><button class="sbtn tiny" id="ed-close">Close</button></div>
+    <div class="s">Edits apply live to the presentation. Nothing is sent anywhere —
+      changes are stored in this browser and can be exported as JSON or as a standalone HTML file.</div>
+  </div>
+  <div class="ed-tabs" id="ed-tabs"></div>
+  <div class="ed-body" id="ed-body"></div>
+  <div class="ed-foot">
+    <button class="sbtn primary" id="ed-save">Save changes</button>
+    <button class="sbtn" id="ed-export-json">Export JSON</button>
+    <button class="sbtn" id="ed-import-json">Import JSON</button>
+    <button class="sbtn" id="ed-export-html">Export HTML</button>
+    <button class="sbtn danger" id="ed-reset">Reset</button>
+    <input type="file" id="ed-file" accept="application/json,.json" hidden>
+  </div>
+</aside>
+
+<!-- ═══ HELP ════════════════════════════════════════════════════════════════ -->
+<div id="help" role="dialog" aria-label="Keyboard shortcuts">
+  <div class="helpcard">
+    <h3>Keyboard shortcuts</h3>
+    <div class="helpgrid">
+      <div class="helprow"><span>Next step / slide</span><kbd>→ · Space · click</kbd></div>
+      <div class="helprow"><span>Previous step / slide</span><kbd>←</kbd></div>
+      <div class="helprow"><span>Next slide (skip steps)</span><kbd>Page Down</kbd></div>
+      <div class="helprow"><span>Previous slide</span><kbd>Page Up</kbd></div>
+      <div class="helprow"><span>First slide</span><kbd>Home</kbd></div>
+      <div class="helprow"><span>Last slide</span><kbd>End</kbd></div>
+      <div class="helprow"><span>Full screen</span><kbd>F</kbd></div>
+      <div class="helprow"><span>Exit full screen / collapse</span><kbd>Esc</kbd></div>
+      <div class="helprow"><span>Slide overview</span><kbd>O</kbd></div>
+      <div class="helprow"><span>Presenter notes</span><kbd>N</kbd></div>
+      <div class="helprow"><span>Editing mode</span><kbd>E</kbd></div>
+      <div class="helprow"><span>Jump to slide</span><kbd>1 – 9 · 0</kbd></div>
+      <div class="helprow"><span>Reveal all steps on slide</span><kbd>A</kbd></div>
+      <div class="helprow"><span>This panel</span><kbd>?</kbd></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE SILENT CONVERGENCE — presentation engine
+   ───────────────────────────────────────────────────────────────────────────
+   SCRIPT CONTENTS
+     01  Pristine source capture (for Export HTML)
+     02  Data layer — load, merge, persist
+     03  Geometry constants (single source of truth for matrix ↔ chart morph)
+     04  Utilities & tween engine
+     05  Stage scaling
+     06  Particle field (canvas)
+     07  Persistent morph actors — build
+     08  Scene director — per-slide actor states
+     09  Content renderers
+     10  Navigation & steps
+     11  Overview, notes, help
+     12  Editing mode
+     13  Import / export
+     14  Boot
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+
+/* ── 01 · PRISTINE SOURCE CAPTURE ────────────────────────────────────────────
+   Captured before the engine mutates the DOM, so "Export HTML" can rebuild a
+   clean standalone file with only the seed data swapped out. */
+const PRISTINE_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+/* ── 02 · DATA LAYER ─────────────────────────────────────────────────────── */
+const STORE_KEY = 'silent-convergence:v1';
+const SEED = JSON.parse(document.getElementById('seed-data').textContent);
+
+/** Deep clone that preserves nulls (never coerces missing data to zero). */
+const clone = o => JSON.parse(JSON.stringify(o));
+
+/** Recursive merge of a saved payload over the seed, so new seed fields survive. */
+function mergeData(base, patch){
+  if(patch === null || patch === undefined) return base;
+  if(Array.isArray(base) || Array.isArray(patch)) return clone(patch);
+  if(typeof base === 'object' && typeof patch === 'object'){
+    const out = clone(base);
+    for(const k of Object.keys(patch)) out[k] = mergeData(k in base ? base[k] : null, patch[k]);
+    return out;
+  }
+  return clone(patch);
+}
+
+let DATA = clone(SEED);
+let storageAvailable = true;
+try {
+  const saved = window.localStorage.getItem(STORE_KEY);
+  if(saved){
+    const parsed = JSON.parse(saved);
+    /* A save written before the deck moved to the white palette carries the old
+       dark theme, which would otherwise be merged back over the new one. Only
+       the stored palette is discarded — every content edit is preserved. */
+    if((parsed.schemaVersion || 0) < SEED.schemaVersion) delete parsed.theme;
+    DATA = mergeData(SEED, parsed);
+    DATA.schemaVersion = SEED.schemaVersion;
+  }
+} catch(e){ storageAvailable = false; }
+
+function persist(){
+  try { window.localStorage.setItem(STORE_KEY, JSON.stringify(DATA)); return true; }
+  catch(e){ storageAvailable = false; return false; }
+}
+
+/* Classification helpers — `null` means unclassified, never zero. */
+const cellState = (p,m) => {
+  const row = DATA.classificationMatrix[p];
+  const v = row ? row[m] : null;
+  return v === true ? 'present' : v === false ? 'absent' : 'null';
+};
+/* Counting rules, written to protect the data from over-reading:
+     presentCount  — systems observed to exhibit the pattern (always truthful)
+     recordedCount — how many of the six cells have actually been classified
+   A row is only reported as "n of 6" once every cell is classified. While cells
+   remain unclassified the chart says so explicitly, because treating a blank as
+   an absence would silently manufacture a finding. */
+const rowOf = p => DATA.classificationMatrix[p] || [];
+const presentCount  = p => rowOf(p).filter(v => v === true).length;
+const recordedCount = p => rowOf(p).filter(v => v === true || v === false).length;
+/** Complete count, or null when the row is not fully classified. */
+function patternCount(p){
+  return recordedCount(p) === DATA.models.length ? presentCount(p) : null;
+}
+
+/* ── 03 · GEOMETRY CONSTANTS ─────────────────────────────────────────────────
+   The matrix and the bar chart share these numbers. The same 36 cell elements
+   travel from one to the other, which is what makes the slide 07 → 08
+   transition a true Morph rather than a cross-fade. */
+const GEO = {
+  matrix:{ x0:600, pitch:196, cw:182, headY:296, headH:62,
+           rowY0:372, rowPitch:88, rowH:74, labelX:150, labelW:420 },
+  bars:  { x0:560, unit:1000/6, segW:160, rowY0:286, rowPitch:78, barH:50,
+           labelX:150, labelW:380, axisY:752 },
+  /* The ring is an ellipse, not a circle. The prompt card at its centre is
+     810x300, and the left-hand methodology column runs to x=750, so there is
+     not enough width to clear the four corner nodes horizontally. They clear
+     it vertically instead (ry/2 = 225 against a 150 card half-height), which
+     is why ry is so much larger than rx. */
+  ring:  { cx:1265, cy:530, rx:400, ry:450, w:196, h:128,
+           card:{ w:810, h:300 } },
+  panels:{ x:[150,685,1220], y:[300,625], w:510, h:300,
+           exp:{ x:330, y:252, w:1260, h:628 } },
+  fan:   { y:860, x0:1150, step:108, size:92 },
+  chip:  { y:820, x0:560, step:200, w:186, h:34 }
+};
+const ringPoint = i => {
+  const a = (-90 + i*60) * Math.PI/180;
+  return { x: GEO.ring.cx + Math.cos(a)*GEO.ring.rx, y: GEO.ring.cy + Math.sin(a)*GEO.ring.ry };
+};
+
+/* ── 04 · UTILITIES & TWEEN ENGINE ───────────────────────────────────────── */
+const $  = (s,r) => (r||document).querySelector(s);
+const $$ = (s,r) => Array.from((r||document).querySelectorAll(s));
+const clamp = (v,a,b) => v<a?a:v>b?b:v;
+const lerp  = (a,b,t) => a + (b-a)*t;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filled = v => v !== null && v !== undefined && String(v).trim() !== '';
+
+let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const EASE = {
+  morph: t => t<0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2,
+  out:   t => 1 - Math.pow(1-t, 3),
+  inOut: t => t<0.5 ? 2*t*t : 1 - Math.pow(-2*t+2,2)/2
+};
+
+/* Named tweens so a rapid navigation cancels the previous one instead of
+   letting two timelines fight over the same element. */
+const tweens = new Map();
+function tween(name, dur, onUpdate, ease){
+  const prev = tweens.get(name);
+  if(prev) cancelAnimationFrame(prev);
+  if(reducedMotion || dur <= 1){ onUpdate(1); tweens.delete(name); return; }
+  const e = ease || EASE.morph, t0 = performance.now();
+  const step = now => {
+    const t = clamp((now - t0)/dur, 0, 1);
+    onUpdate(e(t));
+    if(t < 1) tweens.set(name, requestAnimationFrame(step));
+    else tweens.delete(name);
+  };
+  tweens.set(name, requestAnimationFrame(step));
+}
+
+let toastTimer;
+function toast(msg){
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>el.classList.remove('show'), 2600);
+}
+
+/* ── 05 · STAGE SCALING ──────────────────────────────────────────────────── */
+const stage = $('#stage');
+function fitStage(){
+  const pad = document.body.classList.contains('editing') ? 540 : 0;
+  const w = window.innerWidth - pad, h = window.innerHeight;
+  const s = Math.min(w/1920, h/1080);
+  const offset = document.body.classList.contains('editing') ? -pad/2 : 0;
+  stage.style.transform = `translate(-50%,-50%) translateX(${offset}px) scale(${s})`;
+}
+window.addEventListener('resize', fitStage);
+
+/* ── 06 · PARTICLE FIELD ─────────────────────────────────────────────────────
+   One canvas, one population of particles, alive for the whole presentation.
+   Each slide only changes where they are *trying* to be — this is the visual
+   through-line for "diversity becoming uniformity". */
+const canvas = $('#particles'), ctx = canvas.getContext('2d');
+
+/* Canvas cannot read CSS custom properties, so the palette is mirrored here and
+   refreshed by applyTheme() whenever the theme changes. */
+let PARTICLE_COLOURS = ['#0E6E8C','#2E6B52','#8A6D10','#3B4FA8','#B04A28','#7A3F9E'];
+const PALETTE = { linkRGB:'14,110,140' };
+
+const field = {
+  list:[], mode:'free', link:0, alpha:1, hub:{x:1360,y:520,r:115},
+  targetAlpha:1, targetLink:0, running:true
+};
+
+function buildParticles(){
+  const n = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ? 230 : 380;
+  field.list = [];
+  for(let i=0;i<n;i++){
+    const ang = Math.random()*Math.PI*2, sp = 0.09 + Math.random()*0.42;
+    field.list.push({
+      x: Math.random()*1920, y: Math.random()*1080,
+      vx: Math.cos(ang)*sp, vy: Math.sin(ang)*sp,
+      r: 0.8 + Math.pow(Math.random(),2)*2.6,
+      c: PARTICLE_COLOURS[i % PARTICLE_COLOURS.length],
+      a: 0.18 + Math.random()*0.5,
+      k: 0.012 + Math.random()*0.035,          // individual approach stiffness
+      ph: Math.random()*Math.PI*2,             // drift phase
+      amp: 4 + Math.random()*16,               // drift amplitude when parked
+      link: i % 4 === 0,                       // only some draw a connection line
+      tx:null, ty:null, grp: i % 6
+    });
+  }
+}
+
+/** Assign per-particle targets for a named layout. */
+function setFieldLayout(mode){
+  field.mode = mode;
+  const L = field.list, n = L.length;
+  L.forEach((p,i) => {
+    const u = i/n;
+    switch(mode){
+      case 'free':
+        p.tx = null; p.ty = null; break;
+      case 'workforce': {                       // a structured workforce, clear of the text column
+        const cols = 13, row = Math.floor(i/cols), col = i%cols;
+        p.tx = 1040 + col*64 + (Math.random()-0.5)*26;
+        p.ty = 180 + row*30 + (Math.random()-0.5)*22;
+        break; }
+      case 'converge': {                        // rings around the shared system
+        const ring = 180 + (i%5)*86, a = u*Math.PI*2*5 + (i%7);
+        p.tx = field.hub.x + Math.cos(a)*ring*1.45;
+        p.ty = field.hub.y + Math.sin(a)*ring;
+        break; }
+      case 'funnel': {                          // compressed into three channels
+        const ch = i % 3, t = (i/n);
+        p.tx = 1020 + t*430 + (Math.random()-0.5)*40;
+        p.ty = lerp(240 + ch*300, field.hub.y, Math.pow(t,1.6)) + (Math.random()-0.5)*26;
+        break; }
+      case 'six': {                             // clustered around the six systems
+        const pt = ringPoint(p.grp), a = Math.random()*Math.PI*2, rr = 40 + Math.random()*150;
+        p.tx = pt.x + Math.cos(a)*rr; p.ty = pt.y + Math.sin(a)*rr;
+        break; }
+      case 'ambient': {                         // pushed to the margins, content first
+        const edge = i % 4;
+        if(edge===0){ p.tx = Math.random()*1920; p.ty = Math.random()*90; }
+        else if(edge===1){ p.tx = Math.random()*1920; p.ty = 990 + Math.random()*90; }
+        else if(edge===2){ p.tx = Math.random()*110; p.ty = Math.random()*1080; }
+        else { p.tx = 1810 + Math.random()*110; p.ty = Math.random()*1080; }
+        break; }
+      case 'disperse': {                        // released again — independent trajectories
+        p.tx = null; p.ty = null;
+        const a = Math.atan2(p.y-540, p.x-960) + (Math.random()-0.5)*2.2;
+        const sp = 0.22 + Math.random()*0.75;
+        p.vx = Math.cos(a)*sp; p.vy = Math.sin(a)*sp;
+        break; }
+    }
+  });
+}
+
+function drawField(){
+  ctx.clearRect(0,0,1920,1080);
+  if(field.alpha < 0.01) return;
+  const link = field.link, hub = field.hub;
+
+  if(link > 0.01){
+    ctx.lineWidth = 1;
+    for(const p of field.list){
+      if(!p.link) continue;
+      const dx = hub.x-p.x, dy = hub.y-p.y, d = Math.hypot(dx,dy);
+      if(d > 820) continue;
+      const o = (1 - d/820) * link * 0.3 * field.alpha;
+      if(o < 0.015) continue;
+      ctx.strokeStyle = `rgba(${PALETTE.linkRGB},${o.toFixed(3)})`;
+      ctx.beginPath(); ctx.moveTo(p.x,p.y);
+      ctx.lineTo(hub.x - dx*0.12, hub.y - dy*0.12);
+      ctx.stroke();
+    }
+  }
+  for(const p of field.list){
+    ctx.globalAlpha = p.a * field.alpha;
+    ctx.fillStyle = p.c;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+let lastT = 0;
+function fieldFrame(now){
+  if(!field.running) return;
+  const dt = Math.min(2.4, (now - lastT)/16.67 || 1); lastT = now;
+  field.alpha += (field.targetAlpha - field.alpha) * 0.055 * dt;
+  field.link  += (field.targetLink  - field.link ) * 0.045 * dt;
+
+  for(const p of field.list){
+    if(p.tx === null){                                   // free drift
+      p.x += p.vx*dt; p.y += p.vy*dt;
+      if(p.x < -30) p.x = 1950; if(p.x > 1950) p.x = -30;
+      if(p.y < -30) p.y = 1110; if(p.y > 1110) p.y = -30;
+    } else {                                             // settle toward target
+      p.ph += 0.006*dt;
+      const jx = Math.cos(p.ph)*p.amp*0.28, jy = Math.sin(p.ph*1.3)*p.amp*0.28;
+      p.x += ((p.tx + jx) - p.x) * p.k * dt;
+      p.y += ((p.ty + jy) - p.y) * p.k * dt;
+    }
+  }
+  drawField();
+  requestAnimationFrame(fieldFrame);
+}
+
+/* Static single-frame render for reduced-motion users. */
+function renderFieldStatic(){
+  for(const p of field.list){ if(p.tx !== null){ p.x = p.tx; p.y = p.ty; } }
+  field.alpha = field.targetAlpha; field.link = field.targetLink;
+  drawField();
+}
+/* ── 07 · PERSISTENT MORPH ACTORS — BUILD ────────────────────────────────────
+   Six "actor" boxes stand in for the six AI systems for the whole presentation.
+   Thirty-six "cell" boxes stand in for every pattern × system classification.
+   They are created once and never recreated, so moving between slides moves
+   the *same* objects — which is what Morph / Magic Move actually is. */
+const morph = $('#morph'), svgPaths = $('#paths');
+let actors = [], cells = [], pathG = { g3:[], g4:[], g5:[] };
+
+function buildActors(){
+  actors.forEach(a => a.el.remove());
+  actors = [];
+  DATA.models.forEach((m,i) => {
+    const el = document.createElement('div');
+    el.className = 'actor';
+    el.style.setProperty('--accent', m.colour || 'var(--cambridge)');
+    el.dataset.model = i;
+    el.innerHTML =
+      '<div class="face face-node"><div>' +
+        '<div class="nm"></div><div class="vs"></div>' +
+      '</div></div>' +
+      '<div class="face face-panel"><div class="panel-inner">' +
+        '<div class="panel-head"><span class="nm"></span><span class="vs"></span></div>' +
+        '<div class="panel-resp"></div>' +
+        '<div class="panel-meta"></div>' +
+        '<div class="panel-expand-hint">Expand</div>' +
+      '</div></div>' +
+      '<div class="face face-head"><div class="nm"></div></div>' +
+      '<div class="face face-chip"><div class="nm"></div></div>';
+    el.addEventListener('click', ev => {
+      if(nav.slide !== 6) return;
+      ev.stopPropagation();
+      toggleExpand(i);
+    });
+    morph.appendChild(el);
+    const pt = ringPoint(i);
+    actors.push({ el, i, model:m,
+      faces:{ node:$('.face-node',el), panel:$('.face-panel',el), head:$('.face-head',el), chip:$('.face-chip',el) } });
+    place(el, pt.x - GEO.ring.w/2, pt.y - GEO.ring.h/2, GEO.ring.w, GEO.ring.h);
+  });
+}
+
+function buildCells(){
+  cells.forEach(c => c.el.remove());
+  cells = [];
+  const np = DATA.responsePatterns.length, nm = DATA.models.length;
+  for(let p=0;p<np;p++){
+    for(let m=0;m<nm;m++){
+      const el = document.createElement('div');
+      el.className = 'cell';
+      el.style.setProperty('--accent', DATA.models[m].colour || 'var(--cambridge)');
+      el.dataset.p = p; el.dataset.m = m;
+      el.innerHTML = '<span class="mark"></span>';
+      el.addEventListener('click', ev => {
+        if(nav.slide !== 7) return;
+        ev.stopPropagation(); cycleCell(p,m);
+      });
+      morph.appendChild(el);
+      cells.push({ el, p, m, mark:$('.mark',el) });
+    }
+  }
+  paintCells();
+}
+
+/** Write classification glyphs/colours (data → view, no layout change). */
+function paintCells(){
+  const GLYPH = { present:'✓', absent:'–', null:'?' };
+  cells.forEach(c => {
+    const st = cellState(c.p, c.m);
+    c.el.dataset.state = st;
+    c.mark.textContent = GLYPH[st];
+    const label = `${DATA.responsePatterns[c.p] ? DATA.responsePatterns[c.p].label : ''} · ` +
+      `${DATA.models[c.m].name} · ` +
+      (st==='present'?'pattern present':st==='absent'?'pattern absent':'unclassified');
+    c.el.setAttribute('aria-label', label);
+    c.el.title = label;                     // interactive information tooltip
+  });
+}
+
+function buildPaths(){
+  svgPaths.innerHTML = '';
+  pathG = { g3:[], g4:[], g5:[] };
+  const mk = (cls, stroke, w, op) => {
+    const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+    /* stroke goes through the inline style, not the presentation attribute,
+       so that it can reference a CSS custom property and follow the theme. */
+    p.style.stroke = stroke; p.setAttribute('stroke-width', w);
+    p.setAttribute('opacity', op); p.setAttribute('class', cls);
+    svgPaths.appendChild(p); return p;
+  };
+  for(let i=0;i<12;i++) pathG.g3.push({ el: mk('p3','var(--ink-2)',1.4,0), i });
+  for(let i=0;i<6;i++)  pathG.g4.push({ el: mk('p4','var(--cyan)',1.6,0), i });
+  for(let i=0;i<6;i++)  pathG.g5.push({ el: mk('p5','var(--lime)',1.6,0), i });
+}
+
+/* ── Placement helpers ───────────────────────────────────────────────────── */
+function place(el,x,y,w,h){
+  el.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`;
+  el.style.width = w + 'px';
+  el.style.height = h + 'px';
+}
+function setFace(a, name){
+  Object.keys(a.faces).forEach(k => a.faces[k].classList.toggle('on', k === name));
+}
+function delay(el, ms){ el.style.transitionDelay = ms ? ms + 'ms' : ''; }
+
+/* ── 08 · SCENE DIRECTOR ─────────────────────────────────────────────────────
+   One declarative function maps (slide, step) → the state of every persistent
+   object. Because it is declarative, reversing is simply re-applying the
+   previous state, so backward navigation animates correctly and never leaves
+   an actor stranded. */
+let expanded = null;
+
+function applyScene(slide, step){
+  const S = slide, st = step;
+
+  /* Slides 07 and 08 are held blank while their figure is outstanding. The
+     matrix headers, the 36 classification cells and the chart furniture all
+     stay parked and invisible; the slide shows a figure placeholder instead.
+     Flip either switch in Theme & display to bring the built version back. */
+  const blank7 = DATA.visibility.showPatternMatrix === false;
+  const blank8 = DATA.visibility.showConvergenceChart === false;
+
+  /* ····· Particle field ····· */
+  const fieldPlan = {
+    1 : { mode:'free',      alpha:1,    link:0,   hub:{x:1360,y:520,r:115} },
+    2 : { mode: st>=4 ? 'converge' : 'workforce', alpha:1, link: st>=5 ? 1 : 0, hub:{x:1360,y:520,r:115} },
+    3 : { mode:'funnel',    alpha:.9,   link:.55, hub:{x:1480,y:540,r:135} },
+    4 : { mode:'six',       alpha:.5,   link:0,   hub:{x:1420,y:250,r:60} },
+    5 : { mode:'six',       alpha:.42,  link:0,   hub:{x:GEO.ring.cx,y:GEO.ring.cy,r:60} },
+    6 : { mode:'ambient',   alpha:.3,   link:0,   hub:{x:960,y:540,r:60} },
+    7 : { mode:'ambient',   alpha:.26,  link:0,   hub:{x:960,y:540,r:60} },
+    8 : { mode:'ambient',   alpha:.26,  link:0,   hub:{x:960,y:540,r:60} },
+    9 : { mode:'ambient',   alpha:0,    link:0,   hub:{x:960,y:540,r:60} },
+    10: { mode:'disperse',  alpha:1,    link:0,   hub:{x:960,y:540,r:60} }
+  }[S];
+  if(DATA.visibility.showParticles === false) fieldPlan.alpha = 0;
+  field.hub = fieldPlan.hub;
+  field.targetAlpha = fieldPlan.alpha;
+  field.targetLink  = fieldPlan.link;
+  if(field.mode !== fieldPlan.mode || fieldPlan.mode === 'converge') setFieldLayout(fieldPlan.mode);
+  if(reducedMotion) renderFieldStatic();
+
+  /* ····· Shared AI hub: circle → zoom → split point → prompt card ····· */
+  const hub = $('#hub');
+  const hubPlan = {
+    1 : null,
+    2 : st>=4 ? { cx:1360, cy:520, w:230, h:230, r:'50%', face:'core' } : null,
+    3 : { cx:1480, cy:540, w:270, h:270, r:'50%', face:'core' },
+    4 : { cx:1420, cy:250, w:130, h:130, r:'50%', face:'core', sm:true },
+    5 : { cx:GEO.ring.cx, cy:GEO.ring.cy, w:GEO.ring.card.w, h:GEO.ring.card.h, r:'18px', face:'prompt' },
+    6 : null, 7:null, 8:null, 9:null, 10:null
+  }[S];
+  if(hubPlan){
+    hub.classList.add('on');
+    hub.classList.toggle('sm', !!hubPlan.sm);
+    place(hub, hubPlan.cx - hubPlan.w/2, hubPlan.cy - hubPlan.h/2, hubPlan.w, hubPlan.h);
+    hub.style.borderRadius = hubPlan.r;
+    $$('.face', hub).forEach(f => f.classList.toggle('on', f.classList.contains('face-'+hubPlan.face)));
+    $('.ring', hub).style.display = hubPlan.face === 'prompt' ? 'none' : '';
+  } else {
+    hub.classList.remove('on');
+    $$('.face', hub).forEach(f => f.classList.remove('on'));
+  }
+
+  /* ····· The six AI systems ····· */
+  actors.forEach(a => {
+    const i = a.i, el = a.el;
+    el.classList.remove('as-dot','interactive','subdued','expanded');
+    delay(el, 0);
+
+    if(S === 4){
+      const on = st >= 4;
+      el.classList.add('as-dot');
+      place(el, GEO.fan.x0 + i*GEO.fan.step - GEO.fan.size/2, GEO.fan.y - GEO.fan.size/2, GEO.fan.size, GEO.fan.size);
+      el.style.borderRadius = '50%';
+      el.classList.toggle('on', on);
+      if(on) delay(el, i*70);
+      setFace(a, null);
+
+    } else if(S === 5){
+      const pt = ringPoint(i), on = st >= 3;
+      place(el, pt.x - GEO.ring.w/2, pt.y - GEO.ring.h/2, GEO.ring.w, GEO.ring.h);
+      el.style.borderRadius = '14px';
+      el.classList.toggle('on', on);
+      if(on) delay(el, i*80);
+      setFace(a, 'node');
+
+    } else if(S === 6){
+      const col = i % 3, row = Math.floor(i/3), on = st >= 2;
+      const isExp = expanded === i;
+      if(isExp){
+        place(el, GEO.panels.exp.x, GEO.panels.exp.y, GEO.panels.exp.w, GEO.panels.exp.h);
+        el.classList.add('expanded');
+      } else {
+        place(el, GEO.panels.x[col], GEO.panels.y[row], GEO.panels.w, GEO.panels.h);
+        if(expanded !== null) el.classList.add('subdued');
+      }
+      el.style.borderRadius = '14px';
+      el.classList.toggle('on', on);
+      el.classList.add('interactive');
+      if(on && expanded === null) delay(el, i*60);
+      setFace(a, 'panel');
+
+    } else if(S === 7 && !blank7){
+      const on = st >= 2;
+      place(el, GEO.matrix.x0 + i*GEO.matrix.pitch, GEO.matrix.headY, GEO.matrix.cw, GEO.matrix.headH);
+      el.style.borderRadius = '8px';
+      el.classList.toggle('on', on);
+      if(on) delay(el, i*55);
+      setFace(a, 'head');
+
+    } else if(S === 8 && !blank8){
+      const on = st >= 2;
+      place(el, GEO.chip.x0 + i*GEO.chip.step, GEO.chip.y, GEO.chip.w, GEO.chip.h);
+      el.style.borderRadius = '6px';
+      el.classList.toggle('on', on);
+      if(on) delay(el, i*45);
+      setFace(a, 'chip');
+
+    } else {
+      // Slides 1–3, 9, 10: actors are parked at their ring positions, invisible,
+      // so that their first appearance has somewhere to come from.
+      const pt = ringPoint(i);
+      place(el, pt.x - GEO.ring.w/2, pt.y - GEO.ring.h/2, GEO.ring.w, GEO.ring.h);
+      el.classList.remove('on');
+      setFace(a, null);
+    }
+  });
+
+  /* ····· Classification cells: panel → matrix → bar segment ····· */
+  const counts = DATA.responsePatterns.map((_,p) => presentCount(p));
+  const slot = {};                        // packed horizontal index per present cell
+  DATA.responsePatterns.forEach((_,p) => {
+    let k = 0;
+    DATA.models.forEach((__,m) => { if(cellState(p,m)==='present') slot[p+'-'+m] = k++; });
+  });
+
+  cells.forEach(c => {
+    const { el, p, m } = c;
+    el.classList.remove('as-bar','clickable');
+    delay(el, 0);
+    if(S === 6){
+      const col = m % 3, row = Math.floor(m/3);
+      place(el, GEO.panels.x[col] + 26 + p*34, GEO.panels.y[row] + 248, 28, 20);
+      el.classList.remove('on');
+    } else if(S === 7 && !blank7){
+      place(el, GEO.matrix.x0 + m*GEO.matrix.pitch, GEO.matrix.rowY0 + p*GEO.matrix.rowPitch,
+            GEO.matrix.cw, GEO.matrix.rowH);
+      const on = st >= 3 + p;             // matrix builds row by row
+      el.classList.toggle('on', on);
+      el.classList.add('clickable');
+      if(on) delay(el, m*45);
+    } else if(S === 8 && !blank8){
+      const B = GEO.bars, y = B.rowY0 + p*B.rowPitch;
+      const isPresent = cellState(p,m) === 'present';
+      el.classList.add('as-bar');
+      if(isPresent){
+        place(el, B.x0 + slot[p+'-'+m]*B.unit, y, B.segW, B.barH);
+        el.classList.toggle('on', st >= 2);
+        el.classList.add('clickable');          // enables the hover tooltip
+        delay(el, 120 + slot[p+'-'+m]*90 + p*60);
+      } else {
+        const end = B.x0 + (counts[p] || 0) * B.unit;
+        place(el, end, y + B.barH/2, 0, 0);
+        el.classList.remove('on');
+      }
+    } else {
+      el.classList.remove('on');
+    }
+  });
+
+  /* ····· Pathways ····· */
+  drawPathways(S, st);
+
+  /* ····· Light editorial surface ····· */
+  document.body.classList.toggle('is-paper', S === 9);
+}
+
+/* Numeric interpolation between two same-structure path descriptors. */
+function morphPath(rec, to, dur, name){
+  const from = rec.cur || to.slice();
+  rec.cur = from.slice();
+  tween(name, dur, t => {
+    const v = to.map((n,i) => lerp(from[i], n, t));
+    rec.cur = v;
+    rec.el.setAttribute('d', rec.fmt(v));
+  });
+}
+
+function drawPathways(S, st){
+  const show = (arr, on, op) => arr.forEach((r,i) => {
+    r.el.style.transition = 'opacity ' + (reducedMotion ? '1ms' : '520ms') + ' linear';
+    r.el.style.transitionDelay = (on ? i*45 : 0) + 'ms';
+    r.el.style.opacity = on ? (op || 0.5) : 0;
+  });
+
+  /* Slide 03 — many distinct pathways narrowing into few, then into one system */
+  pathG.g3.forEach((r,i) => {
+    r.fmt = v => `M ${v[0]} ${v[1]} C ${v[2]} ${v[3]} ${v[4]} ${v[5]} ${v[6]} ${v[7]} C ${v[8]} ${v[9]} ${v[10]} ${v[11]} ${v[12]} ${v[13]}`;
+    const sy = 176 + i*62, ch = [300,540,780][i % 3], hy = 540;
+    const target = (S !== 3) ? null
+      : st <= 1 ? [1100,sy, 1180,sy, 1230,sy, 1290,sy, 1360,sy, 1400,sy, 1455,sy]
+      : st === 2 ? [1100,sy, 1180,sy, 1230,ch, 1290,ch, 1360,ch, 1400,ch, 1455,ch]
+      : [1100,sy, 1180,sy, 1230,ch, 1290,ch, 1360,ch, 1400,hy, 1455,hy];
+    if(target) morphPath(r, target, 1100, 'p3-'+i);
+  });
+  show(pathG.g3, S === 3, 0.42);
+
+  /* Slide 04 — one question dividing into six investigative pathways */
+  pathG.g4.forEach((r,i) => {
+    r.fmt = v => `M ${v[0]} ${v[1]} C ${v[2]} ${v[3]} ${v[4]} ${v[5]} ${v[6]} ${v[7]}`;
+    const fx = GEO.fan.x0 + i*GEO.fan.step, hx = 1420;
+    const target = (S !== 4) ? null
+      : st <= 3 ? [hx,310, hx,430, hx,620, hx,760]
+      : [hx,310, hx,520, fx,650, fx,GEO.fan.y - GEO.fan.size/2 - 8];
+    if(target) morphPath(r, target, 1100, 'p4-'+i);
+  });
+  show(pathG.g4, S === 4 && st >= 4, 0.5);
+
+  /* Slide 05 — the prompt travelling outward to all six systems at once */
+  pathG.g5.forEach((r,i) => {
+    const pt = ringPoint(i), cx = GEO.ring.cx, cy = GEO.ring.cy;
+    const mx = lerp(cx, pt.x, .55), my = lerp(cy, pt.y, .45);
+    r.el.setAttribute('d', `M ${cx} ${cy} Q ${mx} ${my} ${pt.x} ${pt.y}`);
+    if(S === 5 && st >= 5){
+      const len = r.el.getTotalLength ? r.el.getTotalLength() : 420;
+      r.el.style.transition = 'none';
+      r.el.style.strokeDasharray = len; r.el.style.strokeDashoffset = len;
+      void r.el.getBoundingClientRect();
+      r.el.style.transition = `stroke-dashoffset ${reducedMotion?'1ms':'900ms'} cubic-bezier(.22,.61,.24,1) ${i*60}ms`;
+      r.el.style.strokeDashoffset = 0;
+    } else {
+      r.el.style.strokeDasharray = ''; r.el.style.strokeDashoffset = '';
+    }
+  });
+  show(pathG.g5, S === 5 && st >= 5, 0.62);
+}
+/* ── 09 · CONTENT RENDERERS ──────────────────────────────────────────────────
+   Everything visible is derived from DATA. Changing DATA and calling
+   renderAll() updates the whole presentation — there is no duplicated copy. */
+
+const CAT_LABEL = {
+  'prompt-required':'Required by the prompt',
+  'emergent':'Independently introduced',
+  'unique':'Unique to one system',
+  'unclassified':'Category not yet set'
+};
+const CAT_CLASS = {
+  'prompt-required':'cat-prompt', 'emergent':'cat-emergent',
+  'unique':'cat-unique', 'unclassified':'cat-unclassified'
+};
+
+/* Slide definitions. `steps` may depend on the data (the matrix builds row by
+   row), so it is a function — new slides can be appended here without touching
+   anything else. */
+const SLIDES = [
+  { n:1,  section:1, nav:'Title',                     steps:()=>3 },
+  { n:2,  section:1, nav:'The opening hook',          steps:()=>6 },
+  { n:3,  section:1, nav:'The problem',               steps:()=>4 },
+  { n:4,  section:1, nav:'The research question',     steps:()=>4 },
+  { n:5,  section:2, nav:'One prompt, six systems',   steps:()=>5 },
+  { n:6,  section:2, nav:'Comparative responses',     steps:()=>3 },
+  /* While a figure is outstanding the slide builds in two steps: its heading,
+     then the placeholder. The full build returns with the figure. */
+  { n:7,  section:2, nav:'Identification of patterns',
+    steps:()=> DATA.visibility.showPatternMatrix === false
+      ? 2 : 3 + DATA.responsePatterns.length },
+  { n:8,  section:2, nav:'Quantitative findings',
+    steps:()=> DATA.visibility.showConvergenceChart === false ? 2 : 3 },
+  { n:9,  section:2, nav:'Literature review',         steps:()=>8 },
+  { n:10, section:2, nav:'Interpretation',            steps:()=>5 }
+];
+const SECTIONS = { 1:'Introduction', 2:'Findings and Literature' };
+
+/** Resolve a dotted path against DATA. */
+function dataAt(path){
+  return path.split('.').reduce((o,k) => (o == null ? null : o[k]), DATA);
+}
+
+/** Highlight legend terms inside a response, each in its own colour. */
+function highlightTerms(text){
+  const terms = [];
+  (DATA.legend||[]).forEach(l => (l.terms||[]).forEach(t => {
+    if(filled(t)) terms.push({ t:String(t).trim(), c:l.colour });
+  }));
+  if(!terms.length) return esc(text);
+  terms.sort((a,b) => b.t.length - a.t.length);
+  const rx = new RegExp('(' + terms.map(x => x.t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|') + ')', 'gi');
+  return esc(text).replace(rx, m => {
+    const hit = terms.find(x => x.t.toLowerCase() === m.toLowerCase()) || terms[0];
+    return `<mark class="kw" style="--kw:${hit.c}">${m}</mark>`;
+  });
+}
+
+function renderAll(){
+  applyTheme();
+
+  /* Simple text bindings */
+  $$('[data-bind]').forEach(el => {
+    const v = dataAt(el.dataset.bind);
+    el.textContent = filled(v) ? v : (el.dataset.empty || '');
+  });
+
+  renderTitleSlide();
+  renderMethodology();
+  renderPanels();
+  renderMatrixChrome();
+  renderChart();
+  renderLiterature();
+  renderInterpretation();
+  renderOverview();
+  paintCells();
+  renderNotes();
+}
+
+/* ····· Slide 01 ····· */
+function renderTitleSlide(){
+  const l2 = $('#title-l2'), text = DATA.meta.titleLine2 || '';
+  l2.innerHTML = '';
+  [...text].forEach((ch,i) => {
+    const s = document.createElement('span');
+    s.className = 'ch'; s.textContent = ch === ' ' ? ' ' : ch;
+    s.style.setProperty('--n', i);
+    s.style.setProperty('--dx', ((i%2?1:-1) * (28 + (i*13)%70)) + 'px');
+    s.style.setProperty('--dy', (((i%3)-1) * 22) + 'px');
+    s.style.setProperty('--rot', (((i%5)-2) * 2.4) + 'deg');
+    l2.appendChild(s);
+  });
+  const mem = DATA.meta.teamMembers || [], aff = DATA.meta.affiliations || [];
+  const parts = [];
+  if(mem.length) parts.push(mem.join('  ·  '));
+  if(aff.length) parts.push(aff.join('  ·  '));
+  $('#s1-members').textContent = parts.length ? parts.join('\n') : '[INSERT TEAM MEMBERS]  ·  [INSERT UNIVERSITY AFFILIATIONS]';
+  $('#s1-members').style.whiteSpace = 'pre-line';
+}
+
+/* ····· Slide 05 — methodology + verbatim prompt ····· */
+function renderMethodology(){
+  const e = DATA.experiment;
+  const rows = [
+    ['AI systems investigated', e.systemsInvestigated, null],
+    ['Prompt variation',        e.promptVariation,     null],
+    ['Requested response length', e.responseLength,    null],
+    ['Experimental date',       e.date,                '[INSERT DATE]'],
+    ['Number of repetitions',   e.repetitions,         '[INSERT NUMBER]'],
+    ['Model settings',          e.modelSettings,       '[INSERT SETTINGS]'],
+    ['Experimental conditions', e.conditions,          '[INSERT CONDITIONS]']
+  ];
+  $('#s5-method').innerHTML = rows.map(([k,v,ph]) =>
+    `<dt>${esc(k)}</dt><dd class="${filled(v)?'':'empty'}">${esc(filled(v) ? v : (ph || '—'))}</dd>`
+  ).join('');
+  $('.method').style.display = DATA.visibility.showMethodology === false ? 'none' : '';
+}
+
+let typeTimer = null;
+function typePrompt(active, instant){
+  const host = $('#prompt-text');
+  if(typeTimer){ clearInterval(typeTimer); typeTimer = null; }
+  const text = DATA.experiment.prompt || '';
+  if(!active){ host.innerHTML = '<span class="caret"></span>'; return; }
+  if(instant || reducedMotion){ host.innerHTML = esc(text); return; }
+  let i = 0;
+  host.innerHTML = '<span class="t"></span><span class="caret"></span>';
+  const t = $('.t', host);
+  typeTimer = setInterval(() => {
+    i += 1;
+    t.textContent = text.slice(0, i);
+    if(i >= text.length){ clearInterval(typeTimer); typeTimer = null; $('.caret', host).remove(); }
+  }, 14);
+}
+
+/* ····· Slide 06 — response panels + colour legend ····· */
+function renderPanels(){
+  actors.forEach(a => {
+    const m = DATA.models[a.i]; if(!m) return;
+    a.model = m;
+    a.el.style.setProperty('--accent', m.colour || 'var(--cambridge)');
+    $('.face-node .nm', a.el).textContent = m.name;
+    const vnode = $('.face-node .vs', a.el);
+    vnode.textContent = filled(m.version) ? m.version : '[version not recorded]';
+    vnode.classList.toggle('empty', !filled(m.version));
+    $('.face-head .nm', a.el).textContent = m.name;
+    $('.face-chip .nm', a.el).textContent = m.name;
+    $('.panel-head .nm', a.el).textContent = m.name;
+    $('.panel-head .vs', a.el).textContent = filled(m.version) ? m.version : 'version —';
+
+    const resp = $('.panel-resp', a.el);
+    if(filled(m.response)){
+      resp.classList.remove('placeholder');
+      resp.innerHTML = highlightTerms(m.response);
+    } else {
+      resp.classList.add('placeholder');
+      resp.textContent = '[INSERT ORIGINAL AI RESPONSE]';
+    }
+
+    const meta = $('.panel-meta', a.el);
+    const bits = [];
+    const kws = (m.keywords || []).filter(filled);
+    if(kws.length) kws.slice(0,5).forEach(k => bits.push(`<span class="chip">${esc(k)}</span>`));
+    else bits.push('<span class="chip empty">[INSERT KEYWORDS]</span>');
+    bits.push(filled(m.pattern)
+      ? `<span class="chip" style="border-color:${m.colour}80;color:var(--ink)">${esc(m.pattern)}</span>`
+      : '<span class="chip empty">[IDENTIFIED RESPONSE PATTERN]</span>');
+    const obs = (m.observations || []).filter(filled);
+    bits.push(obs.length
+      ? `<span class="chip">${esc(obs[0])}${obs.length>1 ? ' +'+(obs.length-1) : ''}</span>`
+      : '<span class="chip empty">[UNIQUE OBSERVATIONS]</span>');
+    meta.innerHTML = bits.join('');
+  });
+
+  $('#s6-legend').innerHTML = (DATA.legend||[]).map(l =>
+    `<span class="legend-item"><i class="sw" style="--sw:${l.colour}"></i>${esc(l.label)}</span>`
+  ).join('');
+}
+
+function toggleExpand(i){
+  expanded = (expanded === i) ? null : i;
+  applyScene(nav.slide, nav.step);
+}
+
+/* ····· Slide 07 — row labels, key, observations ····· */
+function renderMatrixChrome(){
+  const M = GEO.matrix;
+  $('#s7-rowlabels').innerHTML = DATA.responsePatterns.map((p,i) => {
+    const cat = p.category || 'unclassified';
+    return `<div class="rowlabel" style="top:${M.rowY0 + i*M.rowPitch}px;height:${M.rowH}px">
+      <div class="rl-t ${filled(p.label)&&!/^\[/.test(p.label)?'':'empty'}">${esc(p.label||'[RESPONSE PATTERN]')}</div>
+      <div class="rl-c ${CAT_CLASS[cat]}">${esc(CAT_LABEL[cat])}</div>
+    </div>`;
+  }).join('');
+
+  $('#s7-key').innerHTML = [
+    ['Present','✓','var(--cyan)'], ['Absent','–','var(--absent)'], ['Unclassified','?','transparent']
+  ].map(([t,g,c]) =>
+    `<span class="legend-item${c==='transparent'?' dashed':''}"><i class="sw" style="--sw:${c}"></i>${g} ${t}</span>`
+  ).join('');
+
+  const obsStep = 3 + DATA.responsePatterns.length;
+  $('#s7-observations').innerHTML = (DATA.observations||[]).map((o,i) =>
+    `<div class="obs" data-step="${obsStep}" style="--i:${i}">
+       <div class="on">Observation ${String(i+1).padStart(2,'0')}</div>
+       <div class="ot ${filled(o)?'':'empty'}">${esc(filled(o)?o:'[INSERT OBSERVATION '+String(i+1).padStart(2,'0')+']')}</div>
+     </div>`).join('');
+  $('#s7-observations').style.display = DATA.visibility.showObservations === false ? 'none' : '';
+  $('.methodnote', $('#s7')).style.display = DATA.visibility.showMethodNote === false ? 'none' : '';
+  applyBlanking();
+}
+
+/** Hold 07 / 08 blank while their figure is outstanding. A class on the slide
+    does the work, so this never fights with the individual show/hide switches
+    that renderMatrixChrome() and renderChart() set as inline styles. */
+function applyBlanking(){
+  [['#s7', DATA.visibility.showPatternMatrix    === false],
+   ['#s8', DATA.visibility.showConvergenceChart === false]
+  ].forEach(([sel, blank]) => {
+    const s = $(sel); if(s) s.classList.toggle('blanked', blank);
+  });
+}
+
+/* ····· Slide 08 — chart scaffold, legend, statistics ····· */
+function renderChart(){
+  const B = GEO.bars, np = DATA.responsePatterns.length, frame = $('#s8-frame');
+  let html = '';
+
+  for(let k=0;k<=6;k++){
+    const x = B.x0 + k*B.unit;
+    html += `<div class="gridline" style="left:${x}px;top:${B.rowY0-26}px;height:${np*B.rowPitch + 10}px"></div>`;
+    html += `<div class="gridlabel" style="left:${x}px;top:${B.axisY}px">${k}</div>`;
+  }
+  const nm = DATA.models.length;
+  DATA.responsePatterns.forEach((p,i) => {
+    const y = B.rowY0 + i*B.rowPitch;
+    const present = presentCount(i), recorded = recordedCount(i);
+    html += `<div class="bartrack" style="left:${B.x0}px;top:${y}px;width:${6*B.unit}px;height:${B.barH}px"></div>`;
+    html += `<div class="barlabel" style="left:${B.labelX}px;top:${y}px;width:${B.labelW}px;height:${B.barH}px">
+        <div class="bl-t ${filled(p.label)&&!/^\[/.test(p.label)?'':'empty'}">${esc(p.label||'[RESPONSE PATTERN]')}</div>
+      </div>`;
+    if(recorded === 0){
+      html += `<div class="barvalue nodata" style="left:${B.x0 + 14}px;top:${y}px;height:${B.barH}px">no classification data recorded</div>`;
+    } else {
+      const partial = recorded < nm;
+      html += `<div class="barvalue" style="left:${B.x0 + present*B.unit + 18}px;top:${y}px;height:${B.barH}px">${present}<span style="opacity:.45"> / ${nm}</span>` +
+        (partial ? `<span class="pending">${nm-recorded} unclassified</span>` : '') + `</div>`;
+    }
+  });
+  frame.innerHTML = html;
+
+  /* The six system chips below the axis ARE the legend — they are the same
+     objects that were the matrix column headers, kept consistently coloured. */
+  const s = DATA.stats;
+  const stat = (v, suffix, d) => `<div class="stat" data-step="3" style="--i:${d.i}">
+      <div class="v ${filled(v)?'':'empty'}">${filled(v) ? esc(v)+(suffix||'') : d.ph}</div>
+      <div class="d">${d.t}</div></div>`;
+  $('#s8-stats').innerHTML =
+    stat(s.commonPatternSystems, ' / 6', { i:0, ph:'[X/6]', t:'AI systems exhibited a common pattern.' }) +
+    stat(s.distinctPatterns, '',        { i:1, ph:'[X]',   t:'Distinct response patterns were identified.' }) +
+    stat(s.uniqueElements, '',          { i:2, ph:'[X]',   t:'Unique response elements were observed.' });
+  $('#s8-stats').style.display = DATA.visibility.showStats === false ? 'none' : '';
+  $('.integrity', $('#s8')).style.display = DATA.visibility.showIntegrityNote === false ? 'none' : '';
+}
+
+/* ····· Slide 09 — published literature ····· */
+function renderLiterature(){
+  const refs = DATA.references || [];
+  const col = (r, base) => {
+    if(!r) return '<div class="paper-col"></div>';
+    const stats = (r.stats||[]).map((s,i) =>
+      `<div class="bigstat" data-step="${base + 1 + i}"><div class="n">${esc(s.value)}</div><div class="c">${esc(s.caption)}</div></div>`
+    ).join('');
+    const pts = (r.points||[]).map(p => `<li>${p}</li>`).join('');
+    return `<div class="paper-col">
+      <div class="cite" data-step="${base}">${esc(r.authors)} (${esc(r.year)})</div>
+      <div class="ptitle" data-step="${base}" style="--i:1">${esc(r.title)}</div>
+      <div class="venue" data-step="${base}" style="--i:2">Published in ${esc(r.venue)}</div>
+      <div class="doi" data-step="${base}" style="--i:3">DOI: <a href="${esc(r.doi)}" target="_blank" rel="noopener">${esc(r.doi)}</a></div>
+      <div class="stats-row">${stats}</div>
+      <ul data-step="${base + (r.stats||[]).length + 1}">${pts}</ul>
+      ${filled(r.note) ? `<div class="paper-note" data-step="${base + (r.stats||[]).length + 1}" style="--i:1">${esc(r.note)}</div>` : ''}
+    </div>`;
+  };
+  $('#s9-cols').innerHTML = col(refs[0], 2) + '<div class="vdiv"></div>' + col(refs[1], 6);
+}
+
+/* ····· Slide 10 — interpretation, limitations ····· */
+function renderInterpretation(){
+  $('#s10-findings').innerHTML = (DATA.findings||[]).map((f,i) =>
+    `<div class="finding" data-step="2" style="--i:${i}">
+       <div class="fn">${String(i+1).padStart(2,'0')}</div>
+       <div class="ft">${esc(f.label)}</div>
+       <div class="fb ${filled(f.body)?'':'empty'}">${esc(filled(f.body) ? f.body
+          : (i===2 ? '[INSERT RESEARCH INTERPRETATION]' : '[INSERT EXPERIMENTAL FINDINGS]'))}</div>
+     </div>`).join('');
+  $('#limits-body').innerHTML = (DATA.limitations||[]).map(l => `<li>${esc(l)}</li>`).join('');
+}
+
+/* ····· Theme ····· */
+
+/** "#0E6E8C" → "14,110,140", or null when the value is not a plain 6-digit hex. */
+function hexToRGB(h){
+  const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(h || '').trim());
+  return m ? [parseInt(m[1],16), parseInt(m[2],16), parseInt(m[3],16)].join(',') : null;
+}
+
+function applyTheme(){
+  const t = DATA.theme || {}, root = document.documentElement;
+  Object.keys(t).forEach(k => {
+    root.style.setProperty('--' + k, t[k]);
+    /* Every token gets an "-rgb" companion so that the many rgba() washes,
+       rules and borders track the theme instead of being frozen at the
+       original palette. */
+    const rgb = hexToRGB(t[k]);
+    if(rgb) root.style.setProperty('--' + k + '-rgb', rgb);
+  });
+
+  /* Mirror what the canvas needs, since it cannot resolve CSS variables. */
+  const cs = getComputedStyle(root);
+  PALETTE.linkRGB = cs.getPropertyValue('--cyan-rgb').trim() || PALETTE.linkRGB;
+  const modelCols = (DATA.models || []).map(m => m.colour).filter(Boolean);
+  if(modelCols.length) PARTICLE_COLOURS = modelCols.slice();
+  if(field.list.length){
+    field.list.forEach((p,i) => { p.c = PARTICLE_COLOURS[i % PARTICLE_COLOURS.length]; });
+  }
+}
+
+/* ── Presenter notes ─────────────────────────────────────────────────────── */
+const DEFAULT_NOTES = {
+  1:{ duration:'20–25 seconds',
+      points:['Open with the title held in silence for a beat — let the particles read as individual minds.',
+              'Name the team and the white paper, then move on quickly. The title slide is an atmosphere, not an agenda.'],
+      visual:'Several hundred particles drift on independent trajectories. The letters of CONVERGENCE arrive scattered and settle into alignment — the whole argument in one gesture.',
+      next:'Hold the particles. They carry straight into the thought experiment.' },
+  2:{ duration:'45–55 seconds',
+      points:['Advance one line at a time. Let each “10,000” land.',
+              'State clearly that this is a thought experiment, not a measured statistic.',
+              'On “One shared AI assistant”, pause before the closing question.'],
+      visual:'The drifting particles reorganise into a workforce, then a single shared system appears and draws connection lines to each of them.',
+      next:'The camera moves toward the shared system as the pathways begin to merge.' },
+  3:{ duration:'40–50 seconds',
+      points:['Define cognitive homogenisation plainly, in one sentence.',
+              'Run through the four potential consequences without reading them verbatim.',
+              'Land the takeaway: demographic diversity and cognitive diversity are not the same measure.'],
+      visual:'Twelve distinct pathways narrow into three channels and then into one shared destination — the narrowing of available perspectives.',
+      next:'The converged pathways reorganise into the research question.' },
+  4:{ duration:'30–40 seconds',
+      points:['State the question as a question. Resist answering it here.',
+              'Frame the work as exploratory — three objectives, no claims.'],
+      visual:'A single question divides into six investigative pathways, each terminating in one of the systems examined.',
+      next:'Each pathway endpoint becomes an AI system on the next slide.' },
+  5:{ duration:'40–50 seconds',
+      points:['Six systems, one identical prompt, 50-word limit.',
+              'Note that the prompt is reproduced verbatim and is shown as a research stimulus, not answered.',
+              'Walk the methodology panel briefly — be explicit about what is still to be recorded.'],
+      visual:'The six systems take their places around the prompt, which types itself out and then travels outward to all six simultaneously.',
+      next:'Each system expands into its recorded response.' },
+  6:{ duration:'50–60 seconds',
+      points:['Expand one or two panels only — do not read all six.',
+              'Point at the colour-coded recurrences rather than describing them.',
+              'Be careful to separate what the prompt demanded from what the models added unprompted.'],
+      visual:'The six nodes grow into response panels. Clicking one brings it to the centre while the others recede.',
+      next:'The highlighted elements detach from the panels and reassemble as a comparison matrix.' },
+  7:{ duration:'45–60 seconds',
+      points:['Build the matrix row by row; comment on one row at a time.',
+              'State the methodological rule out loud: prompt-required similarities are not evidence of homogenisation.',
+              'Close on the observations.'],
+      visual:'Thirty-six classification cells arrive row by row. Each is editable live during the talk.',
+      next:'The coloured cells slide sideways and pack into bars.' },
+  8:{ duration:'35–45 seconds',
+      points:['Read the chart as counts out of six, nothing more.',
+              'Be explicit where data is absent — nulls are shown as nulls, never as zero.'],
+      visual:'The matrix cells reorganise horizontally into stacked bar segments, each segment keeping its system colour.',
+      next:'A finding expands outward into the published literature.' },
+  9:{ duration:'45–55 seconds',
+      points:['Introduce the two papers as independent published work.',
+              'Give the three figures individually: 26,000 queries, 70+ models, 36 participants.',
+              'State plainly that these studies do not validate our own results.'],
+      visual:'The surface turns to light editorial paper to separate published research from our own experiment.',
+      next:'The figures reposition into the interpretation.' },
+  10:{ duration:'40–50 seconds',
+      points:['Three findings, then the limitations — open the limitations panel deliberately.',
+              'End on the question and stop talking.',
+              'Do not offer solutions; that is the next section of the white paper.'],
+      visual:'The converged particles are released and return to independent trajectories, closing the loop opened on slide one.',
+      next:'Hand over, or take questions. Section 03 is in development.' }
+};
+
+function noteFor(n){
+  const d = DEFAULT_NOTES[n] || { duration:'', points:[], visual:'', next:'' };
+  const u = (DATA.presenterNotes || {})[n] || {};
+  return {
+    duration: filled(u.duration) ? u.duration : d.duration,
+    points:   Array.isArray(u.points) && u.points.length ? u.points : d.points,
+    visual:   filled(u.visual) ? u.visual : d.visual,
+    next:     filled(u.next) ? u.next : d.next
+  };
+}
+
+function renderNotes(){
+  const n = nav.slide, note = noteFor(n), meta = SLIDES[n-1];
+  $('#notes-title').textContent = `${String(n).padStart(2,'0')} · ${meta.nav}`;
+  $('#notes-dur').textContent = note.duration || '—';
+  $('#notes-body').innerHTML = `
+    <div class="nsec"><h4>Talking points</h4><ul>${note.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>
+    <div class="nsec"><h4>What the visualisation is doing</h4><p>${esc(note.visual)}</p></div>
+    <div class="nsec"><h4>Transition to next slide</h4><p>${esc(note.next)}</p>
+      ${document.body.classList.contains('editing')
+        ? `<h4 style="margin-top:16px">Edit notes for this slide</h4>
+           <textarea id="note-edit" placeholder="Talking points — one per line">${esc(note.points.join('\n'))}</textarea>`
+        : ''}
+    </div>`;
+  const ta = $('#note-edit');
+  if(ta) ta.addEventListener('change', () => {
+    DATA.presenterNotes[n] = Object.assign({}, DATA.presenterNotes[n], {
+      points: ta.value.split('\n').map(s=>s.trim()).filter(Boolean)
+    });
+    renderNotes();
+  });
+}
+/* ── 10 · NAVIGATION & STEPS ─────────────────────────────────────────────────
+   State is just { slide, step }. Rendering is a pure function of that state,
+   which is why reverse navigation animates correctly: going back simply
+   re-applies the earlier state and every actor travels home. */
+const nav = { slide:1, step:1 };
+const stepsOf = n => Math.max(1, SLIDES[n-1].steps());
+const totalSteps = () => SLIDES.reduce((a,s) => a + Math.max(1, s.steps()), 0);
+
+function go(slide, step){
+  const prevSlide = nav.slide;
+  slide = clamp(slide, 1, SLIDES.length);
+  const max = stepsOf(slide);
+  step = clamp(step, 1, max);
+  if(slide !== prevSlide) expanded = null;
+  nav.slide = slide; nav.step = step;
+
+  /* Slide visibility */
+  $$('.slide').forEach(s => {
+    const n = +s.dataset.slide;
+    s.classList.toggle('active', n === slide);
+    if(n !== slide) $$('[data-step]', s).forEach(e => e.classList.remove('revealed'));
+  });
+
+  /* Progressive disclosure on the active slide */
+  const active = $('#s' + slide);
+  $$('[data-step]', active).forEach(e => e.classList.toggle('revealed', +e.dataset.step <= step));
+
+  /* Title slide letter convergence */
+  const s1 = $('#s1');
+  if(slide === 1){ setTimeout(() => s1.classList.add('converged'), reducedMotion ? 0 : 260); }
+  else s1.classList.remove('converged');
+
+  /* Verbatim prompt typing */
+  if(slide === 5) typePrompt(step >= 2, prevSlide === 5 && step >= 2 && promptDone);
+  else typePrompt(false);
+  if(slide === 5 && step >= 2) promptDone = true;
+  if(slide !== 5) promptDone = false;
+
+  applyScene(slide, step);
+  renderChrome();
+  if($('#notes').classList.contains('open')) renderNotes();
+  if($('#overview').classList.contains('open')) renderOverview();
+}
+let promptDone = false;
+
+function renderChrome(){
+  const meta = SLIDES[nav.slide-1], max = stepsOf(nav.slide);
+  $('#sec-no').textContent = String(meta.section).padStart(2,'0');
+  $('#sec-name').textContent = SECTIONS[meta.section];
+  $('#cur-no').textContent = String(nav.slide).padStart(2,'0');
+  $('#tot-no').textContent = String(SLIDES.length).padStart(2,'0');
+  $('#step-dots').innerHTML = Array.from({length:max},(_,i)=>
+    `<i class="${i < nav.step ? 'done':''}"></i>`).join('');
+  let done = 0;
+  for(let i=0;i<nav.slide-1;i++) done += stepsOf(i+1);
+  done += nav.step;
+  $('#progress').style.width = (done/totalSteps()*100).toFixed(2) + '%';
+}
+
+function next(){
+  if(nav.step < stepsOf(nav.slide)) go(nav.slide, nav.step + 1);
+  else if(nav.slide < SLIDES.length) go(nav.slide + 1, 1);
+}
+function prev(){
+  if(nav.step > 1) go(nav.slide, nav.step - 1);
+  else if(nav.slide > 1) go(nav.slide - 1, stepsOf(nav.slide - 1));
+}
+function nextSlide(){ go(nav.slide + 1, 1); }
+function prevSlide(){ go(nav.slide - 1, 1); }
+
+/* ── 11 · OVERVIEW, NOTES, HELP, FULL SCREEN ─────────────────────────────── */
+function renderOverview(){
+  $('#ogrid').innerHTML = SLIDES.map(s => {
+    const paper = s.n === 9 ? ' paper' : '';
+    const cur = s.n === nav.slide ? ' current' : '';
+    return `<button class="ocard${paper}${cur}" data-goto="${s.n}">
+      <div class="on">${String(s.n).padStart(2,'0')}</div>
+      <div class="ot">${esc(s.nav)}</div>
+      <div class="om">Section ${String(s.section).padStart(2,'0')} · ${s.steps()} build${s.steps()>1?'s':''}</div>
+    </button>`;
+  }).join('');
+}
+function setOverview(open){
+  $('#overview').classList.toggle('open', open);
+  $('#btn-overview').classList.toggle('active', open);
+  if(open) renderOverview();
+}
+function setNotes(open){
+  $('#notes').classList.toggle('open', open);
+  $('#btn-notes').classList.toggle('active', open);
+  if(open) renderNotes();
+}
+function setHelp(open){ $('#help').classList.toggle('open', open); }
+
+function toggleFullscreen(){
+  if(!document.fullscreenElement){
+    (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen || function(){}).call(document.documentElement);
+  } else {
+    (document.exitFullscreen || document.webkitExitFullscreen || function(){}).call(document);
+  }
+}
+
+/* Auto-hide navigation controls while presenting */
+let idleTimer;
+function wake(){
+  document.body.classList.remove('ui-hidden');
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => {
+    if(!document.body.classList.contains('editing')) document.body.classList.add('ui-hidden');
+  }, 2800);
+}
+
+/* ── 12 · EDITING MODE ───────────────────────────────────────────────────── */
+const ED_TABS = [
+  ['title','Title & team'], ['experiment','Experiment'], ['models','AI systems'],
+  ['patterns','Patterns & matrix'], ['chart','Chart & findings'],
+  ['refs','References'], ['notes','Notes'], ['theme','Theme & display']
+];
+let edTab = 'title';
+
+function setAt(path, value){
+  const keys = path.split('.'), last = keys.pop();
+  let o = DATA;
+  for(const k of keys){ if(o[k] == null) o[k] = {}; o = o[k]; }
+  o[last] = value;
+}
+
+const field_ = (label, path, opts={}) => {
+  const v = dataAt(path);
+  const val = v === null || v === undefined ? '' : v;
+  const tag = opts.area
+    ? `<textarea data-path="${path}" ${opts.rows?`rows="${opts.rows}"`:''} placeholder="${esc(opts.ph||'')}">${esc(val)}</textarea>`
+    : `<input type="text" data-path="${path}" value="${esc(val)}" placeholder="${esc(opts.ph||'')}">`;
+  return `<div class="fgroup"><label>${esc(label)}</label>${tag}${opts.hint?`<div class="hint">${opts.hint}</div>`:''}</div>`;
+};
+const listField = (label, path, opts={}) => {
+  const arr = dataAt(path) || [];
+  return `<div class="fgroup"><label>${esc(label)}</label>
+    <textarea data-path="${path}" data-list="1" rows="${opts.rows||3}" placeholder="${esc(opts.ph||'One per line')}">${esc(arr.join('\n'))}</textarea>
+    <div class="hint">${opts.hint || 'One entry per line.'}</div></div>`;
+};
+
+function buildEditor(){
+  $('#ed-tabs').innerHTML = ED_TABS.map(([k,l]) =>
+    `<button class="ed-tab${k===edTab?' active':''}" data-tab="${k}">${esc(l)}</button>`).join('');
+
+  let h = '';
+  if(edTab === 'title'){
+    h += field_('Title — line 1','meta.titleLine1');
+    h += field_('Title — line 2 (animated)','meta.titleLine2');
+    h += field_('Subtitle','meta.subtitle',{area:1,rows:3});
+    h += field_('Team name','meta.teamName',{ph:'[INSERT TEAM NAME]'});
+    h += listField('Team members','meta.teamMembers',{rows:5,ph:'One name per line'});
+    h += listField('University affiliations','meta.affiliations',{rows:3});
+    h += field_('Event line 1','meta.eventLine1');
+    h += field_('Event line 2','meta.eventLine2');
+    h += field_('Venue & dates','meta.venue');
+    h += field_('Project type','meta.projectType');
+  }
+
+  if(edTab === 'experiment'){
+    h += `<div class="fgroup"><label>Experimental prompt — verbatim</label>
+      <textarea data-path="experiment.prompt" rows="5"></textarea>
+      <div class="hint"><b>Reproduce exactly.</b> Original wording, spelling, capitalisation and
+      punctuation must be preserved. This field is shown as a historical research stimulus.</div></div>`;
+    h = h.replace('<textarea data-path="experiment.prompt" rows="5"></textarea>',
+      `<textarea data-path="experiment.prompt" rows="5">${esc(DATA.experiment.prompt||'')}</textarea>`);
+    h += `<div class="fgrid2">
+      ${field_('AI systems investigated','experiment.systemsInvestigated')}
+      ${field_('Prompt variation','experiment.promptVariation')}</div>`;
+    h += field_('Requested response length','experiment.responseLength');
+    h += `<div class="fgrid2">
+      ${field_('Experimental date','experiment.date',{ph:'[INSERT DATE]'})}
+      ${field_('Number of repetitions','experiment.repetitions',{ph:'[INSERT NUMBER]'})}</div>`;
+    h += field_('Model settings','experiment.modelSettings',{area:1,rows:2,ph:'[INSERT SETTINGS]'});
+    h += field_('Experimental conditions','experiment.conditions',{area:1,rows:2,ph:'[INSERT CONDITIONS]'});
+  }
+
+  if(edTab === 'models'){
+    h += `<div class="hint" style="margin-bottom:16px">Model names are the labels supplied by the
+      research team and are preserved verbatim. Record confirmed versions in the version field —
+      none are inferred or substituted.</div>`;
+    h += DATA.models.map((m,i) => `<div class="ed-card">
+      <div class="ch"><span class="cn">System ${i+1}</span>
+        <input type="color" value="${m.colour}" data-path="models.${i}.colour" style="width:34px;height:26px;border-radius:5px;border:1px solid rgba(var(--ink-2-rgb),.25);background:none;padding:2px"></div>
+      <div class="fgrid2">${field_('Name','models.'+i+'.name')}${field_('Confirmed version','models.'+i+'.version',{ph:'not recorded'})}</div>
+      ${field_('Original AI response','models.'+i+'.response',{area:1,rows:5,ph:'[INSERT ORIGINAL AI RESPONSE]'})}
+      ${listField('Keywords','models.'+i+'.keywords',{rows:2})}
+      ${field_('Identified response pattern','models.'+i+'.pattern',{ph:'[IDENTIFIED RESPONSE PATTERN]'})}
+      ${listField('Unique observations','models.'+i+'.observations',{rows:2})}
+    </div>`).join('');
+  }
+
+  if(edTab === 'patterns'){
+    h += `<div class="fgroup"><label>Response patterns</label><div class="hint">
+      Categorise each pattern. Similarities <b>required by the prompt</b> are reported separately and
+      are not treated as independent evidence of homogenisation.</div></div>`;
+    h += DATA.responsePatterns.map((p,i) => `<div class="ed-card">
+      <div class="ch"><span class="cn">Pattern ${String(i+1).padStart(2,'0')}</span>
+        <button class="sbtn tiny danger" data-act="del-pattern" data-i="${i}">Remove</button></div>
+      ${field_('Label','responsePatterns.'+i+'.label')}
+      <div class="fgroup"><label>Category</label>
+        <select data-path="responsePatterns.${i}.category">
+          ${Object.keys(CAT_LABEL).map(k=>`<option value="${k}"${(p.category||'unclassified')===k?' selected':''}>${CAT_LABEL[k]}</option>`).join('')}
+        </select></div>
+    </div>`).join('');
+    h += `<button class="sbtn" data-act="add-pattern">+ Add response pattern</button>`;
+    h += `<div class="fgroup" style="margin-top:26px"><label>Classification matrix</label>
+      <div class="hint">Click a cell to cycle: unclassified → present → absent. The bar chart on
+      slide 08 is derived from this matrix.</div>
+      <div class="mx-editor" id="mx-editor" style="margin-top:12px"></div></div>`;
+    h += `<div class="fgroup" style="margin-top:22px"><label>Colour-coded legend (slide 06)</label>
+      <div class="hint">Terms listed here are highlighted in the matching colour wherever they occur
+      in a recorded response.</div></div>`;
+    h += DATA.legend.map((l,i) => `<div class="ed-card">
+      <div class="ch"><span class="cn">Legend ${i+1}</span>
+        <input type="color" value="${l.colour}" data-path="legend.${i}.colour" style="width:34px;height:26px;border-radius:5px;border:1px solid rgba(var(--ink-2-rgb),.25);background:none;padding:2px"></div>
+      ${field_('Label','legend.'+i+'.label')}
+      ${listField('Terms to highlight','legend.'+i+'.terms',{rows:2,ph:'One term per line'})}
+    </div>`).join('');
+  }
+
+  if(edTab === 'chart'){
+    h += `<div class="hint" style="margin-bottom:16px">Bar lengths come from the classification
+      matrix automatically. The three headline figures below are separate and are left blank until
+      you record them — blanks render as placeholders, never as zero.</div>`;
+    h += field_('AI systems exhibiting a common pattern (X of 6)','stats.commonPatternSystems',{ph:'leave blank for [X/6]'});
+    h += field_('Distinct response patterns identified','stats.distinctPatterns',{ph:'leave blank for [X]'});
+    h += field_('Unique response elements observed','stats.uniqueElements',{ph:'leave blank for [X]'});
+    h += `<div class="fgroup" style="margin-top:24px"><label>Matrix observations (slide 07)</label></div>`;
+    h += DATA.observations.map((o,i) => field_('Observation '+String(i+1).padStart(2,'0'),'observations.'+i,{area:1,rows:2,ph:'[INSERT OBSERVATION '+String(i+1).padStart(2,'0')+']'})).join('');
+    h += `<button class="sbtn" data-act="add-observation">+ Add observation</button>`;
+    h += `<div class="fgroup" style="margin-top:26px"><label>Interpretation (slide 10)</label></div>`;
+    h += DATA.findings.map((f,i) => `<div class="ed-card">
+      <div class="ch"><span class="cn">Finding ${String(i+1).padStart(2,'0')}</span>
+        <button class="sbtn tiny danger" data-act="del-finding" data-i="${i}">Remove</button></div>
+      ${field_('Heading','findings.'+i+'.label')}
+      ${field_('Body','findings.'+i+'.body',{area:1,rows:4,ph:'[INSERT EXPERIMENTAL FINDINGS]'})}
+    </div>`).join('');
+    h += `<button class="sbtn" data-act="add-finding">+ Add finding</button>`;
+    h += listField('Research limitations','limitations',{rows:9});
+  }
+
+  if(edTab === 'refs'){
+    h += DATA.references.map((r,i) => `<div class="ed-card">
+      <div class="ch"><span class="cn">Reference ${i+1}</span></div>
+      <div class="fgrid2">${field_('Authors','references.'+i+'.authors')}${field_('Year','references.'+i+'.year')}</div>
+      ${field_('Title','references.'+i+'.title',{area:1,rows:3})}
+      ${field_('Venue','references.'+i+'.venue')}
+      ${field_('DOI','references.'+i+'.doi')}
+      ${(r.stats||[]).map((s,j)=>`<div class="fgrid2">${field_('Figure '+(j+1),'references.'+i+'.stats.'+j+'.value')}${field_('Caption','references.'+i+'.stats.'+j+'.caption')}</div>`).join('')}
+      ${listField('Key points (HTML allowed)','references.'+i+'.points',{rows:4})}
+      ${field_('Contextual note','references.'+i+'.note',{area:1,rows:3})}
+    </div>`).join('');
+    h += `<div class="hint">Citation details are reproduced as supplied. Verify every DOI against the
+      published record before presenting.</div>`;
+  }
+
+  if(edTab === 'notes'){
+    h += `<div class="hint" style="margin-bottom:14px">Notes are editable per slide. Open the notes
+      panel (N) while editing to adjust talking points for the slide on screen.</div>`;
+    SLIDES.forEach(s => {
+      const u = (DATA.presenterNotes||{})[s.n] || {}, d = DEFAULT_NOTES[s.n] || {};
+      h += `<div class="ed-card"><div class="ch"><span class="cn">${String(s.n).padStart(2,'0')} · ${esc(s.nav)}</span>
+        <button class="sbtn tiny" data-act="goto" data-i="${s.n}">Go</button></div>
+        ${field_('Speaking duration','presenterNotes.'+s.n+'.duration',{ph:d.duration||''})}
+        <div class="fgroup"><label>Talking points</label>
+          <textarea data-path="presenterNotes.${s.n}.points" data-list="1" rows="4"
+            placeholder="${esc((d.points||[]).join(' / '))}">${esc((u.points||[]).join('\n'))}</textarea></div>
+        ${field_('Transition note','presenterNotes.'+s.n+'.next',{area:1,rows:2,ph:d.next||''})}
+      </div>`;
+    });
+  }
+
+  if(edTab === 'theme'){
+    h += `<div class="fgroup"><label>Colour palette</label></div>`;
+    const NAMES = { bg:'Primary background', 'bg-2':'Secondary background', ink:'Primary text',
+      'ink-2':'Secondary text', cambridge:'Primary accent', cyan:'Secondary accent',
+      lime:'Highlight accent', paper:'Editorial surface', 'paper-ink':'Editorial text' };
+    h += Object.keys(NAMES).map(k => `<div class="swatchrow">
+      <input type="color" value="${DATA.theme[k]}" data-path="theme.${k}">
+      <span class="sname">${NAMES[k]}</span>
+      <span class="sname mono" style="flex:0">${DATA.theme[k]}</span></div>`).join('');
+    h += `<div class="fgroup" style="margin-top:26px"><label>Show or hide elements</label></div>`;
+    const VIS = { showParticles:'Particle field', showMethodology:'Methodology panel (05)',
+      showPatternMatrix:'Classification matrix (07) — off while awaiting the figure',
+      showConvergenceChart:'Convergence chart (08) — off while awaiting the figure',
+      showMethodNote:'Methodological note (07)', showObservations:'Observations (07)',
+      showIntegrityNote:'Data-integrity note (08)', showStats:'Headline statistics (08)',
+      showTrialChart:'Repeated-trial chart (08) — needs trial data' };
+    h += Object.keys(VIS).map(k => `<div class="togglerow"><span class="tl">${VIS[k]}</span>
+      <label class="switch"><input type="checkbox" data-vis="${k}"${DATA.visibility[k]?' checked':''}><span></span></label></div>`).join('');
+    h += `<div class="fgroup" style="margin-top:22px"><div class="togglerow"><span class="tl">Reduce motion</span>
+      <label class="switch"><input type="checkbox" id="rm-toggle"${reducedMotion?' checked':''}><span></span></label></div></div>`;
+    h += `<div class="hint" style="margin-top:14px">Storage: ${storageAvailable
+      ? 'this browser saves your edits locally.'
+      : '<b>unavailable in this context</b> — use Export JSON to keep your work.'}</div>`;
+  }
+
+  $('#ed-body').innerHTML = h;
+  if(edTab === 'patterns') buildMatrixEditor();
+}
+
+function buildMatrixEditor(){
+  const host = $('#mx-editor'); if(!host) return;
+  let h = `<div class="mx-row"><span></span>${DATA.models.map(m=>`<span class="mx-h">${esc(m.name)}</span>`).join('')}</div>`;
+  DATA.responsePatterns.forEach((p,i) => {
+    h += `<div class="mx-row"><span class="mx-lab" title="${esc(p.label)}">${esc(p.label)}</span>` +
+      DATA.models.map((m,j) => {
+        const v = DATA.classificationMatrix[i] ? DATA.classificationMatrix[i][j] : null;
+        const s = v === true ? 'true' : v === false ? 'false' : 'null';
+        return `<button class="mx-cell" data-v="${s}" data-mi="${i}" data-mj="${j}">${v===true?'✓':v===false?'–':'?'}</button>`;
+      }).join('') + '</div>';
+  });
+  host.innerHTML = h;
+}
+
+/** Cycle a classification: unclassified → present → absent → unclassified. */
+function cycleCell(p,m){
+  if(!DATA.classificationMatrix[p]) DATA.classificationMatrix[p] = DATA.models.map(()=>null);
+  const v = DATA.classificationMatrix[p][m];
+  DATA.classificationMatrix[p][m] = v === null || v === undefined ? true : v === true ? false : null;
+  paintCells(); renderChart(); applyScene(nav.slide, nav.step);
+  if(edTab === 'patterns' && document.body.classList.contains('editing')) buildMatrixEditor();
+}
+
+function normaliseMatrix(){
+  const np = DATA.responsePatterns.length, nm = DATA.models.length;
+  const m = [];
+  for(let i=0;i<np;i++){
+    const row = DATA.classificationMatrix[i] || [];
+    m.push(Array.from({length:nm}, (_,j) => (row[j] === true || row[j] === false) ? row[j] : null));
+  }
+  DATA.classificationMatrix = m;
+}
+
+function rebuildStructure(){
+  normaliseMatrix();
+  buildCells();
+  renderAll();
+  go(nav.slide, nav.step);
+  buildEditor();
+}
+
+function setEditing(on){
+  document.body.classList.toggle('editing', on);
+  $('#editor').classList.toggle('open', on);
+  $('#btn-edit').classList.toggle('active', on);
+  if(on){ buildEditor(); wake(); document.body.classList.remove('ui-hidden'); }
+  else if(document.activeElement && document.activeElement.blur){
+    /* Release focus from the (now hidden) form fields, otherwise the typing
+       guard keeps swallowing presentation shortcuts after the drawer closes. */
+    document.activeElement.blur();
+  }
+  fitStage();
+  renderNotes();
+}
+
+/* ── 13 · IMPORT / EXPORT ────────────────────────────────────────────────── */
+function download(name, text, mime){
+  const blob = new Blob([text], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 400);
+}
+function exportJSON(){
+  download('presentation-data.json', JSON.stringify(DATA, null, 2), 'application/json');
+  toast('presentation-data.json downloaded');
+}
+function exportHTML(){
+  const json = JSON.stringify(DATA, null, 2).replace(/<\/script/gi, '<\\/script');
+  const out = PRISTINE_HTML.replace(
+    /(<script type="application\/json" id="seed-data">)[\s\S]*?(<\/script>)/,
+    (m,a,b) => a + '\n' + json + '\n' + b);
+  download('index.html', out, 'text/html');
+  toast('Standalone index.html downloaded with your changes');
+}
+function importJSON(file){
+  const fr = new FileReader();
+  fr.onload = () => {
+    try {
+      DATA = mergeData(SEED, JSON.parse(fr.result));
+      rebuildStructure(); persist();
+      toast('Presentation data imported');
+    } catch(err){ toast('Could not read that JSON file'); }
+  };
+  fr.readAsText(file);
+}
+
+/* ── 14 · EVENTS & BOOT ──────────────────────────────────────────────────── */
+function isTyping(el){
+  return !!(el && el.closest && el.closest('input, textarea, select, [contenteditable="true"]'));
+}
+
+document.addEventListener('keydown', ev => {
+  /* Presentation shortcuts are suspended while a field has focus. */
+  if(isTyping(ev.target)){
+    if(ev.key === 'Escape') ev.target.blur();
+    return;
+  }
+  const k = ev.key;
+  if(k === 'ArrowRight' || k === ' ' || k === 'Spacebar'){ ev.preventDefault(); next(); wake(); }
+  else if(k === 'ArrowLeft'){ ev.preventDefault(); prev(); wake(); }
+  else if(k === 'PageDown' || k === 'ArrowDown'){ ev.preventDefault(); nextSlide(); wake(); }
+  else if(k === 'PageUp' || k === 'ArrowUp'){ ev.preventDefault(); prevSlide(); wake(); }
+  else if(k === 'Home'){ ev.preventDefault(); go(1,1); wake(); }
+  else if(k === 'End'){ ev.preventDefault(); go(SLIDES.length, stepsOf(SLIDES.length)); wake(); }
+  else if(k === 'f' || k === 'F'){ toggleFullscreen(); }
+  else if(k === 'o' || k === 'O'){ setOverview(!$('#overview').classList.contains('open')); }
+  else if(k === 'n' || k === 'N'){ setNotes(!$('#notes').classList.contains('open')); }
+  else if(k === 'e' || k === 'E'){ setEditing(!document.body.classList.contains('editing')); }
+  else if(k === 'a' || k === 'A'){ go(nav.slide, stepsOf(nav.slide)); }
+  else if(k === '?'){ setHelp(!$('#help').classList.contains('open')); }
+  else if(k === 'Escape'){
+    if($('#help').classList.contains('open')) setHelp(false);
+    else if(expanded !== null){ expanded = null; applyScene(nav.slide, nav.step); }
+    else if($('#overview').classList.contains('open')) setOverview(false);
+    else if($('#notes').classList.contains('open')) setNotes(false);
+    else if(document.body.classList.contains('editing')) setEditing(false);
+  }
+  else if(/^[1-9]$/.test(k)){ go(+k, 1); wake(); }
+  else if(k === '0'){ go(10, 1); wake(); }
+});
+
+/* Click to advance — ignores interactive objects and overlay panels. */
+$('#viewport').addEventListener('click', ev => {
+  if(ev.target.closest('a, button, .actor, .cell, #editor, #notes, #overview, #help')) return;
+  next(); wake();
+});
+
+/* Touch navigation */
+let touchX = null, touchY = null;
+$('#viewport').addEventListener('touchstart', ev => {
+  touchX = ev.touches[0].clientX; touchY = ev.touches[0].clientY;
+}, { passive:true });
+$('#viewport').addEventListener('touchend', ev => {
+  if(touchX === null) return;
+  const dx = ev.changedTouches[0].clientX - touchX;
+  const dy = ev.changedTouches[0].clientY - touchY;
+  if(Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy)){ dx < 0 ? next() : prev(); }
+  touchX = null; wake();
+}, { passive:true });
+
+document.addEventListener('mousemove', wake);
+document.addEventListener('fullscreenchange', fitStage);
+
+/* UI buttons */
+$('#btn-next').addEventListener('click', e => { e.stopPropagation(); next(); });
+$('#btn-prev').addEventListener('click', e => { e.stopPropagation(); prev(); });
+$('#btn-overview').addEventListener('click', e => { e.stopPropagation(); setOverview(!$('#overview').classList.contains('open')); });
+$('#btn-notes').addEventListener('click', e => { e.stopPropagation(); setNotes(!$('#notes').classList.contains('open')); });
+$('#btn-edit').addEventListener('click', e => { e.stopPropagation(); setEditing(!document.body.classList.contains('editing')); });
+$('#btn-full').addEventListener('click', e => { e.stopPropagation(); toggleFullscreen(); });
+$('#btn-help').addEventListener('click', e => { e.stopPropagation(); setHelp(!$('#help').classList.contains('open')); });
+$('#help').addEventListener('click', () => setHelp(false));
+$('#overview').addEventListener('click', ev => {
+  const card = ev.target.closest('[data-goto]');
+  if(card){ go(+card.dataset.goto, 1); setOverview(false); }
+});
+
+/* Slide 10 limitations disclosure */
+$('#limits-toggle').addEventListener('click', ev => {
+  ev.stopPropagation();
+  const open = $('#limits-toggle').getAttribute('aria-expanded') === 'true';
+  $('#limits-toggle').setAttribute('aria-expanded', String(!open));
+  $('#limits-body').classList.toggle('open', !open);
+});
+
+/* Editor — delegated input handling. DATA is mutated and the presentation
+   re-renders, but the editor itself is not rebuilt, so focus is never lost. */
+$('#editor').addEventListener('input', ev => {
+  const el = ev.target, path = el.dataset.path;
+  if(!path) return;
+  let v;
+  if(el.dataset.list) v = el.value.split('\n').map(s => s.trim()).filter(Boolean);
+  else v = el.value.trim() === '' ? null : el.value;
+  setAt(path, v);
+  renderAll(); applyScene(nav.slide, nav.step);
+  $$('[data-step]', $('#s'+nav.slide)).forEach(e => e.classList.toggle('revealed', +e.dataset.step <= nav.step));
+});
+$('#editor').addEventListener('change', ev => {
+  const el = ev.target;
+  if(el.dataset.vis){
+    DATA.visibility[el.dataset.vis] = el.checked;
+    renderAll();
+    /* Blanking a slide shortens it, so the current step can now be past its
+       end; clamp before re-applying rather than leaving the deck stranded. */
+    go(nav.slide, Math.min(nav.step, SLIDES[nav.slide - 1].steps()));
+  }
+  if(el.id === 'rm-toggle'){
+    reducedMotion = el.checked;
+    document.body.classList.toggle('reduced-motion', reducedMotion);
+    if(reducedMotion) renderFieldStatic(); else { lastT = performance.now(); requestAnimationFrame(fieldFrame); }
+  }
+});
+$('#editor').addEventListener('click', ev => {
+  const tab = ev.target.closest('[data-tab]');
+  if(tab){ edTab = tab.dataset.tab; buildEditor(); return; }
+  const mx = ev.target.closest('.mx-cell');
+  if(mx){ cycleCell(+mx.dataset.mi, +mx.dataset.mj); return; }
+  const act = ev.target.closest('[data-act]');
+  if(!act) return;
+  const a = act.dataset.act, i = +act.dataset.i;
+  if(a === 'add-pattern'){
+    const n = DATA.responsePatterns.length + 1;
+    DATA.responsePatterns.push({ id:'p'+Date.now(), label:'[RESPONSE PATTERN '+String(n).padStart(2,'0')+']', category:'unclassified', note:null });
+    rebuildStructure();
+  }
+  if(a === 'del-pattern'){
+    if(DATA.responsePatterns.length <= 1) return toast('At least one pattern is required');
+    DATA.responsePatterns.splice(i,1); DATA.classificationMatrix.splice(i,1);
+    rebuildStructure();
+  }
+  if(a === 'add-observation'){ DATA.observations.push(null); buildEditor(); renderAll(); }
+  if(a === 'add-finding'){ DATA.findings.push({ id:'f'+Date.now(), label:'New finding', body:null }); buildEditor(); renderAll(); }
+  if(a === 'del-finding'){ DATA.findings.splice(i,1); buildEditor(); renderAll(); }
+  if(a === 'goto'){ go(i,1); setNotes(true); }
+});
+$('#ed-close').addEventListener('click', () => setEditing(false));
+$('#ed-save').addEventListener('click', () => {
+  toast(persist() ? 'Changes saved in this browser' : 'Local storage unavailable — use Export JSON');
+});
+$('#ed-export-json').addEventListener('click', exportJSON);
+$('#ed-export-html').addEventListener('click', exportHTML);
+$('#ed-import-json').addEventListener('click', () => $('#ed-file').click());
+$('#ed-file').addEventListener('change', ev => { if(ev.target.files[0]) importJSON(ev.target.files[0]); ev.target.value=''; });
+$('#ed-reset').addEventListener('click', () => {
+  if(!window.confirm('Reset all edited content back to the original placeholders?\n\nThis permanently discards every change saved in this browser and cannot be undone.')) return;
+  try { window.localStorage.removeItem(STORE_KEY); } catch(e){}
+  DATA = clone(SEED);
+  rebuildStructure(); go(nav.slide, 1);
+  toast('Presentation reset to placeholders');
+});
+
+/* ── BOOT ────────────────────────────────────────────────────────────────── */
+function boot(){
+  if(reducedMotion) document.body.classList.add('reduced-motion');
+  normaliseMatrix();
+  buildParticles();
+  setFieldLayout('free');
+  buildPaths();
+  buildActors();
+  buildCells();
+  renderAll();
+  fitStage();
+  go(1,1);
+  wake();
+  if(reducedMotion) renderFieldStatic();
+  else { lastT = performance.now(); requestAnimationFrame(fieldFrame); }
+
+  /* Pause the particle loop when the tab is hidden — keeps laptops cool. */
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden){ field.running = false; }
+    else if(!reducedMotion){ field.running = true; lastT = performance.now(); requestAnimationFrame(fieldFrame); }
+  });
+}
+boot();
+
+/* Expose a small console API for advanced editing without the UI. */
+window.SilentConvergence = {
+  get data(){ return DATA; },
+  set data(v){ DATA = mergeData(SEED, v); rebuildStructure(); },
+  go, next, prev, exportJSON, exportHTML, persist
+};
+
+})();
+</script>
+</body>
+</html>
