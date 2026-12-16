@@ -69,26 +69,32 @@ These are stated on the figures themselves and must survive into any slide built
 
 ---
 
-## Open questions before these drive slides 07 and 08
+## Model naming — resolved
 
-Two mismatches against the deck's current content need the team's decision. Neither has been
-resolved here, and neither should be resolved by assumption.
+The team confirmed that **the figures' names are authoritative**, and the deck was updated to match
+(schema version 3):
 
-**1. Model naming does not match the deck.** The figures and the seed data name different systems:
-
-| Figure | Deck (`presentation-data.json`) |
+| Was, in the deck | Now, from the figures |
 |---|---|
-| Gemini | Gemini Hydrogen |
-| ChatGPT | GPT 6.3 |
-| Claude Opus 5 | Opus 5.5 |
-| Grok 4.7 | Grok |
-| DeepSeek | Deepseek |
-| Copilot | Copilot |
+| Grok | Grok 4.7 |
+| GPT 6.3 | ChatGPT |
+| Opus 5.5 | Claude Opus 5 |
+| Deepseek | DeepSeek |
+| Copilot | Copilot (unchanged) |
+| Gemini Hydrogen | Gemini |
 
-These have been left untouched on both sides. Substituting one set for the other would be an
-invented version claim, so the team must confirm which naming is correct for the published paper.
+The per-model `version` fields remain `null`. The figures state no version string beyond what the
+names themselves carry, and inventing one would be an unsupported claim.
 
-**2. The figures cover more than one prompt.** Slide 05 currently describes a single prompt issued
+Because stored browser edits replace arrays wholesale, a save written before this change would have
+restored the superseded names. The deck now rewrites names and colours from the seed, keyed by
+model id, for any save older than schema version 3; all edited content in such a save is preserved.
+
+---
+
+## Open question before these drive slides 07 and 08
+
+**The figures cover more than one prompt.** Slide 05 currently describes a single prompt issued
 to six systems. These figures describe 78 answers, and figure 1 is explicitly centred on "what each
 question demands" — wording that implies several questions. The experimental design on slide 05
 will need revising to match whatever the figures actually cover, or the figures' scope will need

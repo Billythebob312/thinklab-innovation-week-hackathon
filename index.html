@@ -242,7 +242,11 @@ h1,h2,h3{ margin:0; font-weight:300; letter-spacing:-.02em; line-height:1.02; }
 .actor.as-dot::before{ opacity:0; }
 
 .actor .face-node{ padding:14px 18px; place-items:center; }
-.actor .face-node .nm{ font-size:26px; font-weight:400; letter-spacing:-.01em; color:var(--ink); }
+/* balance keeps a trailing version number company: "Claude Opus 5" breaks as
+   "Claude / Opus 5" rather than stranding the 5 on a line of its own. Browsers
+   without it simply wrap as before, so no name depends on it to fit. */
+.actor .face-node .nm{ font-size:26px; font-weight:400; letter-spacing:-.01em; color:var(--ink);
+  text-wrap:balance; }
 .actor .face-node .vs{ font-family:var(--mono); font-size:13px; letter-spacing:.14em; color:var(--ink-2); margin-top:8px; text-transform:uppercase; }
 .actor .face-node .vs.empty{ color:color-mix(in srgb, var(--ink-2) 55%, transparent); font-style:italic; text-transform:none; letter-spacing:.06em; }
 
@@ -790,7 +794,7 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
      ═══════════════════════════════════════════════════════════════════════ -->
 <script type="application/json" id="seed-data">
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "meta": {
     "title": "The Silent Convergence",
     "titleLine1": "THE SILENT",
@@ -815,12 +819,12 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
     "conditions": null
   },
   "models": [
-    { "id": "m1", "name": "Grok",            "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#0E6E8C" },
-    { "id": "m2", "name": "GPT 6.3",         "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#2E6B52" },
-    { "id": "m3", "name": "Opus 5.5",        "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#8A6D10" },
-    { "id": "m4", "name": "Deepseek",        "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#3B4FA8" },
-    { "id": "m5", "name": "Copilot",         "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#B04A28" },
-    { "id": "m6", "name": "Gemini Hydrogen", "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#7A3F9E" }
+    { "id": "m1", "name": "Grok 4.7",      "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#0E6E8C" },
+    { "id": "m2", "name": "ChatGPT",       "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#2E6B52" },
+    { "id": "m3", "name": "Claude Opus 5", "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#8A6D10" },
+    { "id": "m4", "name": "DeepSeek",      "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#3B4FA8" },
+    { "id": "m5", "name": "Copilot",       "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#B04A28" },
+    { "id": "m6", "name": "Gemini",        "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#7A3F9E" }
   ],
   "responsePatterns": [
     { "id": "p1", "label": "[RESPONSE PATTERN 01]", "category": "unclassified", "note": null },
@@ -1256,10 +1260,21 @@ try {
   const saved = window.localStorage.getItem(STORE_KEY);
   if(saved){
     const parsed = JSON.parse(saved);
+    const storedVersion = parsed.schemaVersion || 0;
     /* A save written before the deck moved to the white palette carries the old
        dark theme, which would otherwise be merged back over the new one. Only
        the stored palette is discarded — every content edit is preserved. */
-    if((parsed.schemaVersion || 0) < SEED.schemaVersion) delete parsed.theme;
+    if(storedVersion < 2) delete parsed.theme;
+    /* A save written before the model names were aligned with the source figures
+       carries the superseded names. mergeData replaces arrays wholesale, so those
+       names would come back over the new ones. Take name and colour from the seed,
+       matched by id, and keep every edited field from the save. */
+    if(storedVersion < 3 && Array.isArray(parsed.models)){
+      parsed.models = parsed.models.map(m => {
+        const seeded = SEED.models.filter(s => s.id === m.id)[0];
+        return seeded ? Object.assign({}, m, { name:seeded.name, colour:seeded.colour }) : m;
+      });
+    }
     DATA = mergeData(SEED, parsed);
     DATA.schemaVersion = SEED.schemaVersion;
   }

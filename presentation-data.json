@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "meta": {
     "title": "The Silent Convergence",
     "titleLine1": "THE SILENT",
@@ -24,12 +24,12 @@
     "conditions": null
   },
   "models": [
-    { "id": "m1", "name": "Grok",            "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#0E6E8C" },
-    { "id": "m2", "name": "GPT 6.3",         "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#2E6B52" },
-    { "id": "m3", "name": "Opus 5.5",        "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#8A6D10" },
-    { "id": "m4", "name": "Deepseek",        "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#3B4FA8" },
-    { "id": "m5", "name": "Copilot",         "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#B04A28" },
-    { "id": "m6", "name": "Gemini Hydrogen", "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#7A3F9E" }
+    { "id": "m1", "name": "Grok 4.7",      "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#0E6E8C" },
+    { "id": "m2", "name": "ChatGPT",       "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#2E6B52" },
+    { "id": "m3", "name": "Claude Opus 5", "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#8A6D10" },
+    { "id": "m4", "name": "DeepSeek",      "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#3B4FA8" },
+    { "id": "m5", "name": "Copilot",       "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#B04A28" },
+    { "id": "m6", "name": "Gemini",        "version": null, "response": null, "keywords": [], "pattern": null, "observations": [], "colour": "#7A3F9E" }
   ],
   "responsePatterns": [
     { "id": "p1", "label": "[RESPONSE PATTERN 01]", "category": "unclassified", "note": null },
