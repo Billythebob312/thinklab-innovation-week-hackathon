@@ -614,7 +614,9 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
    [data-step].revealed, which it does by being declared later at equal weight. */
 #s11 .slide-title{ left:310px; top:452px; width:1300px;
   font-size:68px; text-align:center; }
-#s11 .slide-title.gone{ opacity:0; transform:translateY(-14px); }
+/* pointer-events:none as well as opacity:0 — a faded element is still
+   hit-testable, and this one lies across both comparison cards. */
+#s11 .slide-title.gone{ opacity:0; transform:translateY(-14px); pointer-events:none; }
 #s11 .livehint{ left:0; top:876px; width:1920px; text-align:center;
   font-family:var(--mono); font-size:12px; letter-spacing:.18em;
   text-transform:uppercase; color:var(--cyan); }
@@ -665,8 +667,32 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
 /* #morph is pointer-events:none so the deck's own click-to-advance keeps
    working everywhere else; the device opts back in. */
 #hub.boxstage, #hub.phone{ pointer-events:auto; }
-#hub.boxstage{ cursor:pointer; }
-#hub.boxstage:hover{ border-color:rgba(var(--cyan-rgb),.65); }
+
+/* #slides (z-index 4) paints above #morph (z-index 3), so the slide layer was
+   swallowing every hover and click aimed at the device — .twocol's empty middle
+   column sits directly over it. #hub cannot be raised on its own, because
+   #morph's own z-index makes it a stacking context its children cannot leave,
+   so #morph itself goes above the slide layer while the prototype is live.
+   Only the device is hit-testable up there: #morph stays pointer-events:none,
+   so everything else still falls through to the slide and to click-to-advance. */
+body.proto-live #morph{ z-index:5; }
+/* Belt and braces: the comparison grid never needs to be hit-tested, and its
+   empty middle column is exactly what was covering the device. */
+#s11 .twocol{ pointer-events:none; }
+
+#hub.boxstage{ cursor:pointer; transition:border-color var(--t-fast) var(--ease-out),
+  box-shadow var(--t-fast) var(--ease-out), transform var(--t-morph) var(--ease-morph),
+  width var(--t-morph) var(--ease-morph), height var(--t-morph) var(--ease-morph),
+  border-radius var(--t-morph) var(--ease-morph), opacity var(--t-el) var(--ease-out); }
+#hub.boxstage:hover{
+  border-color:rgba(var(--cyan-rgb),.8);
+  box-shadow:0 0 0 4px rgba(var(--cyan-rgb),.12),
+             0 30px 66px -34px rgba(var(--paper-ink-rgb),.55);
+}
+#hub.boxstage:hover .bx-start{ color:var(--ink); }
+#hub.boxstage:hover .bx-end{ color:var(--cyan); transform:translateX(3px); }
+.bx-end{ transition:color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out); }
+.bx-start{ transition:color var(--t-fast) var(--ease-out); }
 
 .mk{ display:grid; grid-template-columns:repeat(2,13px); gap:3px; }
 .mk i{ display:block; width:13px; height:13px; border-radius:3px; }
@@ -2330,6 +2356,9 @@ function applyScene(slide, step){
     $('#s11 .slide-title').classList.toggle('gone', st >= 2);
     proto.sync(st);
   }
+  /* Lift the morph layer over the slide layer only while the device is on
+     screen, so it can actually be hovered and clicked. */
+  document.body.classList.toggle('proto-live', S === 11 && st >= 2);
 
   /* ····· The six AI systems ····· */
   actors.forEach(a => {

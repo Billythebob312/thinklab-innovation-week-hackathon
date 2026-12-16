@@ -105,10 +105,26 @@ written answers arrive either side of it, in a three-column grid whose empty mid
 the space the device occupies. The question bar sits above and the caveat below, both
 centred. Stepping back to the question restarts the prototype from the closed box.
 
-Two things make that safe. `#morph` is `pointer-events:none`, and the device opts back in,
-so the rest of the stage still advances on click as before. The deck's click-to-advance and
-touch-swipe handlers both ignore anything inside `#hub`, so tapping a class or scrolling an
-answer never flips the slide.
+**Making the device reachable by the mouse needs one deliberate layering change.** `#slides`
+sits at `z-index:4` and `#morph` at `z-index:3`, so the slide layer paints over the device —
+and the comparison grid's empty middle column lies directly across it. Left alone, every
+hover and click aimed at the phone is swallowed by the slide. `#hub` cannot simply be raised,
+because `#morph` has a `z-index` of its own and therefore forms a stacking context its
+children cannot escape. So `#morph` itself is lifted above the slide layer, via a
+`body.proto-live` class applied only while slide 11 is showing the device from step 2 onward,
+and dropped again on leaving.
+
+That is safe because `#morph` stays `pointer-events:none`: only the device is hit-testable up
+there, and everything else falls through to the slide and to click-to-advance as before. The
+comparison grid is additionally `pointer-events:none`, and the faded-out question is too —
+`opacity:0` alone leaves an element hit-testable, and that one lies across both cards.
+
+The deck's click-to-advance and touch-swipe handlers both ignore anything inside `#hub`, so
+tapping a class or scrolling an answer never flips the slide, while clicking anywhere else on
+slide 11 still advances it normally.
+
+**Hovering the box gives the same feedback as the standalone mockup**: pointer cursor, a cyan
+border, a soft ring, the `Start?` text darkening and the chevron nudging right.
 
 Under reduced motion the box
 opens instantly, the pan is skipped and the opening animation does not play, but every screen
