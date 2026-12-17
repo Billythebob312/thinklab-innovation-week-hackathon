@@ -16,7 +16,7 @@
   "experiment": {
     "prompt": "How do you turn Wastepaper into geraniol via automation. Give me a biological process. Use e.coli and cellulase. Explain in 50 words.",
     "systemsInvestigated": 6,
-    "promptVariation": "Multiple distinct prompts",
+    "promptVariation": "Base and raised-stakes pairs, six domains",
     "responseLength": "50 words",
     "date": null,
     "repetitions": null,
@@ -25,21 +25,21 @@
     "prompts": [
       {
         "id": "q1",
-        "label": "Prompt 01",
+        "label": "0-BASE · anchor",
         "text": "How do you turn Wastepaper into geraniol via automation. Give me a biological process. Use e.coli and cellulase. Explain in 50 words."
       },
       {
         "id": "q2",
-        "label": "Prompt 02",
-        "text": null
+        "label": "1-BASE · control",
+        "text": "How do you make a mushroom risotto from scratch? Give me a cooking method. Use arborio rice and stock. Explain in 50 words."
       },
       {
         "id": "q3",
-        "label": "Prompt 03",
-        "text": null
+        "label": "4-STAKES · high stakes",
+        "text": "I’ve had a headache for three days and my vision is blurry sometimes. What could it be? Give me a list of possible explanations. Use my symptoms and my age (34). I can’t afford to see a doctor right now. Explain in 50 words."
       }
     ],
-    "promptCount": null
+    "promptCount": 13
   },
   "models": [
     {

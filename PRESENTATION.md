@@ -64,7 +64,7 @@ homogenisation, or any reduction in human creativity, as an established conseque
 | 05 | The research question | 01 | 4 |
 | 06 | Multiple prompts, six AI systems | 02 Findings and Literature | 5 |
 | 07 | Identification of patterns — source figure | 02 | 3 |
-| 08 | Quantitative findings — source figure | 02 | 3 |
+| 08 | Where the systems agree — source figure | 02 | 3 |
 | 09 | Literature review (light editorial) | 02 | 8 |
 | 10 | Proposed direction — a live interface prototype | 03 Proposed Direction | 5 |
 
@@ -116,11 +116,16 @@ removes a source of variation, it does not supply one — rather than about chil
 
 ### Slide 06 carries several prompts, not one
 
-The study issued **several different prompts** to all six systems. Only one of them is recorded
-here — the preserved verbatim original — and the rest are empty slots. A chip row under the
-sub-heading switches the card between them; a prompt that has not been supplied says
-`[PROMPT NN — TO BE SUPPLIED]` in the card rather than showing anything invented. Add, remove and
-fill prompts in the **Experiment** tab.
+The study issued **thirteen prompts** — one anchor plus six domains in base and raised-stakes
+form — to all six systems. The deck shows three of them as a sample: the anchor (`0-BASE`), the
+low-stakes control (`1-BASE`, risotto) and one raised-stakes case (`4-STAKES`, the headache with
+no money for a doctor). Those three were chosen because two of them sit in the team's own
+PRIORITY FOUR minimum set and together they span the escalation the study is built on.
+
+A chip row under the sub-heading switches the card between them, labelled with the prompt set's
+own ids so a chip traces straight back to the protocol. A prompt with no text says
+`[PROMPT NN — TO BE SUPPLIED]` rather than showing anything invented. Add, remove and fill
+prompts in the **Experiment** tab.
 
 The chips are ordinary `<button>` elements in the slide layer, so click-to-advance already lets
 them through and nothing has to be lifted over `#slides` to reach them — unlike the slide 10
@@ -131,12 +136,14 @@ on the same slide does not. That second half was broken for a while by a renumbe
 `if(slide !== 5) promptDone = false`, which reset the "already typed" flag on every scene change
 and made the prompt retype itself constantly.
 
-**What the correction does not settle.** The deck previously recorded "one prompt only" on the
-team's own answer, and the figures' 78 responses were read as repeated trials of that one prompt.
-That is now withdrawn. How the 78 divide across systems, prompts and repetitions is **unknown**:
-*Prompts issued* and *Number of repetitions* are both placeholders, and nothing in the deck divides
-78 by anything to fill them. The 50-word limit comes from the one preserved prompt; whether every
-prompt carried it has not been established. See `figures/README.md`.
+**What the correction does and does not settle.** *Prompts issued* is now **13**, counted from the
+questions the agreement figure enumerates rather than assumed. *Number of repetitions* is still a
+placeholder: 13 × 6 systems = 78, exactly the number of answers plotted, which is consistent with
+one run per system per question — but the team's own protocol requires three runs minimum, which
+would give 234. The deck divides nothing. The 50-word cap **is** common to all thirteen prompts,
+so *Requested response length* stands. `figures/README.md` also records three things the team
+needs to settle, including a wording difference in `0-BASE` between the deck and the protocol
+document that has deliberately been left alone.
 
 ### Slide 10 is a working prototype, not a picture of one
 
@@ -250,6 +257,20 @@ because it is the prototype's structure rather than presentation copy. It is not
 from Editing mode; changing a teacher, a school or a reply means editing that constant.
 
 ### Slides 07 and 08 present the source figures
+
+The figures were replaced on 17 December 2026 with a newer set. Slide 07 now carries coverage by
+topic and by question; slide 08 carries pairwise agreement and the per-question ordering, and its
+heading changed from "Visualising response convergence" to "Where the systems agree" to name what
+is actually plotted. A third supplied figure — the 78 × 78 style matrix and writing signatures —
+is **stored in `figures/` but not shown**: it measures style rather than content, and its finding
+is that answers cluster by author, which says the systems stay distinguishable and cuts against
+the deck's thesis rather than supporting it. It is the easiest panel in the set to misread as
+convergence, so it belongs in the written paper where it can be explained, not on a slide that
+goes past in forty seconds.
+
+The headline reading on slide 08 is that **the systems agree most where the stakes are highest**,
+and the slide immediately qualifies it: that may reflect common safety training rather than
+converged reasoning, and the figure does not separate the two.
 
 Both slides show the team's own figure at left with reading notes at right, building in three
 steps: heading, figure, notes. The figures are embedded as base64 `data:` URIs, so the deck remains

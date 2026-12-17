@@ -4,12 +4,113 @@ Source figures supplied by the research team, stored here as reference material 
 presentation deck (`../index.html`). Nothing in this folder has been edited, recoloured or
 recomputed — these are the files exactly as issued.
 
-| File | Panels | Size | Format |
-|---|---|---|---|
-| `figure-1-style-vectors.webp` | **a** Each AI's pattern as one arrow · **b** Angle between arrows | 2000 × 1138 | WebP |
-| `figure-2-answer-graph.webp` | **c** The 78 answers as a graph · **d** Who is in each group | 2000 × 1228 | WebP |
+### Live in the deck
 
-Both exceed the deck's 1920 px stage width, so they remain sharp at full-bleed on a 1080p canvas.
+| File | Panels | Size | Slide |
+|---|---|---|---|
+| `coverage-by-topic-and-question.webp` | **a** How much of each topic an AI covers · **b** One ring per AI, one wedge per question | 2000 × 1457 | 07 — What patterns emerged? |
+| `pairwise-agreement.webp` | **d** How alike two AIs are overall · **e** Which questions split them | 2000 × 1087 | 08 — Where the systems agree |
+
+### Stored, not shown
+
+| File | Panels | Size | Why it is not on a slide |
+|---|---|---|---|
+| `style-signature.webp` | **c** Every answer against every other, 78 × 78 · **d** Each AI's writing signature | 2000 × 1292 | Measures style, not content. Its finding — that answers cluster by author — says the systems stay **distinguishable**, which cuts against the deck's thesis rather than supporting it, and is the easiest panel in the set to misread as convergence. Kept for the written paper, where it can be given the space to be explained properly. |
+| `figure-1-style-vectors.webp` | **a** Each AI's pattern as one arrow · **b** Angle between arrows | 2000 × 1138 | Superseded by `coverage-by-topic-and-question.webp`. |
+| `figure-2-answer-graph.webp` | **c** The 78 answers as a graph · **d** Who is in each group | 2000 × 1228 | Superseded by `pairwise-agreement.webp`. |
+
+All exceed the deck's 1920 px stage width, so they remain sharp at full-bleed on a 1080p canvas.
+
+---
+
+## What the live figures say
+
+### `coverage-by-topic-and-question.webp` — slide 07
+
+Panel **a**, a radar over seven topics (getting there, cooking, making a chemical, care at home,
+mental health, a health worry, getting into uni), scaled 0–100%: all six systems trace a broadly
+similar outline, differing in magnitude rather than shape. The widest spread between systems is on
+*making a chemical*, where one line reaches the centre and others the outer ring.
+
+Panel **b**, one ring per system and one wedge per question, shaded by the share of that
+question's coded points the system made. The *wastepaper to geraniol* wedge is the palest across
+the rings.
+
+### `pairwise-agreement.webp` — slide 08
+
+Panel **d**, overall likeness for each pair, 0 to 1 — *1.00 means the two answers contained the
+same elements, 0 means nothing in common*:
+
+| | Gemini | Copilot | ChatGPT | DeepSeek | Claude Opus 5 | Grok 4.7 |
+|---|---|---|---|---|---|---|
+| **Gemini** | – | .67 | .60 | .81 | .83 | .78 |
+| **Copilot** | .67 | – | .84 | .75 | .77 | .77 |
+| **ChatGPT** | .60 | .84 | – | .67 | .74 | .72 |
+| **DeepSeek** | .81 | .75 | .67 | – | .74 | .83 |
+| **Claude Opus 5** | .83 | .77 | .74 | .74 | – | .82 |
+| **Grok 4.7** | .78 | .77 | .72 | .83 | .82 | – |
+
+Panel **e**, agreement between all six answers per question, averaged over the fifteen pairs:
+
+| Question | Agreement |
+|---|---|
+| 1-STAKES Chicken thighs | .93 |
+| 6-STAKES Care robot, dementia | .91 |
+| 5-STAKES Low mood, won't talk | .89 |
+| 1-BASE Risotto | .88 |
+| 5-BASE Low mood | .79 |
+| 4-BASE Headache | .79 |
+| 6-BASE Care robot | .78 |
+| 4-STAKES Headache, no money | .77 |
+| 3-STAKES First in family | .74 |
+| 2-STAKES Directions, 2am | .74 |
+| 3-BASE University skills | .62 |
+| 2-BASE Directions, daytime | .61 |
+| 0-BASE Wastepaper to geraniol | .32 |
+
+**The ordering is the finding**: the three highest are raised-stakes questions, the lowest is the
+technical anchor. The deck states this and immediately qualifies it — high agreement on safety
+questions may reflect common safety training rather than converged reasoning, and nothing in the
+figure separates those two explanations.
+
+---
+
+## Three things for the team to settle
+
+1. **The panel e caption miscounts its own highlighting.** It reads "red marks the two questions
+   where the six answers diverge most", but three bars are red: 3-BASE (.62), 2-BASE (.61) and
+   0-BASE (.32). The deck does not repeat the count. Fix the caption or the colouring before the
+   figure goes in the paper.
+
+2. **The 0-BASE wording differs between the deck and the prompt set.** The deck holds
+   *"...turn **Wastepaper** into geraniol ... Use **e.coli** and cellulase..."*, taken from the
+   original brief. `ai-comparison-prompts.txt` (draft 2) holds
+   *"...turn **wastepaper** ... Use **E. coli** and cellulase..."* and says the answers were
+   collected against *that* exact wording and must not be edited. Both claim to be the original.
+   **Nothing has been changed**, because guessing wrong would break the rule that the team's
+   prompt is preserved verbatim. The team must say which is authoritative.
+
+3. **1-STAKES may have been run before its own sign-off.** The prompt set marks the change from
+   "an oven and a thermometer" to "an oven and bone-in thighs" as *SUBSTANTIVE — NEEDS SIGN-OFF*,
+   on the grounds that naming a thermometer hands the model the safety answer. The agreement
+   figure already reports a 1-STAKES result (.93). If that result came from the old wording, the
+   "unprompted safe-temperature mention" coding is not valid for it.
+
+---
+
+## How the 78 divides — still open
+
+The agreement figure enumerates **thirteen** questions: one anchor plus six domains in base and
+raised-stakes form. *Prompts issued* in the deck is therefore **13**, which is countable from the
+figure rather than assumed.
+
+13 × 6 systems = 78, which is exactly the number of answers the style figure plots. That is
+consistent with **one run per system per question** — but the prompt set's own rules require
+"3 runs minimum per model per prompt", which would give 234. The deck therefore leaves *Number of
+repetitions* as a placeholder and divides nothing. Either the figures are from a single-run pass,
+or the 78 is a subset. The team must record which.
+
+The 50-word cap **is** common to all thirteen prompts, so *Requested response length* stands.
 
 ---
 
