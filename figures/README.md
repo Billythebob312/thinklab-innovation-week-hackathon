@@ -6,17 +6,18 @@ recomputed — these are the files exactly as issued.
 
 ### Live in the deck
 
-| File | Panels | Size | Slide |
+| File | Shows | Size | Slide |
 |---|---|---|---|
-| `coverage-by-topic-and-question.webp` | **a** How much of each topic an AI covers · **b** One ring per AI, one wedge per question | 2000 × 1457 | 07 — What patterns emerged? |
-| `pairwise-agreement.webp` | **d** How alike two AIs are overall · **e** Which questions split them | 2000 × 1087 | 08 — Where the systems agree |
+| `style-vectors.webp` | Each AI as one arrow from the question at the centre | 1568 × 992 | 07, left |
+| `pairwise-agreement.webp` | **d** How alike two AIs are overall · **e** Which questions split them | 2000 × 1087 | 07, right |
 
 ### Stored, not shown
 
 | File | Panels | Size | Why it is not on a slide |
 |---|---|---|---|
+| `coverage-by-topic-and-question.webp` | **a** How much of each topic an AI covers · **b** One ring per AI, one wedge per question | 2000 × 1457 | Replaced on slide 07 by `style-vectors.webp` at the team's request, 18 December 2026. |
 | `style-signature.webp` | **c** Every answer against every other, 78 × 78 · **d** Each AI's writing signature | 2000 × 1292 | Measures style, not content. Its finding — that answers cluster by author — says the systems stay **distinguishable**, which cuts against the deck's thesis rather than supporting it, and is the easiest panel in the set to misread as convergence. Kept for the written paper, where it can be given the space to be explained properly. |
-| `figure-1-style-vectors.webp` | **a** Each AI's pattern as one arrow · **b** Angle between arrows | 2000 × 1138 | Superseded by `coverage-by-topic-and-question.webp`. |
+| `figure-1-style-vectors.webp` | **a** Each AI's pattern as one arrow · **b** Angle between arrows | 2000 × 1138 | Superseded by `style-vectors.webp`, which is the same analysis redrawn with the current model names and without panel b. |
 | `figure-2-answer-graph.webp` | **c** The 78 answers as a graph · **d** Who is in each group | 2000 × 1228 | Superseded by `pairwise-agreement.webp`. |
 
 All exceed the deck's 1920 px stage width, so they remain sharp at full-bleed on a 1080p canvas.
@@ -25,18 +26,20 @@ All exceed the deck's 1920 px stage width, so they remain sharp at full-bleed on
 
 ## What the live figures say
 
-### `coverage-by-topic-and-question.webp` — slide 07
+### `style-vectors.webp` — slide 07, left
 
-Panel **a**, a radar over seven topics (getting there, cooking, making a chemical, care at home,
-mental health, a health worry, getting into uni), scaled 0–100%: all six systems trace a broadly
-similar outline, differing in magnitude rather than shape. The widest spread between systems is on
-*making a chemical*, where one line reaches the centre and others the outer ring.
+Six arrows radiating from one dark point. The point is **the question**; each arrow is one system.
+The arrow's **length** is how far that system's answers depart from what was asked, and its
+**direction** is the manner of that departure. DeepSeek, ChatGPT and Gemini carry the longest
+arrows and point three different ways; Copilot's is much the shortest.
 
-Panel **b**, one ring per system and one wedge per question, shaded by the share of that
-question's coded points the system made. The *wastepaper to geraniol* wedge is the palest across
-the rings.
+**This figure measures manner, not substance**, and it is the one most easily misread. Systems
+being distinguishable here is not evidence against convergence of content — it is the same caution
+that keeps `style-signature.webp` off the slides. Slide 07's caveat says so in terms, because the
+two figures on that slide measure different things and a reader who conflates them will think the
+left one refutes the right one.
 
-### `pairwise-agreement.webp` — slide 08
+### `pairwise-agreement.webp` — slide 07, right
 
 Panel **d**, overall likeness for each pair, 0 to 1 — *1.00 means the two answers contained the
 same elements, 0 means nothing in common*:
