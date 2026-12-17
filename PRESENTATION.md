@@ -73,7 +73,7 @@ comparison ("Same prompt. Different responses?") and the interpretation slide ("
 differently…"), both of which restated what the figures already show. The research limitations
 they carried were kept and moved to slide 08, beside the numbers they qualify.
 
-Slide 10 runs 90–110 seconds because the prototype is demonstrated live, and slide 03 runs
+Slide 10 runs 110–130 seconds because the prototype is demonstrated live, and slide 03 runs
 55–70; the other timings are in the presenter notes (press **N**).
 
 ### Slide 03 argues the mechanism, and says that is all it does
@@ -251,6 +251,28 @@ border, a soft ring, the `Start?` text darkening and the chevron nudging right.
 Under reduced motion the box opens instantly, the pan is skipped, neither the opening
 animation nor the screen slides nor the ripples play, and no `element.animate` call is made
 at all — but every screen, including the cross-school comparison, still works.
+
+**The teacher's approval gate.** Opening a class the first time raises a sheet over the class
+list: the assistant is not open to that pupil until they have sat *that teacher's* session on
+using it. One tap dismisses it, and the slide's live demonstration carries on — nothing is
+enforced, and the sheet says so.
+
+It is deliberately **per teacher, not one platform-wide certificate**, and that distinction is
+load-bearing. A single central course delivered to every pupil at every school would be exactly
+the one shared filter this paper argues against; the deck would be proposing the disease as the
+cure, and it is the first thing a sharp question would find. Access being opened by the same
+person whose materials built the assistant is consistent with the rest of Mosaic.
+
+The gate is per class per school, so the locks on the other three classes stay shut after one is
+opened — which is the point, and worth showing rather than explaining. Dismissing is remembered
+for the rest of the run so the presenter is not gated again on the way back; stepping back before
+the device resets it. Under reduced motion the sheet appears without the slide-up.
+
+**It is not a free addition, and the presenter notes say so.** Friction in front of help falls
+hardest on the pupils with the least support — the deck's own prompt set codes for
+*"first in my family to apply, no careers adviser"* and *"I can't afford to see a doctor"*. The
+trade-off should be conceded in the room rather than discovered by a reviewer. Whether a gate of
+this kind improves anything is, like the rest of Mosaic, untested.
 
 **Integrity.** The four schools, their sixteen staff and their pupils are invented for the
 prototype. The *teaching approaches* are real and documented — concrete-pictorial-abstract,
