@@ -59,20 +59,59 @@ homogenisation, or any reduction in human creativity, as an established conseque
 |---|---|---|---|
 | 01 | Title | 01 Introduction | 3 |
 | 02 | The opening hook — a thought experiment | 01 | 6 |
-| 03 | The problem — cognitive homogenisation | 01 | 4 |
-| 04 | The research question | 01 | 4 |
-| 05 | One prompt, six AI systems | 02 Findings and Literature | 5 |
-| 06 | Comparative response analysis | 02 | 3 |
-| 07 | Identification of patterns — source figure | 02 | 3 |
-| 08 | Quantitative findings — source figure | 02 | 3 |
-| 09 | Literature review (light editorial) | 02 | 8 |
-| 10 | Interpretation of findings | 02 | 5 |
-| 11 | Proposed direction — a live interface prototype | 03 Proposed Direction | 5 |
+| 03 | How a mind is filtered — education progression | 01 | 6 |
+| 04 | The problem — cognitive homogenisation | 01 | 4 |
+| 05 | The research question | 01 | 4 |
+| 06 | One prompt, six AI systems | 02 Findings and Literature | 5 |
+| 07 | Comparative response analysis | 02 | 3 |
+| 08 | Identification of patterns — source figure | 02 | 3 |
+| 09 | Quantitative findings — source figure | 02 | 3 |
+| 10 | Literature review (light editorial) | 02 | 8 |
+| 11 | Interpretation of findings | 02 | 5 |
+| 12 | Proposed direction — a live interface prototype | 03 Proposed Direction | 5 |
 
-Slide 11 runs 90–110 seconds because the prototype is demonstrated live; the other timings are
-in the presenter notes (press **N**).
+Slide 12 runs 90–110 seconds because the prototype is demonstrated live, and slide 03 runs
+55–70; the other timings are in the presenter notes (press **N**).
 
-### Slide 11 is a working prototype, not a picture of one
+### Slide 03 argues the mechanism, and says that is all it does
+
+Slide 03 sits between the thought experiment and the problem statement, and it is what gives
+slide 12 its setup: without it the deck proposes a fix for education having never framed
+education as the site of the problem.
+
+Two tracks run across the same five stages — kindergarten, primary, secondary, polytechnic
+or junior college, university. Both take the **same six students at the same intake spread**,
+which is the only reason the comparison means anything.
+
+- **Track A** gives every stage its own set of people, each drawn in its own accent colour.
+  Each gate deflects each student differently, and the six paths end spread 116px apart.
+- **Track B** repeats one identical assistant five times — the repetition *is* the argument,
+  so nothing varies from column to column — and the same six students are pulled onto a single
+  line, landing on one point.
+
+The deflections are a fixed hand-authored table (`EDU.spread` and `EDU.pull`), never random:
+a deck has to look the same in rehearsal as it does on stage. Paths are drawn as a smooth
+Catmull-Rom through the gate centres and animated with `stroke-dashoffset` on a per-student
+stagger that zeroes under reduced motion.
+
+The shared-system actor carries over from slide 02 rather than vanishing and reappearing: it
+waits small in the top-right corner while track A is read, then travels to the end of track B
+at step 5, where all six paths land on it.
+
+**The five drawings are placeholders until the artwork arrives.** Each stage carries an
+`image` field that is `null` in the seed, and the tile shows a labelled dashed box rather than
+anything invented. The field has to be a self-contained `data:` URI so the deck keeps working
+offline and from a file — artwork gets embedded into the source the same way the two source
+figures on slides 08 and 09 were, not pasted into a text box. Stage names and the "who teaches
+it" labels **are** editable, in the new **Education** tab of Editing mode.
+
+**Integrity.** This slide is the one that most easily over-claims, so it is fenced carefully.
+The paths show what a shared filter does to variation *in a system*; they are not measured
+student outcomes, and the caveat says in terms that no claim is made that pupils taught this
+way think alike. The takeaway is written as a statement about the mechanism — a shared filter
+removes a source of variation, it does not supply one — rather than about children.
+
+### Slide 12 is a working prototype, not a picture of one
 
 Slide 11 is the only slide that proposes rather than reports, and it says so on its face.
 It shows **Mosaic**, a prototype in which each teacher's class carries an assistant built
@@ -183,7 +222,7 @@ The prototype's content (`PROTO` in the script) sits in code rather than in the 
 because it is the prototype's structure rather than presentation copy. It is not reachable
 from Editing mode; changing a teacher, a school or a reply means editing that constant.
 
-### Slides 07 and 08 present the source figures
+### Slides 08 and 09 present the source figures
 
 Both slides show the team's own figure at left with reading notes at right, building in three
 steps: heading, figure, notes. The figures are embedded as base64 `data:` URIs, so the deck remains
@@ -433,11 +472,11 @@ cancelled on re-entry, so rapid navigation cannot leave two timelines fighting o
 
 The deck is built to be extended. To add a slide:
 
-1. Add a `<section class="slide" id="s12" data-slide="12">` block inside `#slides`, using
+1. Add a `<section class="slide" id="s13" data-slide="13">` block inside `#slides`, using
    `data-step="n"` on anything that should appear progressively.
 2. Add one entry to the `SLIDES` array in the script:
    ```js
-   { n:12, section:4, nav:'Implementation', steps:()=>4 }
+   { n:13, section:4, nav:'Implementation', steps:()=>4 }
    ```
 3. Add a label for the new section to `SECTIONS`, e.g. `4:'Implementation'`.
 4. Optionally add an entry to `DEFAULT_NOTES` for presenter notes.
@@ -445,6 +484,12 @@ The deck is built to be extended. To add a slide:
    and, if needed, a particle layout in `setFieldLayout()`.
 
 Slide numbering, the progress bar, the overview grid and the section indicator all update themselves.
+
+**Inserting** a slide in the middle is a bigger job than appending one: slide numbers are keys
+in `fieldPlan`, `hubPlan` and `DEFAULT_NOTES`, they appear in `#sN` selectors and in element ids
+like `s9-figure`, and saved presenter notes are keyed by slide number too. Adding slide 03
+needed all of those shifted together plus a `schemaVersion` migration, or every saved note would
+have silently attached itself to the wrong slide.
 
 ---
 
