@@ -63,10 +63,53 @@ homogenisation, or any reduction in human creativity, as an established conseque
 | 04 | The problem — cognitive homogenisation | 01 | 4 |
 | 05 | The research question | 01 | 4 |
 | 06 | Multiple prompts, six AI systems | 02 Findings and Literature | 5 |
-| 07 | Identification of patterns — source figure | 02 | 3 |
-| 08 | Where the systems agree — source figure | 02 | 3 |
-| 09 | Literature review (light editorial) | 02 | 8 |
-| 10 | Proposed direction — a live interface prototype | 03 Proposed Direction | 5 |
+| 07 | What came back — both figures, condensed | 02 | 5 |
+| 08 | The white paper draft — four problems, six responses | 03 The Gap | 5 |
+| 09 | What already exists — and why it has not worked | 03 | 5 |
+| 10 | Proposed direction — a live interface prototype | 04 Proposed Direction | 5 |
+
+### The back half was restructured on 18 December 2026
+
+Three slides became one, and two new ones were added, so the deck still runs to ten.
+
+**Slides 07, 08 and 09 condensed into one.** Patterns, agreement and the literature review were
+three slides that each explained their own method. They are now a single slide carrying both
+supplied figures at full width, three findings in plain language, and a caveat. Nothing was
+deleted: the methodology that used to be read aloud is simply no longer read aloud, and the
+literature moved into a disclosure panel beside the research limitations — one click, full text,
+not narrated. Condensing cost the figures some size, which is the real trade-off; they are 660px
+wide each rather than filling a slide.
+
+**The built matrix and bar chart are retired.** They were the deck's own visualisation, offered as
+an alternative to the supplied figures and switched off in the seed. The team's figures replaced
+them, and slides 08 and 09 are no longer about patterns, so the placement branches were removed
+rather than left aimed at slides that no longer hold a matrix. `responsePatterns`,
+`classificationMatrix` and `legend` stay in the data and export as before; only the drawing and
+the on-slide cell editing are gone, and both are recoverable from git. The two visibility switches
+that controlled them were removed with them.
+
+**A fourth section.** Slides 08 and 09 are the bridge from evidence to proposal, not findings, so
+they have a section of their own — *The Gap* — and the proposal is now section 04.
+
+### Slide 09 states the problem explicitly, and marks it as an argument
+
+The slide shows that all three of the proposed solutions already exist, with one piece of evidence
+each: a BBC headline, the GOV.UK free-training programme, and NotebookLM. Then it names the root
+cause in large type — people take the shortest path, and nobody finishes training they are not
+required to finish — and states the problem in terms: *the problem is not that the tools are
+missing, it is that nothing makes anyone use them.*
+
+**That claim is an argument, not a finding, and the slide says so.** No completion or uptake data
+is presented, and none has been inferred. This is the deck's weakest evidential point and the most
+likely question from the floor; the presenter notes tell the presenter to concede it immediately
+rather than defend it. A completion rate for the GOV.UK scheme would turn it into evidence —
+`figures/existing-solutions/README.md` records that as the single most useful thing the team could
+add.
+
+The thirteen supplied screenshots live in `figures/existing-solutions/` exactly as supplied, with
+their sources. Three are used on the slide, cropped to the headline that carries the claim; the
+crops exist only in the deck and the originals here are untouched. They are left out of
+`the-silent-convergence.zip`, which carries the deck and the figures it uses.
 
 Two slides were cut once the team's own figures carried the findings: the response-panel
 comparison ("Same prompt. Different responses?") and the interpretation slide ("Are we thinking
