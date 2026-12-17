@@ -607,8 +607,8 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
 /* ····· 11 · Proposed direction — a live interface prototype ·············· */
 /* The device is the #hub actor, placed from GEO.phone, so nothing here positions
    it. These rules lay out only the slide's own text, around the device's
-   central column (x 797–1123). */
-#s11 .kicker{ left:0; top:118px; width:1920px; text-align:center; }
+   central column (x 748–1172) and its vertical span (y 150–930). */
+#s11 .kicker{ left:0; top:44px; width:1920px; text-align:center; }
 /* The question holds the centre of the stage on its own, then fades as the box
    arrives in the space it has just left. .gone has to out-specify
    [data-step].revealed, which it does by being declared later at equal weight. */
@@ -617,23 +617,29 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
 /* pointer-events:none as well as opacity:0 — a faded element is still
    hit-testable, and this one lies across both comparison cards. */
 #s11 .slide-title.gone{ opacity:0; transform:translateY(-14px); pointer-events:none; }
-#s11 .livehint{ left:0; top:876px; width:1920px; text-align:center;
+/* The hint and the question bar share the one band above the device: the hint
+   holds it while the prototype is being driven, then clears as the question
+   arrives in its place. A short fade out, so the two barely overlap. */
+#s11 .livehint{ left:0; top:100px; width:1920px; text-align:center;
   font-family:var(--mono); font-size:12px; letter-spacing:.18em;
   text-transform:uppercase; color:var(--cyan); }
-#s11 .qbar{ left:310px; top:158px; width:1300px; text-align:center; }
+#s11 .livehint.gone{ opacity:0; transition-duration:180ms; }
+#s11 .qbar{ left:310px; top:74px; width:1300px; text-align:center; }
 /* Three columns with the middle one empty: the device stands in that gap. */
-#s11 .twocol{ left:150px; top:448px; width:1620px;
-  display:grid; grid-template-columns:575px 470px 575px; align-items:start; }
+#s11 .twocol{ left:150px; top:420px; width:1620px;
+  display:grid; grid-template-columns:520px 580px 520px; align-items:start; }
 #s11 .tcard:first-child{ grid-column:1; }
 #s11 .tcard:last-child{ grid-column:3; }
-#s11 .caveat{ left:310px; top:912px; width:1300px; text-align:center;
-  font-size:16px; line-height:1.55; color:var(--ink-3);
-  border-top:1px solid rgba(var(--ink-2-rgb),.2); padding-top:16px; }
+/* One compact strip in the 930–1011 gap between the device's foot and the
+   deck's own chrome. */
+#s11 .caveat{ left:220px; top:944px; width:1480px; text-align:center;
+  font-size:14px; line-height:1.5; color:var(--ink-3);
+  border-top:1px solid rgba(var(--ink-2-rgb),.2); padding-top:12px; }
 #s11 .caveat b{ color:var(--ink-2); font-weight:600; }
 
-.qbar .ql{ font-family:var(--mono); font-size:13px; letter-spacing:.2em;
-  text-transform:uppercase; color:var(--ink-3); margin-bottom:11px; }
-.qbar .qq{ font-family:var(--serif); font-size:31px; font-style:italic; color:var(--ink); }
+.qbar .ql{ font-family:var(--mono); font-size:12px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:9px; }
+.qbar .qq{ font-family:var(--serif); font-size:29px; font-style:italic; color:var(--ink); }
 
 .tcard{
   border:1px solid rgba(var(--ink-2-rgb),.22); border-left:3px solid var(--a,var(--cyan));
@@ -655,14 +661,14 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
 #hub.phone{
   /* Flat and opaque — the shared-system tint would read as a screen glow. */
   background:var(--bg);
-  border:1px solid rgba(var(--ink-2-rgb),.3);
-  box-shadow:0 0 0 8px rgba(var(--ink-2-rgb),.09),
-             0 44px 92px -44px rgba(var(--paper-ink-rgb),.55);
+  border:1.3px solid rgba(var(--ink-2-rgb),.3);
+  box-shadow:0 0 0 10.4px rgba(var(--ink-2-rgb),.09),
+             0 57.2px 119.6px -57.2px rgba(var(--paper-ink-rgb),.55);
 }
 #hub.boxstage{
   background:var(--bg);
-  border:1px solid rgba(var(--ink-2-rgb),.3);
-  box-shadow:0 26px 60px -34px rgba(var(--paper-ink-rgb),.5);
+  border:1.3px solid rgba(var(--ink-2-rgb),.3);
+  box-shadow:0 33.8px 78px -44.2px rgba(var(--paper-ink-rgb),.5);
 }
 /* #morph is pointer-events:none so the deck's own click-to-advance keeps
    working everywhere else; the device opts back in. */
@@ -686,182 +692,247 @@ body.proto-live #morph{ z-index:5; }
   border-radius var(--t-morph) var(--ease-morph), opacity var(--t-el) var(--ease-out); }
 #hub.boxstage:hover{
   border-color:rgba(var(--cyan-rgb),.8);
-  box-shadow:0 0 0 4px rgba(var(--cyan-rgb),.12),
-             0 30px 66px -34px rgba(var(--paper-ink-rgb),.55);
+  box-shadow:0 0 0 5.2px rgba(var(--cyan-rgb),.12),
+             0 39px 85.8px -44.2px rgba(var(--paper-ink-rgb),.55);
 }
 #hub.boxstage:hover .bx-start{ color:var(--ink); }
-#hub.boxstage:hover .bx-end{ color:var(--cyan); transform:translateX(3px); }
+#hub.boxstage:hover .bx-end{ color:var(--cyan); transform:translateX(3.9px); }
 .bx-end{ transition:color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out); }
 .bx-start{ transition:color var(--t-fast) var(--ease-out); }
 
-.mk{ display:grid; grid-template-columns:repeat(2,13px); gap:3px; }
-.mk i{ display:block; width:13px; height:13px; border-radius:3px; }
+.mk{ display:grid; grid-template-columns:repeat(2,16.9px); gap:3.9px; }
+.mk i{ display:block; width:16.9px; height:16.9px; border-radius:3.9px; }
 .mk i:nth-child(1){ background:var(--cyan); }
 .mk i:nth-child(2){ background:var(--cambridge); }
 .mk i:nth-child(3){ background:var(--lime); }
 .mk i:nth-child(4){ background:#7A3F9E; }
 
 .face-box{
-  padding:0 26px; display:grid !important;
-  grid-template-columns:1fr auto 1fr; align-items:center; gap:16px;
+  padding:0 33.8px; display:grid !important;
+  grid-template-columns:1fr auto 1fr; align-items:center; gap:20.8px;
 }
-.bx-brand{ justify-self:start; display:flex; align-items:center; gap:10px;
-  font-size:21px; font-weight:600; color:var(--ink); }
-.bx-start{ justify-self:center; font-size:26px; font-weight:300; color:var(--cyan); }
-.bx-end{ justify-self:end; font-size:24px; color:var(--ink-3); }
+.bx-brand{ justify-self:start; display:flex; align-items:center; gap:13px;
+  font-size:27.3px; font-weight:600; color:var(--ink); }
+.bx-start{ justify-self:center; font-size:33.8px; font-weight:300; color:var(--cyan); }
+.bx-end{ justify-self:end; font-size:31.2px; color:var(--ink-3); }
 
 .face-app{ padding:0; display:block; text-align:left; }
-.ap-bar{ position:absolute; left:0; top:0; right:0; height:30px;
-  display:flex; align-items:center; justify-content:space-between; padding:0 17px;
-  font-family:var(--mono); font-size:10px; color:var(--ink-3); }
-.ap-sig{ display:flex; gap:2px; align-items:flex-end; }
-.ap-sig i{ display:block; width:3px; background:var(--ink-3); border-radius:1px; }
-.ap-sig i:nth-child(1){ height:4px } .ap-sig i:nth-child(2){ height:7px }
-.ap-sig i:nth-child(3){ height:10px }
-.ap-body{ position:absolute; left:0; right:0; top:30px; bottom:0; overflow:hidden; }
+.ap-bar{ position:absolute; left:0; top:0; right:0; height:39px;
+  display:flex; align-items:center; justify-content:space-between; padding:0 22.1px;
+  font-family:var(--mono); font-size:13px; color:var(--ink-3); }
+.ap-sig{ display:flex; gap:2.6px; align-items:flex-end; }
+.ap-sig i{ display:block; width:3.9px; background:var(--ink-3); border-radius:1.3px; }
+.ap-sig i:nth-child(1){ height:5.2px } .ap-sig i:nth-child(2){ height:9.1px }
+.ap-sig i:nth-child(3){ height:13px }
+.ap-body{ position:absolute; left:0; right:0; top:39px; bottom:0; overflow:hidden; }
 .ap-screen{ position:absolute; inset:0; display:none; flex-direction:column; }
 .ap-screen.on{ display:flex; }
 /* Scrollable, because a teacher's full answer is longer than the screen and
    clipping it would hide the very thing the slide is demonstrating. */
 .ap-scroll{ flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain;
-  padding:0 16px; scrollbar-width:thin; }
-.ap-scroll::-webkit-scrollbar{ width:4px; }
-.ap-scroll::-webkit-scrollbar-thumb{ background:rgba(var(--ink-2-rgb),.3); border-radius:2px; }
+  padding:0 20.8px; scrollbar-width:thin; }
+.ap-scroll::-webkit-scrollbar{ width:5.2px; }
+.ap-scroll::-webkit-scrollbar-thumb{ background:rgba(var(--ink-2-rgb),.3); border-radius:2.6px; }
 
 /* Grows from the icon out to the whole screen. Geometry, not transform:
    transform and opacity are compositor-driven and freeze in a background tab,
    while width and height keep running on the main thread. */
 .ap-open{ position:absolute; z-index:9; display:none; place-items:center;
   background:var(--bg); overflow:hidden;
-  box-shadow:0 18px 50px -24px rgba(var(--paper-ink-rgb),.5);
+  box-shadow:0 23.4px 65px -31.2px rgba(var(--paper-ink-rgb),.5);
   transition:opacity 240ms var(--ease-out); }
 .ap-open.on{ display:grid; }
 .ap-open.fade{ opacity:0; }
 
 /* Home screen and the pan onto the app */
 .ap-home{ flex:1; display:flex; flex-direction:column; align-items:center;
-  justify-content:center; gap:26px; }
-.ap-wall{ display:grid; grid-template-columns:repeat(3,56px); gap:22px 26px;
+  justify-content:center; gap:33.8px; }
+.ap-wall{ display:grid; grid-template-columns:repeat(3,72.8px); gap:28.6px 33.8px;
   justify-content:center;
   transform:scale(1); transition:transform var(--t-morph) var(--ease-morph); }
 .ap-home.panned .ap-wall{ transform:scale(1.5); }
-.ap-tile{ width:56px; height:56px; border-radius:14px; background:var(--surface-2);
-  border:1px solid rgba(var(--ink-2-rgb),.18); display:block;
+.ap-tile{ width:72.8px; height:72.8px; border-radius:18.2px; background:var(--surface-2);
+  border:1.3px solid rgba(var(--ink-2-rgb),.18); display:block;
   opacity:.5; transition:opacity var(--t-el) var(--ease-out); }
 .ap-home.panned .ap-tile{ opacity:.16; }
 .ap-icon{ appearance:none; border:none; background:none; padding:0; cursor:pointer;
-  width:56px; display:grid; justify-items:center; gap:6px; }
-.ap-icon .sq{ width:56px; height:56px; border-radius:14px; background:var(--bg);
-  border:1px solid rgba(var(--ink-2-rgb),.2); display:grid; place-items:center;
-  box-shadow:0 10px 24px -14px rgba(var(--paper-ink-rgb),.6); }
-.ap-icon .lb{ font-size:8px; font-weight:600; color:var(--ink-2);
+  width:72.8px; display:grid; justify-items:center; gap:7.8px; }
+.ap-icon .sq{ width:72.8px; height:72.8px; border-radius:18.2px; background:var(--bg);
+  border:1.3px solid rgba(var(--ink-2-rgb),.2); display:grid; place-items:center;
+  box-shadow:0 13px 31.2px -18.2px rgba(var(--paper-ink-rgb),.6); }
+.ap-icon .lb{ font-size:10.4px; font-weight:600; color:var(--ink-2);
   opacity:0; transition:opacity var(--t-el) var(--ease-out) 240ms; }
 .ap-home.panned .ap-icon .lb{ opacity:1; }
-.ap-hint{ font-size:11px; color:var(--ink-3);
+.ap-hint{ font-size:14.3px; color:var(--ink-3);
   opacity:0; transition:opacity var(--t-el) var(--ease-out) 420ms; }
 .ap-home.panned .ap-hint{ opacity:1; }
 
 /* App chrome shared by the inner screens */
-.ap-top{ flex:none; display:flex; align-items:center; gap:10px;
-  padding:8px 16px 11px; border-bottom:1px solid rgba(var(--ink-2-rgb),.16); }
-.ap-back{ appearance:none; border:none; background:none; cursor:pointer; padding:2px 4px;
-  color:var(--cyan); font-size:19px; line-height:1; font-family:var(--sans); }
-.ap-top .t{ font-size:13px; font-weight:600; color:var(--ink); }
-.ap-top .s{ font-size:10px; color:var(--ink-3); margin-top:1px; }
-.ap-lbl{ font-family:var(--mono); font-size:8.5px; letter-spacing:.2em;
-  text-transform:uppercase; color:var(--ink-3); margin:14px 0 8px; }
+.ap-top{ flex:none; display:flex; align-items:center; gap:13px;
+  padding:10.4px 20.8px 14.3px; border-bottom:1.3px solid rgba(var(--ink-2-rgb),.16); }
+.ap-back{ appearance:none; border:none; background:none; cursor:pointer; padding:2.6px 5.2px;
+  color:var(--cyan); font-size:24.7px; line-height:1; font-family:var(--sans); }
+.ap-top .t{ font-size:16.9px; font-weight:600; color:var(--ink); }
+.ap-top .s{ font-size:13px; color:var(--ink-3); margin-top:1.3px; }
+.ap-lbl{ font-family:var(--mono); font-size:11.1px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--ink-3); margin:18.2px 0 10.4px; }
 
 /* Institution picker */
-.ap-search{ width:100%; box-sizing:border-box; font-family:var(--sans); font-size:12px;
-  padding:9px 11px; margin-top:14px; border:1px solid rgba(var(--ink-2-rgb),.22);
-  border-radius:9px; background:var(--surface-2); color:var(--ink); }
+.ap-search{ width:100%; box-sizing:border-box; font-family:var(--sans); font-size:15.6px;
+  padding:11.7px 14.3px; margin-top:18.2px; border:1.3px solid rgba(var(--ink-2-rgb),.22);
+  border-radius:11.7px; background:var(--surface-2); color:var(--ink); }
 .ap-row{ appearance:none; cursor:pointer; text-align:left; font-family:var(--sans);
-  width:100%; display:flex; align-items:center; gap:10px; padding:9px 10px; margin-bottom:7px;
-  border:1px solid rgba(var(--ink-2-rgb),.18); border-radius:10px; background:var(--surface); }
+  width:100%; display:flex; align-items:center; gap:13px; padding:11.7px 13px; margin-bottom:9.1px;
+  border:1.3px solid rgba(var(--ink-2-rgb),.18); border-radius:13px; background:var(--surface); }
 .ap-row:hover{ border-color:rgba(var(--cyan-rgb),.6); background:var(--surface-2); }
-.ap-crest{ width:30px; height:30px; flex:none; border-radius:8px; background:var(--a);
-  color:#FFFFFF; display:grid; place-items:center; font-size:10px; font-weight:700; }
-.ap-row .n{ display:block; font-size:12px; font-weight:600; color:var(--ink); }
-.ap-row .m{ display:block; font-size:10px; color:var(--ink-3); margin-top:1px; }
-.ap-row .cv{ margin-left:auto; color:var(--ink-3); font-size:15px; }
-.ap-note{ font-size:9.5px; line-height:1.5; color:var(--ink-3); margin:14px 0 0; }
+.ap-crest{ width:39px; height:39px; flex:none; border-radius:10.4px; background:var(--a);
+  color:#FFFFFF; display:grid; place-items:center; font-size:13px; font-weight:700; }
+.ap-row .n{ display:block; font-size:15.6px; font-weight:600; color:var(--ink); }
+.ap-row .m{ display:block; font-size:13px; color:var(--ink-3); margin-top:1.3px; }
+.ap-row .cv{ margin-left:auto; color:var(--ink-3); font-size:19.5px; }
+.ap-note{ font-size:12.3px; line-height:1.5; color:var(--ink-3); margin:18.2px 0 0; }
 
 /* Sign in */
-.ap-signin{ flex:1; display:flex; flex-direction:column; padding:26px 4px 16px; }
-.ap-brand{ display:flex; align-items:center; gap:9px; font-size:17px; font-weight:600;
-  color:var(--ink); margin-bottom:20px; }
-.ap-h{ font-size:17px; font-weight:600; color:var(--ink); }
-.ap-sub{ font-size:11px; color:var(--ink-3); margin:4px 0 2px; }
+.ap-signin{ flex:1; display:flex; flex-direction:column; padding:33.8px 5.2px 20.8px; }
+.ap-brand{ display:flex; align-items:center; gap:11.7px; font-size:22.1px; font-weight:600;
+  color:var(--ink); margin-bottom:26px; }
+.ap-h{ font-size:22.1px; font-weight:600; color:var(--ink); }
+.ap-sub{ font-size:14.3px; color:var(--ink-3); margin:5.2px 0 2.6px; }
 .ap-link{ appearance:none; background:none; border:none; cursor:pointer; padding:0;
-  font-family:var(--sans); font-size:10.5px; color:var(--cyan);
-  text-decoration:underline; margin:0 0 16px; align-self:flex-start; }
-.ap-field{ margin-bottom:11px; }
-.ap-field label{ display:block; font-family:var(--mono); font-size:8px; letter-spacing:.16em;
-  text-transform:uppercase; color:var(--ink-3); margin-bottom:4px; }
-.ap-field .v{ font-size:12px; color:var(--ink); padding:8px 10px;
-  border:1px solid rgba(var(--ink-2-rgb),.22); border-radius:8px; background:var(--surface-2); }
+  font-family:var(--sans); font-size:13.7px; color:var(--cyan);
+  text-decoration:underline; margin:0 0 20.8px; align-self:flex-start; }
+.ap-field{ margin-bottom:14.3px; }
+.ap-field label{ display:block; font-family:var(--mono); font-size:10.4px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:5.2px; }
+.ap-field .v{ font-size:15.6px; color:var(--ink); padding:10.4px 13px;
+  border:1.3px solid rgba(var(--ink-2-rgb),.22); border-radius:10.4px; background:var(--surface-2); }
 .ap-btn{ appearance:none; border:none; cursor:pointer; font-family:var(--sans);
-  width:100%; padding:10px; border-radius:9px; background:var(--cyan); color:#FFFFFF;
-  font-size:13px; font-weight:600; margin-top:6px; }
-.ap-foot{ margin-top:auto; font-size:9.5px; color:var(--ink-3); text-align:center; }
+  width:100%; padding:13px; border-radius:11.7px; background:var(--cyan); color:#FFFFFF;
+  font-size:16.9px; font-weight:600; margin-top:7.8px; }
+.ap-foot{ margin-top:auto; font-size:12.3px; color:var(--ink-3); text-align:center; }
 
 /* Classes */
 .ap-clbar{ flex:none; display:flex; align-items:center; justify-content:space-between;
-  gap:10px; padding:7px 16px 9px; border-bottom:1px solid rgba(var(--ink-2-rgb),.16);
-  font-size:10px; color:var(--ink-3); }
+  gap:13px; padding:9.1px 20.8px 11.7px; border-bottom:1.3px solid rgba(var(--ink-2-rgb),.16);
+  font-size:13px; color:var(--ink-3); }
 .ap-clbar .ap-link{ margin:0; }
-.ap-hi{ margin-top:14px; }
-.ap-hi b{ display:block; font-size:17px; font-weight:600; color:var(--ink); }
-.ap-hi span{ display:block; font-size:10px; color:var(--ink-3); margin-top:3px; }
+.ap-hi{ margin-top:18.2px; }
+.ap-hi b{ display:block; font-size:22.1px; font-weight:600; color:var(--ink); }
+.ap-hi span{ display:block; font-size:13px; color:var(--ink-3); margin-top:3.9px; }
 .ap-card{ appearance:none; cursor:pointer; text-align:left; font-family:var(--sans);
-  width:100%; display:flex; gap:10px; align-items:center; padding:9px 10px; margin-bottom:7px;
-  border:1px solid rgba(var(--ink-2-rgb),.18); border-left:3px solid var(--a);
-  border-radius:9px; background:var(--surface-2); }
+  width:100%; display:flex; gap:13px; align-items:center; padding:11.7px 13px; margin-bottom:9.1px;
+  border:1.3px solid rgba(var(--ink-2-rgb),.18); border-left:3.9px solid var(--a);
+  border-radius:11.7px; background:var(--surface-2); }
 .ap-card:hover{ background:var(--bg); border-color:rgba(var(--cyan-rgb),.5);
   border-left-color:var(--a); }
-.ap-av{ width:28px; height:28px; flex:none; border-radius:8px; background:var(--a);
-  color:#FFFFFF; display:grid; place-items:center; font-family:var(--mono); font-size:9px; }
-.ap-card .n{ display:block; font-size:12px; font-weight:600; color:var(--ink); }
-.ap-card .w{ display:block; font-size:9.5px; color:var(--ink-2); }
-.ap-card .p{ display:block; font-family:var(--mono); font-size:7px; letter-spacing:.1em;
-  text-transform:uppercase; color:var(--ink-3); margin-top:3px; }
+.ap-av{ width:36.4px; height:36.4px; flex:none; border-radius:10.4px; background:var(--a);
+  color:#FFFFFF; display:grid; place-items:center; font-family:var(--mono); font-size:11.7px; }
+.ap-card .n{ display:block; font-size:15.6px; font-weight:600; color:var(--ink); }
+.ap-card .w{ display:block; font-size:12.3px; color:var(--ink-2); }
+.ap-card .p{ display:block; font-family:var(--mono); font-size:9.1px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-3); margin-top:3.9px; }
 
 /* Teacher profile */
-.ap-tp{ padding-top:14px; }
-.ap-tphead{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
-.ap-tphead .n{ font-size:14px; font-weight:600; color:var(--ink); }
-.ap-tphead .r{ font-size:10px; color:var(--ink-3); margin-top:1px; }
-.ap-box{ border:1px solid rgba(var(--ink-2-rgb),.18); border-radius:10px;
-  background:var(--surface-2); padding:11px 12px; }
-.ap-box h4{ margin:0 0 8px; font-family:var(--mono); font-size:8px; letter-spacing:.18em;
+.ap-tp{ padding-top:18.2px; }
+.ap-tphead{ display:flex; align-items:center; gap:13px; margin-bottom:18.2px; }
+.ap-tphead .n{ font-size:18.2px; font-weight:600; color:var(--ink); }
+.ap-tphead .r{ font-size:13px; color:var(--ink-3); margin-top:1.3px; }
+.ap-box{ border:1.3px solid rgba(var(--ink-2-rgb),.18); border-radius:13px;
+  background:var(--surface-2); padding:14.3px 15.6px; }
+.ap-box h4{ margin:0 0 10.4px; font-family:var(--mono); font-size:10.4px; letter-spacing:.18em;
   text-transform:uppercase; color:var(--ink-3); font-weight:400; }
 .ap-meth{ list-style:none; margin:0; padding:0; }
-.ap-meth li{ display:flex; gap:8px; font-size:10.5px; line-height:1.45;
-  color:var(--ink-2); margin-bottom:7px; }
-.ap-meth .i{ font-family:var(--mono); font-size:8px; color:var(--a); flex:none; padding-top:1px; }
-.ap-src{ font-size:9px; line-height:1.5; color:var(--ink-3); margin:9px 0 0; }
+.ap-meth li{ display:flex; gap:10.4px; font-size:13.7px; line-height:1.45;
+  color:var(--ink-2); margin-bottom:9.1px; }
+.ap-meth .i{ font-family:var(--mono); font-size:10.4px; color:var(--a); flex:none; padding-top:1.3px; }
+.ap-src{ font-size:11.7px; line-height:1.5; color:var(--ink-3); margin:11.7px 0 0; }
 .ap-chip{ appearance:none; cursor:pointer; text-align:left; font-family:var(--sans);
-  width:100%; font-size:10.5px; line-height:1.4; color:var(--ink);
-  padding:8px 10px; margin-bottom:6px; border-radius:8px;
-  border:1px solid rgba(var(--cyan-rgb),.4); background:var(--bg); }
+  width:100%; font-size:13.7px; line-height:1.4; color:var(--ink);
+  padding:10.4px 13px; margin-bottom:7.8px; border-radius:10.4px;
+  border:1.3px solid rgba(var(--cyan-rgb),.4); background:var(--bg); }
 .ap-chip:hover{ background:var(--surface-2); }
 
 /* Chat */
-.ap-thread{ padding:12px 0; }
-.ap-msg{ margin-bottom:10px; }
-.ap-msg .who{ display:flex; align-items:center; gap:5px; font-family:var(--mono);
-  font-size:7.5px; letter-spacing:.14em; text-transform:uppercase;
-  color:var(--a); margin-bottom:4px; }
-.ap-msg .who .d{ width:5px; height:5px; border-radius:50%; background:var(--a); }
-.ap-msg .b{ font-size:10.5px; line-height:1.5; color:var(--ink-2);
-  white-space:pre-wrap; padding:9px 11px; border-radius:10px;
-  background:var(--surface-2); border:1px solid rgba(var(--ink-2-rgb),.14); }
+.ap-thread{ padding:15.6px 0; }
+.ap-msg{ margin-bottom:13px; }
+.ap-msg .who{ display:flex; align-items:center; gap:6.5px; font-family:var(--mono);
+  font-size:9.8px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--a); margin-bottom:5.2px; }
+.ap-msg .who .d{ width:6.5px; height:6.5px; border-radius:50%; background:var(--a); }
+.ap-msg .b{ font-size:13.7px; line-height:1.5; color:var(--ink-2);
+  white-space:pre-wrap; padding:11.7px 14.3px; border-radius:13px;
+  background:var(--surface-2); border:1.3px solid rgba(var(--ink-2-rgb),.14); }
 .ap-msg.me .b{ background:var(--cyan); color:#FFFFFF; border-color:transparent;
-  margin-left:28px; }
-.ap-msg.ai .b{ border-left:2px solid var(--a); }
-.ap-scripted{ flex:none; font-family:var(--mono); font-size:7.5px; letter-spacing:.14em;
+  margin-left:36.4px; }
+.ap-msg.ai .b{ border-left:2.6px solid var(--a); }
+.ap-scripted{ flex:none; font-family:var(--mono); font-size:9.8px; letter-spacing:.14em;
   text-transform:uppercase; color:var(--ink-3); text-align:center;
-  padding:7px 10px 9px; border-top:1px solid rgba(var(--ink-2-rgb),.16); }
+  padding:9.1px 13px 11.7px; border-top:1.3px solid rgba(var(--ink-2-rgb),.16); }
+
+/* Cross-school comparison. The same question, the same subject, a different
+   school's teacher — the whole argument of the slide, inside the app. */
+.ap-xs{ display:flex; gap:9px; align-items:flex-start; margin:13px 0 0;
+  padding:10px 11px; border-radius:9px; background:rgba(var(--cyan-rgb),.06);
+  border:1.3px solid rgba(var(--cyan-rgb),.26);
+  font-size:11.5px; line-height:1.5; color:var(--ink-2); }
+.ap-xs b{ color:var(--ink); font-weight:600; }
+.ap-swap{ margin:0 0 13px; padding:9px 11px; border-radius:9px;
+  background:rgba(var(--cyan-rgb),.07); border:1.3px solid rgba(var(--cyan-rgb),.3);
+  font-size:11.5px; line-height:1.45; color:var(--ink-2); }
+.ap-swap b{ color:var(--ink); font-weight:600; }
+.ap-cmp{ flex:none; padding:10px 20.8px 11px; background:var(--surface-2);
+  border-top:1.3px solid rgba(var(--ink-2-rgb),.16); }
+.ap-cmp .cl{ font-family:var(--mono); font-size:9.5px; letter-spacing:.17em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:8px; }
+.ap-peers{ display:flex; gap:7px; }
+.ap-peer{ appearance:none; cursor:pointer; font-family:var(--sans); flex:1;
+  display:flex; flex-direction:column; align-items:center; gap:5px;
+  padding:8px 4px; border-radius:9px; background:var(--bg);
+  border:1.3px solid rgba(var(--ink-2-rgb),.2); }
+.ap-peer .pc{ width:26px; height:26px; border-radius:7px; background:var(--a);
+  color:#FFFFFF; display:grid; place-items:center; font-size:10px; font-weight:700; }
+.ap-peer .pn{ font-size:10.5px; font-weight:600; color:var(--ink);
+  line-height:1.25; text-align:center; }
+.ap-peer:hover{ border-color:rgba(var(--cyan-rgb),.6); }
+.ap-peer.cur{ border-color:var(--cyan); background:rgba(var(--cyan-rgb),.07); }
+
+/* ····· Every tap answers ·····
+   Three layers of feedback: the control depresses under the finger, a ripple
+   opens from the point touched, and the screen it leads to slides in from the
+   direction of travel. Nothing here is decorative only — on a projector the
+   audience cannot see a cursor, so the motion is what tells them a tap landed. */
+/* The depress is instant and the release is eased. A tap is only 60–150ms, so
+   a transition on the way *in* would never finish and the press would not be
+   seen at all; springing back slowly is what reads as a button. */
+.ap-row, .ap-card, .ap-chip, .ap-btn, .ap-peer{
+  position:relative; overflow:hidden;
+  transition:transform 260ms var(--ease-out),
+             background-color var(--t-fast) var(--ease-out),
+             border-color var(--t-fast) var(--ease-out);
+}
+.ap-row:active, .ap-card:active, .ap-chip:active, .ap-btn:active, .ap-peer:active{
+  transform:scale(.97); transition:transform 0ms;
+}
+.ap-icon .sq{ transition:transform 260ms var(--ease-out),
+                         box-shadow 260ms var(--ease-out); }
+.ap-icon:active .sq{ transform:scale(.88);
+  box-shadow:0 6.5px 15.6px -13px rgba(var(--paper-ink-rgb),.6);
+  transition:transform 0ms, box-shadow 0ms; }
+.ap-back, .ap-link{ transition:opacity 260ms var(--ease-out); }
+.ap-back:active, .ap-link:active{ opacity:.4; transition:opacity 0ms; }
+
+/* Drawn and sized by the script at the point of contact. */
+.ap-rip{ position:absolute; border-radius:50%; pointer-events:none;
+  background:rgba(var(--cyan-rgb),.2); }
+
+/* The outgoing screen has to stay painted while it leaves, so it keeps its
+   box but drops behind the one arriving. */
+.ap-screen.leaving{ display:flex; z-index:0; }
+.ap-screen.on{ z-index:1; }
+
+@media (prefers-reduced-motion: reduce){
+  .ap-row, .ap-card, .ap-chip, .ap-btn, .ap-peer, .ap-icon .sq{ transition:none; }
+}
 
 /* ── 06 · PRESENTATION CHROME ────────────────────────────────────────────── */
 #chrome .section-ind{
@@ -1462,7 +1533,7 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
         <div class="livehint" data-step="3">This device is live — tap it.</div>
 
         <div class="qbar" data-step="4" style="--i:1">
-          <div class="ql">One question, put to two Primary 5 mathematics assistants at the same school</div>
+          <div class="ql">One question, put to the Primary 5 mathematics assistant at two different schools</div>
           <div class="qq">“Why is 3/4 bigger than 2/3?”</div>
         </div>
 
@@ -1470,7 +1541,7 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
           <article class="tcard" data-step="4" style="--i:1">
             <header>
               <span class="tav" style="--a:var(--cyan)">MT</span>
-              <div><b>Ms Tan’s assistant</b><i>Concrete → pictorial → abstract</i></div>
+              <div><b>Ms Tan · Northvale</b><i>Concrete → pictorial → abstract</i></div>
             </header>
             <p>Draw two bars the same length. Shade 3 of 4, then 2 of 3. Which looks
               longer? Decide before you read on.</p>
@@ -1478,22 +1549,21 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
           </article>
           <article class="tcard" data-step="4" style="--i:2">
             <header>
-              <span class="tav" style="--a:var(--cambridge)">MJ</span>
-              <div><b>Mrs Jones’s assistant</b><i>Socratic · context first</i></div>
+              <span class="tav" style="--a:var(--cambridge)">JW</span>
+              <div><b>Mr Whitfield · Eastbrook</b><i>Number line and benchmarks</i></div>
             </header>
-            <p>You share a cake with three friends and eat 3 of the 4 slices. Then the
-              same cake with two friends, and 2 of the 3.</p>
-            <p>Which cake had the bigger slices? Tell me what you picture, and why,
-              before I show you how to check.</p>
+            <p>Mark both on a line from 0 to 1. Both sit past halfway, so measure from
+              the other end instead.</p>
+            <p>3/4 is a quarter short of 1; 2/3 is a third short. The smaller gap wins.</p>
           </article>
         </div>
 
         <div class="caveat" data-step="5">
           <b>Interface prototype — a design proposal, not a tested intervention.</b>
-          The school, its staff and its pupil are invented, and every reply is written to
-          illustrate a teaching method rather than produced by a model. Whether
-          teacher-matched assistants preserve divergent reasoning is an empirical question
-          this paper does not answer; it is put forward here to be tested.
+          The four schools, their sixteen staff and their pupils are invented; the teaching
+          approaches are documented ones, but every reply is written by hand to illustrate a
+          method, not produced by a model. Whether teacher-matched assistants preserve
+          divergent reasoning is an empirical question this paper does not answer.
         </div>
       </section>
 
@@ -1700,8 +1770,12 @@ const GEO = {
   chip:  { y:820, x0:560, step:200, w:186, h:34 },
   /* Slide 11. Box and phone share a centre on the stage's midline, so the
      question fades out and the box appears in the space it just left. The two
-     teacher cards sit either side, clear of the device's column (x 797–1123). */
-  phone: { cx:960, cy:558, w:325, h:600, boxW:360, boxH:132 }
+     teacher cards sit either side, clear of the device's column (x 748–1172). */
+  /* 1.3× the original device. At 780px the phone is nearly three-quarters of
+     the stage's height, so the slide's own text can no longer sit both above
+     and below it: the question bar and the live hint share one band at the
+     top, and the caveat takes a single compact strip at the foot. */
+  phone: { cx:960, cy:540, w:424, h:780, boxW:468, boxH:172 }
 };
 const ringPoint = i => {
   const a = (-90 + i*60) * Math.PI/180;
@@ -2002,77 +2076,266 @@ function delay(el, ms){ el.style.transitionDelay = ms ? ms + 'ms' : ''; }
 
 /* ── 07b · SLIDE 11 · THE INTERFACE PROTOTYPE ────────────────────────────────
    A small self-contained application living inside the #hub actor. Everything
-   here is invented for the prototype: the schools, the staff and the pupil do
-   not exist, and every reply is written to illustrate a documented teaching
-   method rather than produced by a model. Nothing in this block feeds the
-   deck's findings; it illustrates a proposal.
+   here is invented for the prototype: the four schools, the sixteen members of
+   staff and the four pupils do not exist, and every reply is written by hand to
+   illustrate a documented teaching approach rather than produced by a model.
+   Nothing in this block feeds the deck's findings; it illustrates a proposal.
+
+   The teaching approaches themselves are real and documented — concrete-
+   pictorial-abstract, number-line and benchmark reasoning, dialogic "convince
+   me" argument, variation theory, predict-observe-explain, claim-evidence-
+   reasoning, source-before-narrative, and so on. The people attributed with
+   them are not.
+
+   Every school teaches the same four subjects under its own staff, so the
+   class list differs from school to school. Mathematics goes further: all four
+   schools' assistants answer the SAME two pupil questions, each in its own
+   teacher's method and each arriving at the same correct mathematics by a
+   different route. That is the point the slide is making, and the app lets you
+   put the answers side by side from inside the chat.
 
    The content sits in code rather than in the editable seed because it is the
    prototype's structure, not presentation copy. Changing a teacher or a reply
    means editing this constant. */
+
+/* The two questions every mathematics assistant is asked, so the four answers
+   can be compared directly. Declared once; matched across schools by text. */
+const MQ1 = 'Why is 3/4 bigger than 2/3?';
+const MQ2 = 'Why can’t I just add the tops and the bottoms?';
+
 const PROTO = {
   schools:[
-    { id:'northvale', name:'Northvale Primary School',  meta:'Northvale · 412 pupils', crest:'NV', a:'var(--cyan)' },
-    { id:'eastbrook', name:'Eastbrook Primary Academy', meta:'Eastbrook · 538 pupils', crest:'EB', a:'var(--cambridge)' },
-    { id:'aldate',    name:'St Aldate’s CE Primary', meta:'Oxford · 206 pupils',  crest:'SA', a:'#7A3F9E' },
-    { id:'rivermead', name:'Rivermead Primary School',  meta:'Rivermead · 377 pupils', crest:'RM', a:'var(--lime)' }
-  ],
-  classes:[
-    { id:'maths', subject:'Mathematics', code:'Primary 5B', teacher:'Ms Tan', initials:'MT',
-      a:'var(--cyan)', method:'Concrete → pictorial → abstract',
-      principles:['Something you can draw or hold comes before any symbol.',
-                  'The student decides what they think before the method checks it.',
-                  'Patterns are extended by the student; the rule is the conclusion.'],
-      source:'Built from Ms Tan’s lesson plans, worked examples and marking notes for Primary 5B, reviewed and approved by her each term.',
-      chips:[
-        { q:'Why is 3/4 bigger than 2/3?',
-          a:'Don’t compare the numbers yet. Draw them.\n\nTwo bars, exactly the same length.\n\nBar A: split into 4 equal parts. Shade 3 of them.\nBar B: split into 3 equal parts. Shade 2 of them.\n\nLook at the two shaded lengths. Which one is longer? Decide before you read on.\n\nNow make the parts match. Cut each of Bar A’s quarters into 3. Cut each of Bar B’s thirds into 4. Both bars now have 12 equal parts.\n\nBar A: 9 shaded out of 12.\nBar B: 8 shaded out of 12.\n\nThe drawing and the numbers agree. 9 twelfths is more than 8 twelfths, so 3/4 is more than 2/3.\n\nNow draw the same two bars for 5/6 and 7/9.' },
-        { q:'Why can’t I just add the tops and the bottoms?',
-          a:'Test it on a question you already know the answer to.\n\nHalf a pizza plus half a pizza. You know that makes one whole pizza.\n\nNow add it your way. Tops: 1 + 1 = 2. Bottoms: 2 + 2 = 4. That gives 2/4.\n\nDraw 2/4 of a pizza. That is half a pizza.\n\nSo your method says half, and you already know the answer is a whole one. The method broke on a question you could check.\n\nThat is why we make the bottoms match first. The bottom number tells you how big each piece is, and you cannot add pieces of different sizes.' }
-      ] },
-    { id:'science', subject:'Science', code:'Primary 5', teacher:'Dr Okafor', initials:'DO',
-      a:'#7A3F9E', method:'Phenomenon first',
-      principles:['Every topic opens with something observed, not something stated.',
-                  'The student says what they expect before any explanation.',
-                  'The explanation is introduced as a description of what was seen.'],
-      source:'Built from Dr Okafor’s practical plans and classroom demonstrations, reviewed and approved by him each term.',
-      chips:[
-        { q:'Does a heavy thing always fall faster than a light thing?',
-          a:'Let’s find out before we explain anything.\n\nGet a book and a sheet of paper. Hold them up at the same height and drop them together. Write down what you see.\n\nNow lay the sheet of paper flat on top of the book, so the book is underneath it. Drop them again. Write down what you see this time.\n\nBefore you read on: what was different between the two drops? One sentence, written down.\n\nIn the first drop the paper had air pushing up against it the whole way down. In the second, the book cleared the air out of the way for it.\n\nOnce the air stops mattering, the weight stops mattering too. Now try it with a flat sheet and a tightly crumpled one.' }
-      ] },
-    { id:'english', subject:'English', code:'Primary 5', teacher:'Ms Reyes', initials:'MR',
-      a:'var(--cambridge)', method:'Model, then compose',
-      principles:['A model sentence is taken apart before the student writes their own.',
-                  'Everything written is read aloud before it is judged.',
-                  'Redrafting is planned from the start, not given as a punishment.'],
-      source:'Built from Ms Reyes’s model texts, writing frames and feedback notes, reviewed and approved by her each term.',
-      chips:[
-        { q:'How do I make my story opening better?',
-          a:'Before we touch yours, let’s take someone else’s apart.\n\nHere is an opening: "The gate was open. It had never been open before."\n\nRead it out loud. Now tell me what the second sentence does that the first one doesn’t.\n\nIt makes an ordinary thing strange. A gate is not interesting. A gate being open when it never is, that is interesting.\n\nNow read your own opening out loud, exactly as you wrote it. Where did your voice slow down? Where did it speed up and lose you?\n\nRewrite only your second sentence, so that it makes your first sentence strange.' }
-      ] },
-    { id:'history', subject:'History', code:'Primary 5', teacher:'Mr Haddad', initials:'MH',
-      a:'var(--lime)', method:'Misconception first',
-      principles:['The common wrong answer is raised on purpose and taken seriously.',
-                  'The student explains why it is tempting before it is corrected.',
-                  'The right answer is built against the error, not instead of it.'],
-      source:'Built from Mr Haddad’s diagnostic questions and class discussion notes, reviewed and approved by him each term.',
-      chips:[
-        { q:'Did people in the past really only live to 40?',
-          a:'Almost everyone says yes, and I want to take that seriously before we change it.\n\nYou have probably read that life expectancy used to be about 40. That is a real number taken from real records, so believing it is not careless.\n\nSay this part first: why does that number make you picture a village with no old people in it?\n\nNow the part the number leaves out. It is an average, and it includes the very large number of babies and small children who died. A great many people who survived childhood went on to live into their sixties and seventies.\n\nSo the number is true and the picture is wrong. The mistake was not in the arithmetic. It was assuming an average describes a typical person.' }
-      ] }
+    { id:'northvale', name:'Northvale Primary School', meta:'Northvale · 412 pupils',
+      crest:'NV', a:'var(--cyan)', pupil:'Wei Lin', year:'Primary 5B', sid:'NV-P5B-0417',
+      classes:[
+      { id:'maths', subject:'Mathematics', code:'Primary 5B', teacher:'Ms Tan', initials:'MT',
+        a:'var(--cyan)', method:'Concrete → pictorial → abstract',
+        principles:['Something you can draw or hold comes before any symbol.',
+                    'The student decides what they think before the method checks it.',
+                    'Patterns are extended by the student; the rule is the conclusion.'],
+        source:'Built from Ms Tan’s lesson plans, worked examples and marking notes for Primary 5B, reviewed and approved by her each term.',
+        chips:[
+          { q:MQ1,
+            a:'Don’t compare the numbers yet. Draw them.\n\nTwo bars, exactly the same length.\n\nBar A: split into 4 equal parts. Shade 3 of them.\nBar B: split into 3 equal parts. Shade 2 of them.\n\nLook at the two shaded lengths. Which one is longer? Decide before you read on.\n\nNow make the parts match. Cut each of Bar A’s quarters into 3. Cut each of Bar B’s thirds into 4. Both bars now have 12 equal parts.\n\nBar A: 9 shaded out of 12.\nBar B: 8 shaded out of 12.\n\nThe drawing and the numbers agree. 9 twelfths is more than 8 twelfths, so 3/4 is more than 2/3.\n\nNow draw the same two bars for 5/6 and 7/9.' },
+          { q:MQ2,
+            a:'Test it on a question you already know the answer to.\n\nHalf a pizza plus half a pizza. You know that makes one whole pizza.\n\nNow add it your way. Tops: 1 + 1 = 2. Bottoms: 2 + 2 = 4. That gives 2/4.\n\nDraw 2/4 of a pizza. That is half a pizza.\n\nSo your method says half, and you already know the answer is a whole one. The method broke on a question you could check.\n\nThat is why we make the bottoms match first. The bottom number tells you how big each piece is, and you cannot add pieces of different sizes.' }
+        ] },
+      { id:'science', subject:'Science', code:'Primary 5', teacher:'Dr Okafor', initials:'DO',
+        a:'#7A3F9E', method:'Phenomenon first',
+        principles:['Every topic opens with something observed, not something stated.',
+                    'The student says what they expect before any explanation.',
+                    'The explanation is introduced as a description of what was seen.'],
+        source:'Built from Dr Okafor’s practical plans and classroom demonstrations, reviewed and approved by him each term.',
+        chips:[
+          { q:'Does a heavy thing always fall faster than a light thing?',
+            a:'Let’s find out before we explain anything.\n\nGet a book and a sheet of paper. Hold them up at the same height and drop them together. Write down what you see.\n\nNow lay the sheet of paper flat on top of the book, so the book is underneath it. Drop them again. Write down what you see this time.\n\nBefore you read on: what was different between the two drops? One sentence, written down.\n\nIn the first drop the paper had air pushing up against it the whole way down. In the second, the book cleared the air out of the way for it.\n\nOnce the air stops mattering, the weight stops mattering too. Now try it with a flat sheet and a tightly crumpled one.' }
+        ] },
+      { id:'english', subject:'English', code:'Primary 5', teacher:'Ms Reyes', initials:'MR',
+        a:'var(--cambridge)', method:'Model, then compose',
+        principles:['A model sentence is taken apart before the student writes their own.',
+                    'Everything written is read aloud before it is judged.',
+                    'Redrafting is planned from the start, not given as a punishment.'],
+        source:'Built from Ms Reyes’s model texts, writing frames and feedback notes, reviewed and approved by her each term.',
+        chips:[
+          { q:'How do I make my story opening better?',
+            a:'Before we touch yours, let’s take someone else’s apart.\n\nHere is an opening: "The gate was open. It had never been open before."\n\nRead it out loud. Now tell me what the second sentence does that the first one doesn’t.\n\nIt makes an ordinary thing strange. A gate is not interesting. A gate being open when it never is, that is interesting.\n\nNow read your own opening out loud, exactly as you wrote it. Where did your voice slow down? Where did it speed up and lose you?\n\nRewrite only your second sentence, so that it makes your first sentence strange.' }
+        ] },
+      { id:'history', subject:'History', code:'Primary 5', teacher:'Mr Haddad', initials:'MH',
+        a:'var(--lime)', method:'Misconception first',
+        principles:['The common wrong answer is raised on purpose and taken seriously.',
+                    'The student explains why it is tempting before it is corrected.',
+                    'The right answer is built against the error, not instead of it.'],
+        source:'Built from Mr Haddad’s diagnostic questions and class discussion notes, reviewed and approved by him each term.',
+        chips:[
+          { q:'Did people in the past really only live to 40?',
+            a:'Almost everyone says yes, and I want to take that seriously before we change it.\n\nYou have probably read that life expectancy used to be about 40. That is a real number taken from real records, so believing it is not careless.\n\nSay this part first: why does that number make you picture a village with no old people in it?\n\nNow the part the number leaves out. It is an average, and it includes the very large number of babies and small children who died. A great many people who survived childhood went on to live into their sixties and seventies.\n\nSo the number is true and the picture is wrong. The mistake was not in the arithmetic. It was assuming an average describes a typical person.' }
+        ] }
+    ] },
+
+    { id:'eastbrook', name:'Eastbrook Primary Academy', meta:'Eastbrook · 538 pupils',
+      crest:'EB', a:'var(--cambridge)', pupil:'Jordan Hale', year:'Primary 5A', sid:'EB-P5A-1182',
+      classes:[
+      { id:'maths', subject:'Mathematics', code:'Primary 5A', teacher:'Mr Whitfield', initials:'JW',
+        a:'var(--cyan)', method:'Number line and benchmarks',
+        principles:['Every number is given a place on the line before it is compared.',
+                    'Distance from a landmark — a half, a whole — does the work, not the digits.',
+                    'The student estimates first, out loud, and is held to the estimate.'],
+        source:'Built from Mr Whitfield’s number-line sequences, estimation starters and marking notes for Primary 5A, reviewed and approved by him each term.',
+        chips:[
+          { q:MQ1,
+            a:'Put them on a line before you compare them.\n\nDraw a line. Mark 0 at the left and 1 at the right. Nothing else yet.\n\nMark 3/4. It sits three of the four steps along.\nMark 2/3. It sits two of the three steps along.\n\nBoth are past halfway, so comparing them to a half will not separate them. Measure from the other end instead.\n\n3/4 is one quarter short of 1.\n2/3 is one third short of 1.\n\nA third is a bigger gap than a quarter. The one with the bigger gap is further from 1, so it is the smaller number.\n\n3/4 is closer to 1, so 3/4 is bigger. Now put 4/5 and 5/6 on the same line and tell me which is nearer to 1 without working anything out.' },
+          { q:MQ2,
+            a:'Use the line to catch it.\n\nDraw 0 to 1 and mark the halfway point. Adding a half to a half means one step of a half, then another step the same size. You land on 1.\n\nNow do it your way. Tops: 1 + 1 = 2. Bottoms: 2 + 2 = 4. That gives 2/4. Mark 2/4 on your line.\n\nIt lands back in the middle. Your method took one step forward and then did not move at all — and adding something cannot leave you where you started.\n\nThe fault is the step size. The bottom number is the size of one step. Change it halfway through and you have swapped the ruler while you were still measuring.' }
+        ] },
+      { id:'science', subject:'Science', code:'Primary 5A', teacher:'Mrs Iqbal', initials:'SI',
+        a:'#7A3F9E', method:'Predict, observe, explain',
+        principles:['The prediction is written down and committed to before anything is touched.',
+                    'What was observed is recorded next to what was predicted, unaltered.',
+                    'A wrong prediction is the useful one, and is discussed rather than quietly dropped.'],
+        source:'Built from Mrs Iqbal’s prediction sheets, practical write-ups and marking notes, reviewed and approved by her each term.',
+        chips:[
+          { q:'Why does ice melt faster in water than in air?',
+            a:'Write your prediction down before you touch anything. One sentence, and commit to it.\n\nTwo ice cubes the same size. One in a cup of cold water, one on a dry saucer standing in the same room. Which melts first, and why do you think so?\n\nNow watch, and time them both. Do not change your prediction while you watch.\n\nThe one in water usually wins, and by a long way. Write what you saw next to what you predicted.\n\nNow explain the gap. The water and the air are at the same temperature, so temperature cannot be the answer. Water touches every part of the cube at once and carries heat to it much faster than still air can. Air is a poor conductor; water is a good one.\n\nIf your prediction was wrong, that is the one worth talking about. Say what you believed about air that turned out not to hold.' }
+        ] },
+      { id:'english', subject:'English', code:'Primary 5A', teacher:'Mr Dacre', initials:'ND',
+        a:'var(--cambridge)', method:'Sentence drills, then freedom',
+        principles:['One sentence is rebuilt several ways before any paragraph is judged.',
+                    'The drill names the structure, so the student can ask for it again.',
+                    'Free writing comes after the structure is available, not instead of it.'],
+        source:'Built from Mr Dacre’s sentence-level drills, model paragraphs and feedback codes, reviewed and approved by him each term.',
+        chips:[
+          { q:'How do I stop my writing sounding boring?',
+            a:'We will fix one sentence before we touch the paragraph.\n\nTake this one: "The dog was big and it was scary."\n\nDrill one — move the describing words in front of the noun. "The big, scary dog filled the doorway."\n\nDrill two — start with a verb ending in -ing. "Snarling, the big dog filled the doorway."\n\nDrill three — write it as two sentences, one long and one very short. "The big dog filled the doorway. It snarled."\n\nRead all four out loud, in order. Boring is usually not the words. It is the same shape, over and over.\n\nNow go back to your own paragraph, find three sentences that start the same way, and change the shape of two of them. Tell me which drill you used.' }
+        ] },
+      { id:'history', subject:'History', code:'Primary 5A', teacher:'Ms Bellamy', initials:'HB',
+        a:'var(--lime)', method:'Source before narrative',
+        principles:['The sources are read before any summary of the period is given.',
+                    'A general statement must be traced back to the document it came from.',
+                    'Two sources that disagree are kept side by side, not reconciled early.'],
+        source:'Built from Ms Bellamy’s source packs, enquiry sheets and marking notes, reviewed and approved by her each term. The documents in the pack are archive material, not written for the assistant.',
+        chips:[
+          { q:'What were Victorian schools like?',
+            a:'No summary yet. Read the sources first.\n\nI have put two village school logbooks in front of you, both from the 1870s. Look only at the attendance columns to begin with.\n\nOne sentence, in your own words, on what the gaps in those columns tell you about who was actually in the room on a given day.\n\nNow read the reasons recorded beside the gaps. They are not the same in the two books.\n\nBefore you write "Victorian schools were strict", tell me which of those two logbooks that sentence would come from, and which page of it.\n\nWe build the description out of the sources, and we only name the pattern once we have several of them pointing the same way.' }
+        ] }
+    ] },
+
+    { id:'aldate', name:'St Aldate’s CE Primary', meta:'Oxford · 206 pupils',
+      crest:'SA', a:'#7A3F9E', pupil:'Aminata Sow', year:'Primary 5', sid:'SA-P5-0263',
+      classes:[
+      { id:'maths', subject:'Mathematics', code:'Primary 5', teacher:'Mrs Achebe', initials:'CA',
+        a:'var(--cyan)', method:'Convince me — reasoning aloud',
+        principles:['The student commits to an answer in one sentence before any help arrives.',
+                    'A tempting wrong argument is put up on purpose, for the student to knock down.',
+                    'A right answer with a bad reason is not accepted as a right answer.'],
+        source:'Built from Mrs Achebe’s talk prompts, reasoning starters and class discussion notes, reviewed and approved by her each term.',
+        chips:[
+          { q:MQ1,
+            a:'Give me your answer first, in one sentence, and then we will see whether it survives.\n\nHere is an argument I hear often: "Three beats two and four beats three, so 3/4 must be the bigger one." Say out loud why that reasoning is not safe.\n\nNow test it properly. Use the same argument on 1/2 and 2/5. Two beats one and five beats two, so it says 2/5 is bigger. But 2/5 is less than a half, and 1/2 is a half. The argument has just been caught out.\n\nSo your answer was right and that reason was wrong, and in this class those are two different things.\n\nFind me a reason that cannot be caught out the same way. If you need a start: how far is each one from a whole?' },
+          { q:MQ2,
+            a:'Before I say anything, tell me whether you think it works, and why. One sentence.\n\nNow here is a claim to argue against: "Adding the tops and the bottoms is fine, because you are adding everything there is."\n\nFind the counter-example yourself. You need a sum whose answer you already know without any method at all. Try a half plus a half.\n\nYou know that is one whole. The method gives 2/4, which is a half. So the method has turned two halves into one half, and nothing was taken away.\n\nNow say the fault out loud, in your own words, in one sentence. If you can say why it is wrong, you will not have to remember that it is.' }
+        ] },
+      { id:'science', subject:'Science', code:'Primary 5', teacher:'Mr Pryce', initials:'EP',
+        a:'#7A3F9E', method:'Claim, evidence, reasoning',
+        principles:['Every answer is written as a claim with evidence underneath it.',
+                    'The student builds their own test for the idea before using anyone else’s.',
+                    'A definition is judged by the awkward cases it lets in or keeps out.'],
+        source:'Built from Mr Pryce’s enquiry frames, pupil argument sheets and marking notes, reviewed and approved by him each term.',
+        chips:[
+          { q:'Is a plant alive if it doesn’t move?',
+            a:'Do not answer yet. Build the case.\n\nWrite down the things you use to decide whether something is alive. Your list, not mine.\n\nMost lists start with moving. Keep it on the list for now, but put a question mark beside it.\n\nNow test your list against three things: a cat, a sunflower and a flame. The flame moves, it grows, it uses up fuel and it gives off gas. Does your list let the flame in?\n\nIf it does, your list needs more on it than movement. Add the thing the sunflower does that the flame cannot: it makes more sunflowers.\n\nNow write your answer as a claim with two pieces of evidence under it. That is the shape every answer takes in this class.' }
+        ] },
+      { id:'english', subject:'English', code:'Primary 5', teacher:'Ms Fitzgerald', initials:'LF',
+        a:'var(--cambridge)', method:'Say it before you write it',
+        principles:['The idea is spoken aloud, to a person, before a word is written.',
+                    'The spoken version is written down as it was said, then tidied.',
+                    'A blank page is treated as a translating problem, not a thinking problem.'],
+        source:'Built from Ms Fitzgerald’s oracy prompts, talk partners’ structures and feedback notes, reviewed and approved by her each term.',
+        chips:[
+          { q:'I don’t know how to start my paragraph.',
+            a:'Then do not write anything yet. Say it.\n\nTell me the whole point of the paragraph out loud, in one sentence, the way you would tell a friend at the gate. Do not make it sound like writing.\n\nNow say it again, shorter.\n\nWrite down that second version, exactly as you said it. That is your first sentence. It does not have to be elegant yet; it has to be true.\n\nA blank page is usually not a thinking problem. It is a translating problem — you are trying to think and to sound like a book at the same time. Say it first. Tidy it second.' }
+        ] },
+      { id:'history', subject:'History', code:'Primary 5', teacher:'Dr Mensah', initials:'KM',
+        a:'var(--lime)', method:'Change over time',
+        principles:['Everything is placed on a timeline before it is discussed.',
+                    'The question is always what continued and what stopped, not what happened.',
+                    'The student finds something still present near where they live.'],
+        source:'Built from Dr Mensah’s timeline sequences, continuity-and-change tasks and marking notes, reviewed and approved by him each term.',
+        chips:[
+          { q:'Why do we learn about the Romans?',
+            a:'Start with the line, not the Romans.\n\nDraw a timeline from two thousand years ago to today. Put three things on it that you already know about, wherever you think they go.\n\nNow mark the Romans on it. Then mark the road, the town or the wall nearest to where you live.\n\nThe question is not "what did the Romans do". It is "what is still here". Find one thing on your line that starts with them and does not stop.\n\nThen find one thing that stopped completely when they left.\n\nThose two together are what change over time means, and they are why the Romans are on your line at all.' }
+        ] }
+    ] },
+
+    { id:'rivermead', name:'Rivermead Primary School', meta:'Rivermead · 377 pupils',
+      crest:'RM', a:'var(--lime)', pupil:'Theo Marsh', year:'Primary 5C', sid:'RM-P5C-0934',
+      classes:[
+      { id:'maths', subject:'Mathematics', code:'Primary 5C', teacher:'Mr Lindqvist', initials:'AL',
+        a:'var(--cyan)', method:'Variation — what changes, what stays the same',
+        principles:['One thing is changed at a time and the effect is named before moving on.',
+                    'The student writes the rule in their own words before it is used.',
+                    'A new question is solved by making it obey a rule already found.'],
+        source:'Built from Mr Lindqvist’s variation sequences, example sets and marking notes for Primary 5C, reviewed and approved by him each term.',
+        chips:[
+          { q:MQ1,
+            a:'We change one thing at a time and watch what happens.\n\nKeep the top number still. Write 2/5, 2/6, 2/7, 2/8. Say what happens to the size as the bottom number grows, and write the rule in your own words before you go on.\n\nThe rule: the same number of pieces, but each piece is smaller, so the whole amount is smaller.\n\nNow make 3/4 and 2/3 obey that rule. Their tops are different, so make the tops the same.\n\n3/4 is the same as 6/8.\n2/3 is the same as 6/9.\n\nSix pieces each now. Eighths are bigger than ninths, so six eighths is more than six ninths.\n\n3/4 is bigger. Now do 4/5 against 3/4 by making their tops match.' },
+          { q:MQ2,
+            a:'Change one thing at a time and watch.\n\nAdd these in order and write each answer: 1/5 + 1/5, then 2/5 + 1/5, then 3/5 + 1/5.\n\nThe bottom number never moved. Say why, in your own words.\n\nNow try 1/2 + 1/2 your way, adding the tops and the bottoms. The bottom goes from 2 to 4 — but in the set you just did it never changed at all. One of those two behaviours is wrong.\n\nThe bottom number is not a count of anything. It is the name of the piece. Fifths plus fifths are still fifths. Halves plus halves are still halves, which is why 1/2 + 1/2 makes 2/2, and 2/2 is one whole.\n\nNow add 1/4 + 1/4 + 1/4 and tell me what the bottom does.' }
+        ] },
+      { id:'science', subject:'Science', code:'Primary 5C', teacher:'Ms Duarte', initials:'PD',
+        a:'#7A3F9E', method:'Model it, then break the model',
+        principles:['A physical model of the idea is built and used to answer the question.',
+                    'The class then finds where the model stops being true.',
+                    'Knowing where a model fails is treated as the real understanding.'],
+        source:'Built from Ms Duarte’s modelling activities, analogy critiques and marking notes, reviewed and approved by her each term.',
+        chips:[
+          { q:'How does electricity get round a circuit?',
+            a:'We build a model first, and then we break it.\n\nStand in a ring holding a loop of rope. Pull the rope slowly round. The rope is the current, your hands are the wire, and one person gently squeezing is the bulb.\n\nNow answer from the model. When the first person pulls, does the rope start moving everywhere at once, or does it set off from the battery and arrive at the bulb later?\n\nEverywhere at once. That is the part the model gets right, and it is the part most people get wrong.\n\nNow break it. What does the rope not explain? Where does the energy go, and why does the bulb get warm when the rope does not?\n\nEvery model is wrong somewhere. Knowing where is how you know you have understood it.' }
+        ] },
+      { id:'english', subject:'English', code:'Primary 5C', teacher:'Mr Oyelaran', initials:'TO',
+        a:'var(--cambridge)', method:'One line, one turning point',
+        principles:['The whole story is drawn on a single line before anything is rewritten.',
+                    'The student marks the one moment something changes, and only one.',
+                    'Cutting is done against the shape, not against the word count.'],
+        source:'Built from Mr Oyelaran’s story-shape planners, conferencing notes and feedback codes, reviewed and approved by him each term.',
+        chips:[
+          { q:'My story is too long and nothing happens.',
+            a:'Give me the whole story on one line. Not a summary — a line.\n\nDraw it: the beginning on the left, the end on the right. Now mark the single moment where something changes for your character. One mark only.\n\nIf you cannot find a moment to mark, that is the problem, and it is not a length problem.\n\nIf your mark is near the right-hand end, everything to the left of it is waiting. Cut that half in two.\n\nNow tell me what your character wants on the left of the mark, and what they want on the right. If the answer is the same word twice, nothing has happened yet, however many pages it took.' }
+        ] },
+      { id:'history', subject:'History', code:'Primary 5C', teacher:'Mrs Novak', initials:'EN',
+        a:'var(--lime)', method:'Enquiry question first',
+        principles:['A one-word answer is turned into a question worth several weeks.',
+                    'The student chooses which enquiry the class will follow.',
+                    'The final answer has to be an argument, not a name or a date.'],
+        source:'Built from Mrs Novak’s enquiry plans, question-building tasks and assessment criteria, reviewed and approved by her each term.',
+        chips:[
+          { q:'Who built the pyramids?',
+            a:'Let us turn that into a question worth a term.\n\n"Who built the pyramids" has a one-word answer and nowhere to go. Watch what happens when we change one word.\n\n"How do we know who built the pyramids?" Now you need evidence, and the evidence is the workers’ settlements at Giza, the bakeries that fed them and the gang names left on the stone.\n\n"Why do people still say it was slaves?" Now you need historians — when they changed their minds, and what changed them.\n\nPick one of those two. We will spend six weeks on it, and your answer at the end has to be an argument, not a name.\n\nWhich one do you want?' }
+        ] }
+    ] }
   ]
 };
 
 const proto = (() => {
   const esc = s => String(s).replace(/[&<>"]/g, c =>
     ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
-  const byClass  = id => PROTO.classes.filter(c => c.id === id)[0];
-  const bySchool = id => PROTO.schools.filter(s => s.id === id)[0];
+  const bySchool  = id => PROTO.schools.filter(s => s.id === id)[0];
+  const classesOf = id => (bySchool(id) || { classes:[] }).classes;
+  const clsIn     = (sid, cid) => classesOf(sid).filter(c => c.id === cid)[0];
   const ORDER = ['home','school','signin','classes','teacher','chat'];
+  const EASE     = 'cubic-bezier(.65,0,.35,1)';
+  const EASE_OUT = 'cubic-bezier(.22,1,.36,1)';
 
-  let st = { screen:'home', cls:'maths', school:'northvale', chip:0, opened:false };
+  /* `school` is the school the pupil signed in to. `cmp` is set only while a
+     comparison is on screen, so signing in is never quietly rewritten by
+     looking at another school's answer. */
+  let st = { screen:'home', cls:'maths', school:'northvale', chip:0, cmp:null, opened:false };
   let timers = [], anim = null, built = false, panTimer = null;
-  const clearTimers = () => { timers.forEach(clearTimeout); timers = []; clearTimeout(panTimer); };
+  const shown = () => st.cmp || st.school;
+
+  function clearTimers(){
+    timers.forEach(clearTimeout); timers = []; clearTimeout(panTimer);
+    const body = $('#ap-body');
+    if(body) $$('.ap-screen.leaving', body).forEach(el => {
+      el.getAnimations().forEach(a => { try { a.cancel(); } catch(e){} });
+      el.classList.remove('leaving');
+    });
+  }
+
+  /* Every school that teaches this subject and has been asked this exact
+     question. Used both to offer the comparison and to decide whether there is
+     one to offer: subjects whose questions differ from school to school get no
+     strip, rather than a misleading one. */
+  function peersFor(subjId, q){
+    const out = [];
+    PROTO.schools.forEach(s => {
+      const c = clsIn(s.id, subjId);
+      if(!c) return;
+      for(let i = 0; i < c.chips.length; i++){
+        if(c.chips[i].q === q){ out.push({ school:s, cls:c, chip:i }); return; }
+      }
+    });
+    return out;
+  }
 
   /* ····· Screens ····· */
   function shell(){
@@ -2117,7 +2380,7 @@ const proto = (() => {
       '<div class="ap-h">Sign in to your classes</div>' +
       `<div class="ap-sub">${esc(s.name)} · student access</div>` +
       '<button class="ap-link" data-nav="school">Not your school? Change</button>' +
-      '<div class="ap-field"><label>Student ID</label><div class="v">NV-P5B-0417</div></div>' +
+      `<div class="ap-field"><label>Student ID</label><div class="v">${esc(s.sid)}</div></div>` +
       '<div class="ap-field"><label>Password</label><div class="v">•••••••••</div></div>' +
       '<button class="ap-btn" data-nav="classes">Sign in</button>' +
       '<p class="ap-foot">Mockup screen. No credentials are checked, stored or sent.</p>' +
@@ -2129,20 +2392,23 @@ const proto = (() => {
     $('#ap-classes').innerHTML =
       `<div class="ap-clbar"><span>${esc(s.name)}</span>` +
       '<button class="ap-link" data-nav="signin">Sign out</button></div>' +
-      '<div class="ap-scroll"><div class="ap-hi"><b>Hello, Wei Lin</b>' +
-      '<span>Primary 5B · Spring term, week 6</span></div>' +
+      `<div class="ap-scroll"><div class="ap-hi"><b>Hello, ${esc(s.pupil)}</b>` +
+      `<span>${esc(s.year)} · Spring term, week 6</span></div>` +
       '<div class="ap-lbl">Your classes</div>' +
-      PROTO.classes.map(c =>
+      s.classes.map(c =>
         `<button class="ap-card" style="--a:${c.a}" data-class="${c.id}">` +
         `<span class="ap-av" style="--a:${c.a}">${esc(c.initials)}</span>` +
         `<span><span class="n">${esc(c.subject)}</span>` +
         `<span class="w">${esc(c.teacher)} · ${esc(c.code)}</span>` +
         `<span class="p">${esc(c.method)}</span></span></button>`).join('') +
-      '</div>';
+      '<p class="ap-note">Every class is taught by that school’s own member of staff, so the ' +
+      'list is different at each school on the directory.</p></div>';
   }
 
   function drawTeacher(){
-    const c = byClass(st.cls);
+    const c = clsIn(st.school, st.cls);
+    const taught = PROTO.schools.filter(s => !!clsIn(s.id, c.id)).length;
+    const comparable = c.chips.filter(ch => peersFor(c.id, ch.q).length > 1).length > 0;
     $('#ap-teacher').innerHTML =
       '<div class="ap-top"><button class="ap-back" data-nav="classes" aria-label="Back to classes">‹</button>' +
       `<div><div class="t">${esc(c.subject)}</div><div class="s">${esc(c.teacher)} · ${esc(c.code)}</div></div></div>` +
@@ -2152,40 +2418,144 @@ const proto = (() => {
       '<div class="ap-box"><h4>How this assistant teaches</h4><ul class="ap-meth">' +
       c.principles.map((p,i) => `<li><span class="i">0${i+1}</span><span>${esc(p)}</span></li>`).join('') +
       `</ul><p class="ap-src">${esc(c.source)}</p></div>` +
+      (taught > 1
+        ? `<div class="ap-xs"><span>${esc(c.subject)} is taught at ${taught} schools on Mosaic, ` +
+          `by ${taught} different members of staff. <b>Each assistant is built only from its own ` +
+          'teacher’s materials.</b>' +
+          (comparable ? ' Open a question below and you can read the other schools’ answers to it.' : '') +
+          '</span></div>'
+        : '') +
       '<div class="ap-lbl">Start with</div>' +
       c.chips.map((ch,i) => `<button class="ap-chip" data-chip="${i}">${esc(ch.q)}</button>`).join('') +
       '</div></div>';
   }
 
+  /* The exchange on its own. Kept separate from the rest of the chat screen so
+     a comparison can replace just this much — leaving the row of schools, and
+     the ripple spreading under the finger that tapped it, untouched. */
+  function threadHTML(c, ch, own, here){
+    return (st.cmp
+        ? `<div class="ap-swap">Comparison · <b>${esc(here.name)}</b>. The same question, ` +
+          `put to ${esc(c.teacher)}’s assistant instead of ${esc(own.teacher)}’s.</div>`
+        : '') +
+      `<div class="ap-msg me"><div class="b">${esc(ch.q)}</div></div>` +
+      `<div class="ap-msg ai"><div class="who"><span class="d"></span>${esc(c.teacher)}’s method</div>` +
+      `<div class="b">${esc(ch.a)}</div></div>`;
+  }
+
   function drawChat(){
-    const c = byClass(st.cls), ch = c.chips[st.chip] || c.chips[0];
+    const own = clsIn(st.school, st.cls);
+    const c   = clsIn(shown(), st.cls) || own;
+    const ch  = c.chips[st.chip] || c.chips[0];
+    const ps  = peersFor(c.id, ch.q);
+    const here = bySchool(shown());
     $('#ap-chat').innerHTML =
       '<div class="ap-top"><button class="ap-back" data-nav="teacher" aria-label="Back to the class">‹</button>' +
       `<div><div class="t">${esc(c.teacher)}’s assistant</div>` +
-      `<div class="s">${esc(c.subject)} · ${esc(c.code)}</div></div></div>` +
+      `<div class="s">${esc(c.subject)} · ${esc(here.name)}</div></div></div>` +
       `<div class="ap-scroll" style="--a:${c.a}"><div class="ap-thread">` +
-      `<div class="ap-msg me"><div class="b">${esc(ch.q)}</div></div>` +
-      `<div class="ap-msg ai"><div class="who"><span class="d"></span>${esc(c.teacher)}’s method</div>` +
-      `<div class="b">${esc(ch.a)}</div></div>` +
+      threadHTML(c, ch, own, here) +
       '</div></div>' +
+      (ps.length > 1
+        ? '<div class="ap-cmp"><div class="cl">The same question, another school</div>' +
+          '<div class="ap-peers">' +
+          ps.map(p =>
+            `<button class="ap-peer${p.school.id === shown() ? ' cur' : ''}" ` +
+            `data-peer="${p.school.id}" data-peerchip="${p.chip}">` +
+            `<span class="pc" style="--a:${p.school.a}">${esc(p.school.crest)}</span>` +
+            `<span class="pn">${esc(p.cls.teacher)}</span></button>`).join('') +
+          '</div></div>'
+        : '') +
       '<div class="ap-scripted">Scripted · written to illustrate the method · no model is called</div>';
   }
 
-  function render(){
+  /* ····· Navigation ····· */
+  function paint(name){
     if(!built) shell();
-    if(st.screen === 'school')  drawSchool($('#ap-q') ? $('#ap-q').value : '');
-    if(st.screen === 'signin')  drawSignin();
-    if(st.screen === 'classes') drawClasses();
-    if(st.screen === 'teacher') drawTeacher();
-    if(st.screen === 'chat')    drawChat();
-    ORDER.forEach(n => $('#ap-' + n).classList.toggle('on', n === st.screen));
-  }
-
-  function go(name){
     st.screen = name;
-    render();
+    if(name === 'school')  drawSchool($('#ap-q') ? $('#ap-q').value : '');
+    if(name === 'signin')  drawSignin();
+    if(name === 'classes') drawClasses();
+    if(name === 'teacher') drawTeacher();
+    if(name === 'chat')    drawChat();
+    ORDER.forEach(n => $('#ap-' + n).classList.toggle('on', n === name));
     const wrap = $('#ap-homewrap');
     if(wrap) wrap.classList.toggle('panned', name === 'home' && st.opened);
+  }
+
+  /* Screens slide in the direction of travel — forward from the right, back
+     from the left — so a tap on the back arrow reads as going back rather than
+     as a different page appearing. */
+  function go(name){
+    const from = st.screen;
+    if(name !== 'chat') st.cmp = null;
+    if(from === name){ paint(name); return; }
+    const out = $('#ap-' + from);
+    const dir = ORDER.indexOf(name) > ORDER.indexOf(from) ? 1 : -1;
+    paint(name);
+    if(reducedMotion) return;
+    const inc = $('#ap-' + name);
+    inc.animate([{ transform:`translateX(${dir * 30}px)`, opacity:0 },
+                 { transform:'none', opacity:1 }],
+                { duration:300, easing:EASE_OUT });
+    if(out && out !== inc){
+      out.classList.add('leaving');
+      const a = out.animate([{ transform:'none', opacity:1 },
+                             { transform:`translateX(${-dir * 22}px)`, opacity:0 }],
+                            { duration:240, easing:EASE, fill:'forwards' });
+      timers.push(setTimeout(() => {
+        try { a.cancel(); } catch(e){}
+        out.classList.remove('leaving');
+      }, 250));
+    }
+  }
+
+  /* A comparison swaps the content of the screen you are already on, so it
+     cross-fades in place instead of sliding. */
+  function compare(schoolId, chipIdx){
+    st.cmp = schoolId === st.school ? null : schoolId;
+    st.chip = chipIdx;
+    const own  = clsIn(st.school, st.cls);
+    const c    = clsIn(shown(), st.cls) || own;
+    const ch   = c.chips[st.chip] || c.chips[0];
+    const here = bySchool(shown());
+    /* Only the exchange and the chrome around it change. */
+    $('#ap-chat .ap-top .t').textContent = c.teacher + '’s assistant';
+    $('#ap-chat .ap-top .s').textContent = c.subject + ' · ' + here.name;
+    const sc = $('#ap-chat .ap-scroll');
+    sc.style.setProperty('--a', c.a);
+    sc.scrollTop = 0;
+    const th = $('#ap-chat .ap-thread');
+    th.innerHTML = threadHTML(c, ch, own, here);
+    $$('.ap-peer', $('#ap-chat')).forEach(p =>
+      p.classList.toggle('cur', p.getAttribute('data-peer') === shown()));
+    if(reducedMotion) return;
+    th.animate([{ opacity:0, transform:'translateY(10px)' },
+                { opacity:1, transform:'none' }],
+               { duration:320, easing:EASE_OUT });
+  }
+
+  /* ····· Tap feedback ····· */
+  function ripple(el, ev){
+    if(reducedMotion || !ev || !ev.clientX) return;
+    const r = el.getBoundingClientRect();
+    /* The stage is scaled to fit the display; the element's own box is in
+       stage pixels, so the pointer offset has to be divided back. */
+    const k = 1920 / $('#stage').getBoundingClientRect().width;
+    const x = (ev.clientX - r.left) * k, y = (ev.clientY - r.top) * k;
+    const w = r.width * k, h = r.height * k;
+    const rad = Math.max(Math.sqrt(x*x + y*y), Math.sqrt((w-x)*(w-x) + y*y),
+                         Math.sqrt(x*x + (h-y)*(h-y)), Math.sqrt((w-x)*(w-x) + (h-y)*(h-y)));
+    const s = document.createElement('span');
+    s.className = 'ap-rip';
+    s.style.left = (x - rad) + 'px'; s.style.top = (y - rad) + 'px';
+    s.style.width = s.style.height = (rad * 2) + 'px';
+    el.appendChild(s);
+    const a = s.animate([{ transform:'scale(.08)', opacity:.85 },
+                         { transform:'scale(1)',   opacity:0 }],
+                        { duration:460, easing:'cubic-bezier(.3,0,.2,1)' });
+    a.onfinish = () => { if(s.parentNode) s.parentNode.removeChild(s); };
+    timers.push(setTimeout(() => { if(s.parentNode) s.parentNode.removeChild(s); }, 700));
   }
 
   /* ····· Opening the app ····· */
@@ -2210,11 +2580,11 @@ const proto = (() => {
        are never painted. */
     anim = ov.animate([
       { left:((icon.left - body.left) * k) + 'px', top:((icon.top - body.top) * k) + 'px',
-        width:(icon.width * k) + 'px', height:(icon.height * k) + 'px', borderRadius:'14px' },
+        width:(icon.width * k) + 'px', height:(icon.height * k) + 'px', borderRadius:'18px' },
       { left:'0px', top:'0px',
         width:(body.width * k) + 'px', height:(body.height * k) + 'px', borderRadius:'0px' }
-    ], { duration:520, easing:'cubic-bezier(.65,0,.35,1)', fill:'forwards' });
-    timers.push(setTimeout(() => { go('school'); ov.classList.add('fade'); }, 520));
+    ], { duration:520, easing:EASE, fill:'forwards' });
+    timers.push(setTimeout(() => { paint('school'); ov.classList.add('fade'); }, 520));
     timers.push(setTimeout(resetOverlay, 820));
   }
 
@@ -2225,13 +2595,13 @@ const proto = (() => {
       /* Still the question or the closed box: start the prototype over, so
          stepping back and forward always replays it from the beginning. */
       clearTimers(); resetOverlay();
-      st = { screen:'home', cls:'maths', school:'northvale', chip:0, opened:false };
-      go('home');
+      st = { screen:'home', cls:'maths', school:'northvale', chip:0, cmp:null, opened:false };
+      paint('home');
       return;
     }
     if(!st.opened){
       st.opened = true;
-      go('home');
+      paint('home');
       clearTimeout(panTimer);
       panTimer = setTimeout(() => {
         const wrap = $('#ap-homewrap');
@@ -2250,6 +2620,8 @@ const proto = (() => {
     if(!hub.classList.contains('phone')) return;
     ev.stopPropagation();
     const t = ev.target;
+    const tap = t.closest('.ap-row, .ap-card, .ap-chip, .ap-btn, .ap-peer');
+    if(tap) ripple(tap, ev);
     if(t.closest('#ap-launch'))        { launch(); return; }
     const nav = t.closest('[data-nav]');
     if(nav)                            { go(nav.getAttribute('data-nav')); return; }
@@ -2257,6 +2629,8 @@ const proto = (() => {
     if(school){ st.school = school.getAttribute('data-school'); go('signin'); return; }
     const cls = t.closest('[data-class]');
     if(cls){ st.cls = cls.getAttribute('data-class'); go('teacher'); return; }
+    const peer = t.closest('[data-peer]');
+    if(peer){ compare(peer.getAttribute('data-peer'), +peer.getAttribute('data-peerchip')); return; }
     const chip = t.closest('[data-chip]');
     if(chip){ st.chip = +chip.getAttribute('data-chip'); go('chat'); return; }
   });
@@ -2268,7 +2642,7 @@ const proto = (() => {
     if(ev.target.id === 'ap-q') ev.stopPropagation();
   });
 
-  return { sync, leave, launch, go, state:() => st };
+  return { sync, leave, launch, go, compare, state:() => st };
 })();
 
 /* Opening the box advances the slide, so the deck's step state stays the single
@@ -2354,6 +2728,8 @@ function applyScene(slide, step){
      hub at all: the question holds the centre alone, then clears for the box. */
   if(S === 11){
     $('#s11 .slide-title').classList.toggle('gone', st >= 2);
+    /* The hint and the question bar share one band above the device. */
+    $('#s11 .livehint').classList.toggle('gone', st >= 4);
     proto.sync(st);
   }
   /* Lift the morph layer over the slide layer only while the device is on
@@ -2920,14 +3296,15 @@ const DEFAULT_NOTES = {
               'Do not offer the solution yet — it is the next slide.'],
       visual:'The converged particles are released and return to independent trajectories, closing the loop opened on slide one.',
       next:'Straight into the proposed direction — the shared system returns, but as a device.' },
-  11:{ duration:'70–90 seconds',
+  11:{ duration:'90–110 seconds',
       points:['Let the question sit on screen alone. Read it once, then stop and let it land.',
               'Advance: the question clears and the box arrives in its place. Click the box and say nothing until it has become the phone.',
-              'The device is live. Open the app, pick the school, sign in, then open Mathematics in front of the audience.',
+              'The device is live. Open the app, pick Northvale, sign in, then open Mathematics in front of the audience.',
               'Name the mechanism once: the assistant is built from one teacher’s own materials, with that teacher’s approval.',
-              'Read one of the two answers aloud, not both. The audience can see the other.',
+              'Tap a question, then use the row at the foot of the chat to put the same question to another school’s mathematics teacher. That swap is the whole argument — do it slowly, and let them read both.',
+              'Say what the four answers have in common: the same correct mathematics, reached four different ways. Divergence of method, not of fact.',
               'Say plainly that this is a proposal, not a result. Do not claim it preserves creativity — that is the study we have not run.'],
-      visual:'The question holds the centre of the stage alone, then fades upward as a box carrying the name arrives in the space it has left — the same object that was the shared AI system on slides 02–04 and the verbatim prompt card on slide 05. Clicking the box grows it into a phone, still centre stage, and the prototype is then driven live: institution, sign-in, four classes under four teachers, and an assistant that answers in its own teacher’s method. The two written answers arrive either side of the device.',
+      visual:'The question holds the centre of the stage alone, then fades upward as a box carrying the name arrives in the space it has left — the same object that was the shared AI system on slides 02–04 and the verbatim prompt card on slide 05. Clicking the box grows it into a phone, still centre stage, and the prototype is then driven live: institution, sign-in, that school’s own four classes under its own four teachers, and an assistant that answers in its teacher’s method. Every tap answers with motion — the control depresses, a ripple opens under the finger, and the next screen slides in from the direction of travel. In Mathematics, a row at the foot of the chat puts the identical question to the other three schools’ teachers in place. The two written answers arrive either side of the device.',
       next:'Invite questions, or hand to the implementation section once it is written.' }
 };
 
