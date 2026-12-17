@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 4,
+  "schemaVersion": 5,
   "meta": {
     "title": "The Silent Convergence",
     "titleLine1": "THE SILENT",
@@ -16,12 +16,30 @@
   "experiment": {
     "prompt": "How do you turn Wastepaper into geraniol via automation. Give me a biological process. Use e.coli and cellulase. Explain in 50 words.",
     "systemsInvestigated": 6,
-    "promptVariation": "Identical prompt",
+    "promptVariation": "Multiple distinct prompts",
     "responseLength": "50 words",
     "date": null,
     "repetitions": null,
     "modelSettings": null,
-    "conditions": null
+    "conditions": null,
+    "prompts": [
+      {
+        "id": "q1",
+        "label": "Prompt 01",
+        "text": "How do you turn Wastepaper into geraniol via automation. Give me a biological process. Use e.coli and cellulase. Explain in 50 words."
+      },
+      {
+        "id": "q2",
+        "label": "Prompt 02",
+        "text": null
+      },
+      {
+        "id": "q3",
+        "label": "Prompt 03",
+        "text": null
+      }
+    ],
+    "promptCount": null
   },
   "models": [
     {
@@ -211,25 +229,8 @@
     "uniqueElements": null
   },
   "trials": [],
-  "findings": [
-    {
-      "id": "f1",
-      "label": "Observed similarities",
-      "body": null
-    },
-    {
-      "id": "f2",
-      "label": "Model-specific differences",
-      "body": null
-    },
-    {
-      "id": "f3",
-      "label": "Potential implications for cognitive diversity",
-      "body": null
-    }
-  ],
   "limitations": [
-    "Use of a single experimental prompt.",
+    "The number and wording of the prompts used.",
     "Technical specificity of the research question.",
     "The imposed 50-word response constraint.",
     "Potential differences in model settings.",

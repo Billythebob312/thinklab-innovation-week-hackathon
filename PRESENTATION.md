@@ -62,21 +62,24 @@ homogenisation, or any reduction in human creativity, as an established conseque
 | 03 | How a mind is filtered — education progression | 01 | 6 |
 | 04 | The problem — cognitive homogenisation | 01 | 4 |
 | 05 | The research question | 01 | 4 |
-| 06 | One prompt, six AI systems | 02 Findings and Literature | 5 |
-| 07 | Comparative response analysis | 02 | 3 |
-| 08 | Identification of patterns — source figure | 02 | 3 |
-| 09 | Quantitative findings — source figure | 02 | 3 |
-| 10 | Literature review (light editorial) | 02 | 8 |
-| 11 | Interpretation of findings | 02 | 5 |
-| 12 | Proposed direction — a live interface prototype | 03 Proposed Direction | 5 |
+| 06 | Multiple prompts, six AI systems | 02 Findings and Literature | 5 |
+| 07 | Identification of patterns — source figure | 02 | 3 |
+| 08 | Quantitative findings — source figure | 02 | 3 |
+| 09 | Literature review (light editorial) | 02 | 8 |
+| 10 | Proposed direction — a live interface prototype | 03 Proposed Direction | 5 |
 
-Slide 12 runs 90–110 seconds because the prototype is demonstrated live, and slide 03 runs
+Two slides were cut once the team's own figures carried the findings: the response-panel
+comparison ("Same prompt. Different responses?") and the interpretation slide ("Are we thinking
+differently…"), both of which restated what the figures already show. The research limitations
+they carried were kept and moved to slide 08, beside the numbers they qualify.
+
+Slide 10 runs 90–110 seconds because the prototype is demonstrated live, and slide 03 runs
 55–70; the other timings are in the presenter notes (press **N**).
 
 ### Slide 03 argues the mechanism, and says that is all it does
 
 Slide 03 sits between the thought experiment and the problem statement, and it is what gives
-slide 12 its setup: without it the deck proposes a fix for education having never framed
+slide 10 its setup: without it the deck proposes a fix for education having never framed
 education as the site of the problem.
 
 Two tracks run across the same five stages — kindergarten, primary, secondary, polytechnic
@@ -102,7 +105,7 @@ at step 5, where all six paths land on it.
 `image` field that is `null` in the seed, and the tile shows a labelled dashed box rather than
 anything invented. The field has to be a self-contained `data:` URI so the deck keeps working
 offline and from a file — artwork gets embedded into the source the same way the two source
-figures on slides 08 and 09 were, not pasted into a text box. Stage names and the "who teaches
+figures on slides 07 and 08 were, not pasted into a text box. Stage names and the "who teaches
 it" labels **are** editable, in the new **Education** tab of Editing mode.
 
 **Integrity.** This slide is the one that most easily over-claims, so it is fenced carefully.
@@ -111,7 +114,31 @@ student outcomes, and the caveat says in terms that no claim is made that pupils
 way think alike. The takeaway is written as a statement about the mechanism — a shared filter
 removes a source of variation, it does not supply one — rather than about children.
 
-### Slide 12 is a working prototype, not a picture of one
+### Slide 06 carries several prompts, not one
+
+The study issued **several different prompts** to all six systems. Only one of them is recorded
+here — the preserved verbatim original — and the rest are empty slots. A chip row under the
+sub-heading switches the card between them; a prompt that has not been supplied says
+`[PROMPT NN — TO BE SUPPLIED]` in the card rather than showing anything invented. Add, remove and
+fill prompts in the **Experiment** tab.
+
+The chips are ordinary `<button>` elements in the slide layer, so click-to-advance already lets
+them through and nothing has to be lifted over `#slides` to reach them — unlike the slide 10
+device, which does need that.
+
+Typing is keyed to the selected prompt: switching prompts retypes, and moving between build steps
+on the same slide does not. That second half was broken for a while by a renumber that missed
+`if(slide !== 5) promptDone = false`, which reset the "already typed" flag on every scene change
+and made the prompt retype itself constantly.
+
+**What the correction does not settle.** The deck previously recorded "one prompt only" on the
+team's own answer, and the figures' 78 responses were read as repeated trials of that one prompt.
+That is now withdrawn. How the 78 divide across systems, prompts and repetitions is **unknown**:
+*Prompts issued* and *Number of repetitions* are both placeholders, and nothing in the deck divides
+78 by anything to fill them. The 50-word limit comes from the one preserved prompt; whether every
+prompt carried it has not been established. See `figures/README.md`.
+
+### Slide 10 is a working prototype, not a picture of one
 
 Slide 11 is the only slide that proposes rather than reports, and it says so on its face.
 It shows **Mosaic**, a prototype in which each teacher's class carries an assistant built
@@ -222,7 +249,7 @@ The prototype's content (`PROTO` in the script) sits in code rather than in the 
 because it is the prototype's structure rather than presentation copy. It is not reachable
 from Editing mode; changing a teacher, a school or a reply means editing that constant.
 
-### Slides 08 and 09 present the source figures
+### Slides 07 and 08 present the source figures
 
 Both slides show the team's own figure at left with reading notes at right, building in three
 steps: heading, figure, notes. The figures are embedded as base64 `data:` URIs, so the deck remains
@@ -472,11 +499,11 @@ cancelled on re-entry, so rapid navigation cannot leave two timelines fighting o
 
 The deck is built to be extended. To add a slide:
 
-1. Add a `<section class="slide" id="s13" data-slide="13">` block inside `#slides`, using
+1. Add a `<section class="slide" id="s11" data-slide="11">` block inside `#slides`, using
    `data-step="n"` on anything that should appear progressively.
 2. Add one entry to the `SLIDES` array in the script:
    ```js
-   { n:13, section:4, nav:'Implementation', steps:()=>4 }
+   { n:11, section:4, nav:'Implementation', steps:()=>4 }
    ```
 3. Add a label for the new section to `SECTIONS`, e.g. `4:'Implementation'`.
 4. Optionally add an entry to `DEFAULT_NOTES` for presenter notes.
@@ -489,7 +516,10 @@ Slide numbering, the progress bar, the overview grid and the section indicator a
 in `fieldPlan`, `hubPlan` and `DEFAULT_NOTES`, they appear in `#sN` selectors and in element ids
 like `s9-figure`, and saved presenter notes are keyed by slide number too. Adding slide 03
 needed all of those shifted together plus a `schemaVersion` migration, or every saved note would
-have silently attached itself to the wrong slide.
+have silently attached itself to the wrong slide. **Removing** slides 07 and 11 later needed the
+same treatment again, plus a rule for what happens to notes written for a slide that no longer
+exists — they are dropped rather than slid onto a neighbour. Both migrations run in order, so a
+save written before either change steps through both.
 
 ---
 

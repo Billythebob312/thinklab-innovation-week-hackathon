@@ -92,28 +92,37 @@ model id, for any save older than schema version 3; all edited content in such a
 
 ---
 
-## Study scope — resolved
+## Study scope — corrected, 17 December 2026
 
-The team confirmed **one prompt only**. The 78 answers are therefore repeated trials of that single
-prompt across the six systems, and the figures' "each question" wording is generic pipeline
-language rather than evidence of several prompts. Slide 05's "Identical prompt" stands unchanged.
+**The team used several different prompts, not one.** This reverses an earlier answer given during
+the build ("one prompt only"), on which the deck's methodology was briefly based. The multi-prompt
+reading of the figures — set out below and previously withdrawn — is therefore reinstated: the
+figures' "what each question demands" and "what the question itself calls for" are describing
+several questions, not generic pipeline language.
 
-The **number of repetitions per system is still open**: the figures state 78 answers in total but
-give no per-system breakdown, so slide 05's *Number of repetitions* remains an editable placeholder
-rather than an assumed 13.
+What follows from the correction, and what does **not**:
+
+- The deck now says *Multiple distinct prompts*, and slide 06 carries one chip per prompt.
+- Only the one preserved prompt is recorded. The others are empty slots, never invented.
+- **How the 78 answers divide is now unknown.** It is no longer 78 = 6 systems × repetitions of a
+  single prompt; it is 78 across systems × prompts × repetitions, and nothing here fixes the
+  breakdown. *Prompts issued* and *Number of repetitions* are both editable placeholders. Do not
+  divide 78 by anything to fill them in.
+- The 50-word constraint comes from the one preserved prompt. Whether every prompt carried it is
+  **not established**; *Requested response length* should be checked before it is presented.
 
 Both figures are now shown on slides 07 and 08, embedded as base64 `data:` URIs so the deck stays
 self-contained. The files here remain the unmodified originals.
 
 ---
 
-## Superseded note — the multi-prompt reading
+## The multi-prompt reading — reinstated
 
-Kept for the record. **The figures appeared to cover more than one prompt.** Figure 1 is centred on
-"what each question demands", and one of its style measures is labelled "what the question itself
-calls for" — wording that reads as several questions. The team has since confirmed a single prompt,
-so this reading is withdrawn; the phrasing reflects an analysis pipeline written to generalise over
-questions and applied here to one.
+**The figures read as covering more than one prompt**, and that reading is now confirmed correct.
+Figure 1 is centred on "what each question demands", and one of its style measures is labelled
+"what the question itself calls for" — wording that reads as several questions, because there were
+several. This note was briefly withdrawn on the strength of a "one prompt only" answer; that answer
+has since been corrected by the team and the withdrawal is cancelled.
 
 ---
 
