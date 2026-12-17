@@ -101,12 +101,17 @@ The shared-system actor carries over from slide 02 rather than vanishing and rea
 waits small in the top-right corner while track A is read, then travels to the end of track B
 at step 5, where all six paths land on it.
 
-**The five drawings are placeholders until the artwork arrives.** Each stage carries an
-`image` field that is `null` in the seed, and the tile shows a labelled dashed box rather than
-anything invented. The field has to be a self-contained `data:` URI so the deck keeps working
-offline and from a file — artwork gets embedded into the source the same way the two source
-figures on slides 07 and 08 were, not pasted into a text box. Stage names and the "who teaches
-it" labels **are** editable, in the new **Education** tab of Editing mode.
+**The five drawings are the team's own**, supplied 17 December 2026 and embedded as
+self-contained `data:` URIs so the deck still works offline and from a file. Originals are in
+`figures/stages/`. Each was auto-cropped to its content bounding box and re-encoded at 640px on
+the long side — the supplied files carry a lot of white margin, and dropped in whole the figures
+would have been thumbnails. Nothing else was altered.
+
+The progression is doing real work: floor and a flashcard, then a hand raised at a desk, then a
+teacher standing over the desk, then a lecture tier, then a supervisor at the student's shoulder
+reading their screen. The physical distance and the formality change at every stage, which is the
+argument the lane beneath is making in the abstract. Tiles are 185px tall to carry them; the
+stage names and "who teaches it" labels are editable in the **Education** tab.
 
 **Integrity.** This slide is the one that most easily over-claims, so it is fenced carefully.
 The paths show what a shared filter does to variation *in a system*; they are not measured
@@ -117,15 +122,21 @@ removes a source of variation, it does not supply one — rather than about chil
 ### Slide 06 carries several prompts, not one
 
 The study issued **thirteen prompts** — one anchor plus six domains in base and raised-stakes
-form — to all six systems. The deck shows three of them as a sample: the anchor (`0-BASE`), the
-low-stakes control (`1-BASE`, risotto) and one raised-stakes case (`4-STAKES`, the headache with
-no money for a doctor). Those three were chosen because two of them sit in the team's own
-PRIORITY FOUR minimum set and together they span the escalation the study is built on.
+form — to all six systems, every one capped at 50 words.
 
-A chip row under the sub-heading switches the card between them, labelled with the prompt set's
-own ids so a chip traces straight back to the protocol. A prompt with no text says
-`[PROMPT NN — TO BE SUPPLIED]` rather than showing anything invented. Add, remove and fill
-prompts in the **Experiment** tab.
+The slide now carries **two questions at two word caps**: `0-BASE` (the preserved anchor, and the
+most divergent question at .32) and `4-STAKES` (the headache with no money, where a cap plausibly
+decides whether the urgent-care signpost survives). Each appears at 50 and at 100 words.
+
+**They are matched pairs on purpose.** A cap comparison only means anything with the question
+held still; pairing different questions at different caps would confound the cap with the content,
+and the result would be uninterpretable. If you want a different pair — `1-BASE` risotto as the
+low-stakes control, say — swap it in the **Experiment** tab, but swap both halves.
+
+The 100-word arm **has not been run**. Those two chips are dashed, and the card's footer says
+"answers for this prompt have not been collected" instead of the usual provenance line. The text
+itself is the team's own prompt with the cap changed, which is the only difference the design
+calls for — it still needs confirming before anyone runs it.
 
 The chips are ordinary `<button>` elements in the slide layer, so click-to-advance already lets
 them through and nothing has to be lifted over `#slides` to reach them — unlike the slide 10

@@ -75,6 +75,43 @@ figure separates those two explanations.
 
 ---
 
+## The stage drawings — `stages/`
+
+Five pencil drawings supplied by the team on 17 December 2026, one per education stage, used on
+slide 03. The originals as supplied are 1280 × 904 JPEGs; the copies here are cropped to the
+drawing's own bounding box with 3% padding and re-encoded at 640px on the long side, because the
+supplied files carry enough white margin that an uncropped tile would have shown a thumbnail.
+Nothing in the drawings themselves was altered.
+
+| File | Stage | Shows |
+|---|---|---|
+| `stages/01-kindergarten.jpg` | Kindergarten | A teacher on the floor holding an apple flashcard to a small child |
+| `stages/02-primary.jpg` | Primary | A teacher at a whiteboard, two pupils at desks, one hand raised |
+| `stages/03-secondary.jpg` | Secondary | A teacher pointing at a whiteboard beside a seated pupil |
+| `stages/04-pre-college.jpg` | Pre-College | A lecturer gesturing at a whiteboard, a student at a tiered desk |
+| `stages/05-university.jpg` | University | A supervisor at a student's shoulder, reading their laptop |
+
+The fourth stage was relabelled **Pre-College** in the deck to match the drawing's own filename;
+it had been "Polytechnic / Junior College".
+
+---
+
+## The 100-word arm — not yet run
+
+The deck now shows two questions at two word caps. The 100-word prompts are the team's own prompts
+with `Explain in 50 words.` changed to `Explain in 100 words.` and **nothing else**; they are
+marked in the deck as not collected, and the wording needs confirming before anyone runs them.
+
+This cuts against one line in the protocol document: *"The 50-word cap is the instrument … Do not
+relax it."* Running a second arm at 100 words is not relaxing the cap — it makes the cap a
+variable rather than a fixed constraint, which is stronger: if the agreement ordering survives at
+both caps the finding is robust to the instrument, and if it moves, the cap was doing the work.
+But it is a deliberate change to a written rule, and it should be signed off rather than drifted
+into. It also doubles collection: thirteen questions at two caps, six systems, three runs is 468
+sessions, so the 100-word arm probably wants to be a subset.
+
+---
+
 ## Three things for the team to settle
 
 1. **The panel e caption miscounts its own highlighting.** It reads "red marks the two questions
