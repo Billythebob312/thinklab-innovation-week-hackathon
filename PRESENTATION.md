@@ -662,7 +662,11 @@ PowerPoint Morph / Keynote Magic Move behaviour:
   four teachers on 10**. The field is now drawn on **four slides only — 01, 02, 04 and 10** —
   the ones where the dots are the argument. Everywhere else its alpha target is 0, which fades
   it out rather than stopping it, so the layouts and modes are all still there and a slide can
-  be switched back on by restoring its alpha in `fieldPlan`.
+  be switched back on by restoring its alpha in `fieldPlan`. Slide 01 additionally sets
+  `thin: .15` and so draws 15% fewer dots than the others — it is the slide that holds longest,
+  and the full field was too busy under the title. Thinning works off each particle's place in
+  one shuffle rather than a per-particle random threshold, so the share is **exact** rather than
+  approximate, and the dots held back are still scattered evenly across the field.
 - **Six "actor" elements** — one per AI system. They are, in turn: the endpoints of the six
   pathways on slide 04, the hexagonal ring of systems on 05, the response panels on 06, the matrix
   column headers on 07, and the chart's colour key on 08.

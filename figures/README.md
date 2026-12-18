@@ -8,8 +8,8 @@ recomputed — these are the files exactly as issued.
 
 | File | Shows | Size | Slide |
 |---|---|---|---|
-| `style-vectors.webp` | Each AI as one arrow from the question at the centre | 1568 × 992 | 07, left |
-| `pairwise-agreement-matrix.webp` | How alike each pair of AIs is, overall | 1364 × 1248 | 07, right |
+| `style-vectors.webp` | Each AI as one arrow from the question at the centre | 1568 × 992 | 06, left |
+| `pairwise-agreement-matrix-v2.webp` | How alike each pair of AIs is, overall | 1278 × 1184 | 06, right |
 
 ### Stored, not shown
 
@@ -17,6 +17,7 @@ recomputed — these are the files exactly as issued.
 |---|---|---|---|
 | `coverage-by-topic-and-question.webp` | **a** How much of each topic an AI covers · **b** One ring per AI, one wedge per question | 2000 × 1457 | Replaced on slide 07 by `style-vectors.webp` at the team's request, 18 December 2026. |
 | `pairwise-agreement.webp` | **d** How alike two AIs are overall · **e** Which questions split them | 2000 × 1087 | Replaced on slide 07 by `pairwise-agreement-matrix.webp`, 18 December 2026. **Panel e went with it**, so the per-question ordering — dementia .91, low mood .89, technical anchor .32 — is no longer on any slide. It is held in slide 07s presenter notes. |
+| `pairwise-agreement-matrix.webp` | The same matrix, labelled `Grok 4.7` and `Claude Opus 5` | 1364 × 1248 | Superseded on 18 December 2026 by `-v2`, which carries the short names the deck now uses throughout. The scores are identical in both. |
 | `style-signature.webp` | **c** Every answer against every other, 78 × 78 · **d** Each AI's writing signature | 2000 × 1292 | Measures style, not content. Its finding — that answers cluster by author — says the systems stay **distinguishable**, which cuts against the deck's thesis rather than supporting it, and is the easiest panel in the set to misread as convergence. Kept for the written paper, where it can be given the space to be explained properly. |
 | `figure-1-style-vectors.webp` | **a** Each AI's pattern as one arrow · **b** Angle between arrows | 2000 × 1138 | Superseded by `style-vectors.webp`, which is the same analysis redrawn with the current model names and without panel b. |
 | `figure-2-answer-graph.webp` | **c** The 78 answers as a graph · **d** Who is in each group | 2000 × 1228 | Superseded by `pairwise-agreement.webp`. |
@@ -40,10 +41,19 @@ that keeps `style-signature.webp` off the slides. Slide 07's caveat says so in t
 two figures on that slide measure different things and a reader who conflates them will think the
 left one refutes the right one.
 
-### `pairwise-agreement-matrix.webp` — slide 07, right
+### `pairwise-agreement-matrix-v2.webp` — slide 06, right
 
 The lower triangle only: every pair of systems scored 0 to 1 for how alike their answers are.
 Every pair sits between **.60** (Gemini and ChatGPT) and **.84** (Copilot and ChatGPT).
+
+Supplied 18 December 2026 to replace the first version, which labelled the systems `Grok 4.7`
+and `Claude Opus 5`. **The scores are unchanged** — only the labels differ, and they now match
+the short names used everywhere else in the deck. Both files are kept.
+
+**The left figure has not been reissued and still carries the long names.** `style-vectors.webp`
+labels its arrows `Grok 4.7` and `Claude Opus 5`, so the two figures side by side on slide 06
+name the same six systems two different ways. Nothing is wrong in either, but it is visible from
+the floor, and the fix is a reissued left figure rather than anything in the deck.
 
 The per-question ordering below came from panel e of the figure this replaced. It is no longer
 shown anywhere, and the deck makes no claim that rests on it; it survives in the presenter notes
