@@ -1304,23 +1304,91 @@ body.proto-live #morph{ z-index:5; }
 .bp p{ margin:0; font-size:17px; line-height:1.55; color:var(--ink-2); }
 #s11 .takeaway{ left:150px; top:760px; width:1620px; }
 
-/* The roadmap. Every figure is an estimate and the slide says so above the
-   table, not in a footnote nobody reads. */
-#s12 .rmnote{ left:150px; top:256px; width:1300px; font-size:18px;
-  line-height:1.5; color:var(--ink-3); }
-.rm{ left:150px; top:338px; width:1620px; border-collapse:collapse; }
-.rm th, .rm td{ text-align:left; padding:15px 18px;
-  border-bottom:1px solid rgba(var(--ink-2-rgb),.16); }
-.rm th{ font-family:var(--mono); font-size:15px; letter-spacing:.15em;
-  text-transform:uppercase; color:var(--ink-3); font-weight:400;
-  border-bottom-color:rgba(var(--ink-2-rgb),.3); }
-.rm td.ph{ font-family:var(--mono); font-size:21px; color:var(--cyan); width:112px; }
-.rm td.ms{ font-size:27px; color:var(--ink); }
-.rm td.wk{ font-family:var(--mono); font-size:22px; color:var(--ink-2); width:330px; }
-.rm td.ct{ font-family:var(--mono); font-size:22px; color:var(--ink-2); width:350px; }
-.rm tr.tot td{ border-bottom:none; border-top:2px solid rgba(var(--ink-rgb),.5);
-  padding-top:17px; color:var(--ink); font-weight:600; }
-.rm tr.tot td.ph{ color:var(--ink); }
+/* Slide 12. Each milestone has a column beneath its point on one arrow.
+   The last point is a separate, post-pilot proposal outside the pilot totals. */
+#s12 .slide-title.one{ top:164px; width:830px; font-size:72px; }
+#s12 .rmnote{
+  left:150px; top:273px; width:1620px; color:var(--ink-2);
+  font-size:20px; line-height:1.5;
+}
+#s12 .rm-summary{ right:150px; top:157px; text-align:right; }
+#s12 .rm-summary .rm-label{
+  font:16px/22px var(--mono); color:var(--ink-2);
+  letter-spacing:.16em; text-transform:uppercase;
+}
+#s12 .rm-total{
+  display:flex; align-items:center; gap:24px; margin-top:10px;
+  font:500 30px/38px var(--mono); color:var(--ink);
+}
+#s12 .rm-total span+span{
+  border-left:1px solid rgba(var(--ink-2-rgb),.45); padding-left:24px;
+}
+#s12 .rm-timeline{
+  left:150px; top:382px; width:1620px; margin:0; padding:0;
+  list-style:none; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr);
+  text-align:center; isolation:isolate; font-variant-numeric:tabular-nums;
+}
+/* A single right-facing arrow stays centred behind the phase markers. */
+#s12 .rm-timeline::before, #s12 .rm-timeline::after{
+  content:""; position:absolute; pointer-events:none; z-index:-1;
+}
+#s12 .rm-timeline::before{
+  top:26px; left:0; right:30px; height:6px; border-radius:3px 0 0 3px;
+  background:linear-gradient(90deg,var(--cyan) 0%,var(--cyan) 79%,var(--cambridge) 92%);
+}
+#s12 .rm-timeline::after{
+  right:0; top:10px; border-top:19px solid transparent; border-bottom:19px solid transparent;
+  border-left:36px solid var(--cambridge);
+}
+#s12 .rm-point{
+  padding:0 8px; display:grid; justify-items:center; min-width:0;
+  grid-template-rows:58px minmax(144px,auto) 42px auto;
+  align-content:start;
+}
+#s12 .rm-pin{
+  width:58px; height:58px; display:grid; place-items:center; border-radius:50%;
+  background:var(--bg); border:3px solid var(--cyan); color:var(--cyan);
+  font:500 22px/1 var(--mono);
+}
+#s12 .rm-name{
+  margin:28px 0 15px; max-width:100%; font:500 25px/1.3 var(--sans);
+  letter-spacing:-.018em; text-wrap:balance; overflow-wrap:anywhere;
+}
+#s12 .rm-duration{ font:400 23px/32px var(--sans); color:var(--ink-2); }
+#s12 .rm-price{ font:500 22px/32px var(--mono); color:var(--cyan); }
+#s12 .rm-after .rm-pin{
+  background:var(--cambridge); color:var(--bg); border-color:var(--cambridge);
+  box-shadow:0 0 0 8px rgba(var(--cambridge-rgb),.10);
+}
+#s12 .rm-after .rm-name{ color:var(--cambridge); font-weight:600; }
+#s12 .rm-after .rm-price{ color:var(--cambridge); }
+#s12 .rm-focus{
+  left:150px; top:792px; max-width:1620px; padding:6px 0 6px 29px;
+  font:italic 35px/1.4 var(--serif); color:var(--ink);
+  border-left:4px solid var(--cambridge); margin:0;
+}
+
+/* Slides 13–14 · Pricing & closing Q&A. Editorial reading-slide treatment. */
+#s13 > .kicker, #s14 > .kicker{ left:150px; top:118px; }
+#s13 .slide-title{ left:150px; top:164px; width:1620px; font-size:72px; }
+#s13 .pricing-note{ left:150px; top:285px; width:1620px; font-size:20px; line-height:1.5; color:var(--ink-2); }
+#s13 .pricing{ left:150px; top:364px; width:1620px; border-collapse:collapse; table-layout:fixed; }
+#s13 .pricing th{ padding:17px 22px; text-align:left; border-bottom:2px solid rgba(var(--ink-rgb),.35);
+  font-family:var(--mono); font-size:17px; font-weight:400; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-2); }
+#s13 .pricing td{ padding:23px 22px; text-align:left; border-bottom:1px solid rgba(var(--ink-2-rgb),.19);
+  font-size:26px; line-height:1.25; color:var(--ink); }
+#s13 .pricing th:nth-child(1){ width:43%; }
+#s13 .pricing th:nth-child(2){ width:23%; }
+#s13 .pricing th:nth-child(3){ width:34%; }
+#s13 .pricing td:nth-child(2){ font-family:var(--mono); color:var(--cyan); font-size:29px; font-weight:500; white-space:nowrap; }
+#s13 .pricing td:nth-child(3){ color:var(--ink-2); font-size:24px; }
+#s13 .pricing tbody tr:last-child td{ border-bottom:0; }
+#s14 .qacentre{ position:absolute; left:150px; top:320px; width:1620px; text-align:center; }
+#s14 .qa-rule{ display:block; width:110px; height:3px; margin:0 auto 46px; background:var(--cambridge); }
+#s14 .qa-title{ font-size:172px; font-weight:200; letter-spacing:-.07em; color:var(--ink); line-height:1; }
+#s14 .qa-sub{ margin-top:34px; font-family:var(--serif); font-size:39px; font-style:italic; color:var(--ink-2); }
+#s14 .qa-end{ left:150px; top:875px; width:1620px; text-align:center;
+  font-family:var(--mono); font-size:15px; letter-spacing:.22em; text-transform:uppercase; color:var(--cambridge); }
 
 /* ── 06 · PRESENTATION CHROME ────────────────────────────────────────────── */
 #chrome .section-ind{
@@ -1930,7 +1998,7 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
     ]
   },
   "roadmap": {
-    "note": "Every figure below is an estimate. Nothing here has been quoted, costed with a supplier, or committed to.",
+    "note": "The initial pilot covers stages 01–06. All figures are estimates, with no supplier quotes or commitments.",
     "phases": [
       {
         "n": "01",
@@ -1974,7 +2042,44 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
       "milestone": "Initial pilot",
       "weeks": "26–40 weeks",
       "cost": "£22,500–£43,500"
+    },
+    "postPilot": {
+      "n": "07",
+      "milestone": "Circular Ecosystem",
+      "weeks": null,
+      "cost": null,
+      "focus": "After the pilot, MosAic will support both students and academic departments."
     }
+  },
+  "pricing": {
+    "note": "Indicative recommended prices — proposals for discussion, not contracted rates.",
+    "streams": [
+      {
+        "stream": "School Onboarding & AI Customisation",
+        "price": "£18,000",
+        "model": "One-off fee"
+      },
+      {
+        "stream": "Annual Platform Licence",
+        "price": "£6,000",
+        "model": "Per school / year"
+      },
+      {
+        "stream": "Student Subscription",
+        "price": "£36",
+        "model": "Per student / year"
+      },
+      {
+        "stream": "Teacher Training",
+        "price": "£1,500",
+        "model": "Per training session"
+      },
+      {
+        "stream": "Advanced AI Customisation",
+        "price": "£3,000–£8,000",
+        "model": "Based on specific requirements"
+      }
+    ]
   }
 }
 </script>
@@ -2338,16 +2443,41 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
 
       <!-- ── 12 · Product roadmap ───────────────────────────────────────── -->
       <section class="slide" id="s12" data-slide="12">
-        <div class="kicker" data-step="1">Product roadmap</div>
-        <h2 class="slide-title one" data-step="1" style="--i:1">A <em>pilot</em>, not a launch</h2>
+        <div class="kicker" data-step="1">Section 04 · Business case</div>
+        <h2 class="slide-title one" data-step="1" style="--i:1">Product <em>roadmap</em></h2>
+        <div class="rm-summary" data-step="1" style="--i:1">
+          <div class="rm-label"><span data-bind="roadmap.total.milestone"></span> estimate</div>
+          <div class="rm-total">
+            <span data-bind="roadmap.total.weeks"></span>
+            <span data-bind="roadmap.total.cost"></span>
+          </div>
+        </div>
         <div class="rmnote" data-step="1" style="--i:2" data-bind="roadmap.note"></div>
+        <ol id="rm-body" class="rm-timeline" data-step="1" style="--i:3"
+            aria-label="Milestones, estimated durations in weeks and costs in pounds"></ol>
+        <p class="rm-focus" data-step="2" data-bind="roadmap.postPilot.focus"></p>
+      </section>
 
-        <table class="rm" data-step="2">
-          <thead><tr><th class="ph">Phase</th><th class="ms">Milestone</th>
-            <th class="wk">Estimated duration</th><th class="ct">Estimated cost</th></tr></thead>
-          <tbody id="rm-body"></tbody>
+      <!-- ── 13 · Revenue model & recommended pricing ─────────────────────── -->
+      <section class="slide" id="s13" data-slide="13">
+        <div class="kicker" data-step="1">Section 04 · Business case</div>
+        <h2 class="slide-title" data-step="1" style="--i:1">Recommended <em>pricing</em></h2>
+        <div class="pricing-note" data-step="1" style="--i:2" data-bind="pricing.note"></div>
+        <table class="pricing" data-step="2" aria-label="Recommended revenue streams and pricing">
+          <thead><tr><th>Revenue Stream</th><th>Recommended Price</th><th>Charging Model</th></tr></thead>
+          <tbody id="pricing-body"></tbody>
         </table>
+      </section>
 
+      <!-- ── 14 · Q&A ──────────────────────────────────────────────────────── -->
+      <section class="slide" id="s14" data-slide="14">
+        <div class="kicker" data-step="1">The Silent Convergence · MosAic</div>
+        <div class="qacentre" data-step="1">
+          <span class="qa-rule" aria-hidden="true"></span>
+          <h2 class="qa-title">Q&amp;A</h2>
+          <p class="qa-sub">Questions &amp; discussion</p>
+        </div>
+        <div class="qa-end" data-step="1">Thank you</div>
       </section>
 
     </div>
@@ -2356,7 +2486,7 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
     <div id="chrome">
       <div class="section-ind"><span class="sn" id="sec-no">01</span> <span id="sec-name">Introduction</span></div>
       <div class="steps" id="step-dots"></div>
-      <div class="slide-no"><b id="cur-no">01</b> / <span id="tot-no">11</span></div>
+      <div class="slide-no"><b id="cur-no">01</b> / <span id="tot-no">14</span></div>
       <div id="progress"></div>
     </div>
   </div>
@@ -2479,6 +2609,11 @@ function mergeData(base, patch){
        seed is an empty map, used to take every other edit down with it. */
     const out = (base === null || base === undefined) ? {} : clone(base);
     for(const k of Object.keys(patch)) out[k] = mergeData(k in out ? out[k] : null, patch[k]);
+    // Only replace the unedited estimate notice from the old table layout.
+    if(base && base.postPilot && !patch.postPilot &&
+       patch.note === 'Every figure below is an estimate. Nothing here has been quoted, costed with a supplier, or committed to.'){
+      out.note = base.note;
+    }
     return out;
   }
   return clone(patch);
@@ -3778,7 +3913,9 @@ function applyScene(slide, step){
     10: { mode: st>=4 ? 'restore' : 'ambient', alpha: st>=4 ? 1 : 0, link:0,
           hub:{x:REGAIN.cx, y:REGAIN.cy, r:60} },
     11: { mode:'disperse',  alpha:0,    link:0,   hub:{x:960,y:540,r:60} },
-    12: { mode:'ambient',   alpha:0,    link:0,   hub:{x:960,y:540,r:60} }
+    12: { mode:'ambient',   alpha:0,    link:0,   hub:{x:960,y:540,r:60} },
+    13: { mode:'ambient',   alpha:0,    link:0,   hub:{x:960,y:540,r:60} },
+    14: { mode:'ambient',   alpha:0,    link:0,   hub:{x:960,y:540,r:60} }
   }[S];
   if(DATA.visibility.showParticles === false) fieldPlan.alpha = 0;
   field.hub = fieldPlan.hub;
@@ -3813,7 +3950,7 @@ function applyScene(slide, step){
           r:'46px', face:'app', phone:true }
       : { cx:GEO.phone.cx, cy:GEO.phone.cy, w:GEO.phone.boxW, h:GEO.phone.boxH,
           r:'20px', face:'box', box:true },
-    10:null, 11:null, 12:null
+    10:null, 11:null, 12:null, 13:null, 14:null
   }[S];
   if(hubPlan){
     hub.classList.add('on');
@@ -3995,7 +4132,9 @@ const SLIDES = [
   { n:9,  section:3, nav:'Proposed product',           steps:()=>5 },
   { n:10, section:3, nav:'Why it works',               steps:()=>5 },
   { n:11, section:4, nav:'Business case',              steps:()=>4 },
-  { n:12, section:4, nav:'Product roadmap',            steps:()=>2 }
+  { n:12, section:4, nav:'Product roadmap',            steps:()=>2 },
+  { n:13, section:4, nav:'Recommended pricing',          steps:()=>2 },
+  { n:14, section:4, nav:'Q&A',                          steps:()=>1 }
 ];
 const SECTIONS = { 1:'Introduction', 2:'Findings and Literature', 3:'Proposed Product',
                    4:'Business Case' };
@@ -4039,6 +4178,7 @@ function renderAll(){
   renderLiterature();
   renderLimitations();
   renderProduct();
+  renderPricing();
   renderLiterature2();
   renderOverview();
   paintCells();
@@ -4165,14 +4305,28 @@ function renderProduct(){
     `<article class="bp"><h4>${esc(it.h || '')}</h4><p>${esc(it.b || '')}</p></article>`).join('');
   const rb = $('#rm-body');
   if(rb){
-    /* Nothing here is computed. The totals are the team's estimate, written
-       down as given, and the slide says so rather than implying arithmetic. */
-    const row = (p,cls) => `<tr${cls ? ' class="'+cls+'"' : ''}>` +
-      `<td class="ph">${esc(p.n || '')}</td><td class="ms">${esc(p.milestone || '')}</td>` +
-      `<td class="wk">${esc(p.weeks || '')}</td><td class="ct">${esc(p.cost || '')}</td></tr>`;
-    rb.innerHTML = (r.phases || []).map(p => row(p,'')).join('') +
-      (r.total ? row(r.total,'tot') : '');
+    // Store the post-pilot point separately. An older six-phase save or JSON
+    // import replaces the phases array, but keeps the new postPilot defaults.
+    const point = (p,after) => {
+      const duration = filled(p.weeks) ? p.weeks : 'Timing TBC';
+      const cost = filled(p.cost) ? p.cost : 'Cost TBC';
+      return `<li class="rm-point${after ? ' rm-after' : ''}">
+        <span class="rm-pin" aria-hidden="true">${esc(p.n || '')}</span>
+        <h3 class="rm-name">${esc(p.milestone || '')}</h3>
+        <span class="rm-duration">${esc(duration)}</span>
+        <span class="rm-price">${esc(cost)}</span>
+      </li>`;
+    };
+    rb.innerHTML = (r.phases || []).map(p => point(p,false)).join('') +
+      (r.postPilot ? point(r.postPilot,true) : '');
   }
+}
+
+function renderPricing(){
+  const body = $('#pricing-body');
+  if(!body) return;
+  body.innerHTML = (DATA.pricing && DATA.pricing.streams || []).map(p =>
+    `<tr><td>${esc(p.stream || '')}</td><td>${esc(p.price || '')}</td><td>${esc(p.model || '')}</td></tr>`).join('');
 }
 
 function renderMethodology(){
@@ -4514,13 +4668,24 @@ const DEFAULT_NOTES = {
       next:'Close on what it would take to find out — the pilot.' },
 
   12:{ duration:'50–65 seconds',
-      points:['Open by saying the figures are estimates. All of them. Nothing has been quoted or costed with a supplier, and the slide says so above the table rather than in a footnote.',
-              'The title is doing the scoping now — a pilot, not a launch — and nothing under the table repeats it. Say it out loud: one or two partner schools, a testbed rather than a deployment, which is why these figures are smaller than the ones in the white paper draft.',
-              'Walk the six phases quickly. The weight is in phase 01 — the software — and in phase 03, where a teacher’s own materials become their assistant. Phases 04 and 05 are where the educators and the students tell us it does not work.',
-              'The total is 26–40 weeks and £22,500–£43,500, scaled down from the team’s own full-launch estimate of 32–50 weeks and £35,000–£70,000.',
-              'If asked how the figures were reached: say honestly that they are the team’s estimate, not a costing. The number that matters is the shape — most of the money is building the thing, and most of the time is finding out whether teachers will actually feed it.'],
-      visual:'One table, nothing else, on a still background. The estimate warning sits above it rather than under it, and the total is set off by a rule so the eye lands there last.',
-      next:'Thank the room and take questions.' }
+      points:['We plan to test MosAic in one or two partner schools. These are team estimates. We have no supplier quotes or commitments.',
+              'Software development accounts for the largest share of the pilot budget. Teachers then contribute materials and check the customised assistant before students test it.',
+              'The first six stages take an estimated 26–40 weeks and cost £22,500–£43,500, including the pilot launch.',
+              'The seventh milestone is the Circular Ecosystem. We want MosAic to meet the needs of both students and academic departments. The pilot estimate excludes this stage.'],
+      visual:'Follow the arrow to the pilot launch at point 06. Advance once to explain who the green seventh milestone will serve.',
+      next:'The next slide sets out our proposed prices.' },
+
+  13:{ duration:'40–55 seconds',
+       points:['These prices are proposed commercial assumptions, not signed agreements or validated willingness to pay.',
+               'Read the charging units carefully: school onboarding is one-off, the annual platform licence is per school per year, student subscription is per student per year, training is per session, and advanced customisation depends on requirements.',
+               'Explain how a school-funded deployment would handle the per-student subscription before presenting a final commercial model.'],
+       visual:'Five recommended revenue streams in a three-column table, consistent with the deck’s white editorial style.',
+       next:'End with questions and discussion.' },
+  14:{ duration:'Open discussion',
+       points:['Thank the audience and invite questions about the research, the MosAic prototype, the pilot roadmap, or the proposed pricing.',
+               'Distinguish research findings, the illustrative product prototype, and unvalidated commercial assumptions.'],
+       visual:'A minimal Q&A slide with a Cambridge-green rule and a thank-you line.',
+       next:'End of presentation.' }
 };
 
 function noteFor(n){
@@ -4789,22 +4954,31 @@ function buildEditor(){
         ${field_('Heading','business.points.'+i+'.h')}
         ${field_('Body','business.points.'+i+'.b',{area:1,rows:3})}</div>`;
     });
-    h += `<div class="fgroup"><div class="hint"><b>Every roadmap figure is an estimate.</b>
-      Nothing has been quoted or costed with a supplier. The total is written down as the team
-      gave it and is not computed from the rows, so if you change a row, change the total too
-      &mdash; the deck will not do it for you, and silently correct arithmetic would be a worse
-      lie than an open estimate.</div></div>`;
-    h += field_('Estimate warning','roadmap.note',{area:1,rows:2});
+    h += field_('Pricing caveat (slide 13)','pricing.note',{area:1,rows:2});
+    (DATA.pricing && DATA.pricing.streams || []).forEach((p,i) => {
+      h += `<div class="ed-card"><div class="ch"><span class="cn">Revenue stream ${i+1}</span></div>
+        ${field_('Revenue stream','pricing.streams.'+i+'.stream')}
+        ${field_('Recommended price','pricing.streams.'+i+'.price')}
+        ${field_('Charging model','pricing.streams.'+i+'.model')}</div>`;
+    });
+    h += `<div class="fgroup"><label>Product roadmap (slide 12)</label>
+      <div class="hint">The pilot estimate covers stages 01–06. If you edit a duration or cost, update the pilot total separately.</div></div>`;
+    h += field_('Estimate note','roadmap.note',{area:1,rows:2});
     (DATA.roadmap && DATA.roadmap.phases || []).forEach((p,i) => {
       h += `<div class="ed-card"><div class="ch"><span class="cn">Phase ${esc(p.n||i+1)}</span></div>
         ${field_('Milestone','roadmap.phases.'+i+'.milestone')}
         <div class="fgrid2">${field_('Estimated duration','roadmap.phases.'+i+'.weeks')}
         ${field_('Estimated cost','roadmap.phases.'+i+'.cost')}</div></div>`;
     });
-    h += `<div class="ed-card"><div class="ch"><span class="cn">Total row</span></div>
+    h += `<div class="ed-card"><div class="ch"><span class="cn">Initial pilot total</span></div>
       ${field_('Label','roadmap.total.milestone')}
       <div class="fgrid2">${field_('Estimated duration','roadmap.total.weeks')}
       ${field_('Estimated cost','roadmap.total.cost')}</div></div>`;
+    h += `<div class="ed-card"><div class="ch"><span class="cn">Phase 07 (after the pilot)</span></div>
+      ${field_('Milestone','roadmap.postPilot.milestone')}
+      <div class="fgrid2">${field_('Estimated duration','roadmap.postPilot.weeks',{ph:'Timing TBC'})}
+      ${field_('Estimated cost','roadmap.postPilot.cost',{ph:'Cost TBC'})}</div>
+      ${field_('Who it serves','roadmap.postPilot.focus',{area:1,rows:3})}</div>`;
   }
 
   if(edTab === 'experiment'){
