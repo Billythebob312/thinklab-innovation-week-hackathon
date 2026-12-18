@@ -6,8 +6,8 @@ An interactive research presentation developed for the University of Cambridge
 **ThinkLab Innovation Week & Hackathon 2026**, Jesus College, Cambridge, 14–18 December 2026.
 
 Project type: research-based white paper
-Three sections, nine slides: **01 — Introduction**, **02 — Findings and Literature**,
-**03 — Proposed Product**.
+Four sections, twelve slides: **01 — Introduction**, **02 — Findings and Literature**,
+**03 — Proposed Product**, **04 — Business Case**.
 
 ---
 
@@ -67,6 +67,46 @@ homogenisation, or any reduction in human creativity, as an established conseque
 | 07 | The white paper draft — four problems, six responses | 03 Proposed Product | 4 |
 | 08 | What already exists — and why it has not worked | 03 | 4 |
 | 09 | The proposed product — a live interface prototype | 03 | 5 |
+| 10 | Why it works — the quote, and slide 02 reversed | 03 | 5 |
+| 11 | Business case — who pays and who uses it | 04 Business Case | 4 |
+| 12 | Product roadmap — a costed pilot | 04 | 3 |
+
+### The product sections, 18 December 2026
+
+Three slides were added after the prototype, and a fourth section with them.
+
+**10 · Why it works.** The only slide in the deck that argues from someone else's
+words: Dr Alex Carter's line from a speaker session at this event, set larger than any
+other type in the deck because it is the only sentence that is not ours. One sentence of
+our own sits under it, under a heading naming it as our extrapolation — **that heading is
+the only thing marking the inference as ours, and the editor warns against removing it**.
+The three mechanics that were originally listed here (it lives in the LMS, it is free to
+the student, it carries all three solutions) came off the slide and went into the
+presenter notes. The SIT anecdote stays, set quiet, labelled anecdotal above and
+qualified below.
+
+**11 · Business case.** Field, customer and end user as three cards — the point being
+that the customer and the end user are different people. Then why each party moves, the
+takeaway, and a caveat naming what is not modelled: licence terms, per-seat pricing and
+the procurement route.
+
+**12 · Product roadmap.** One table, with the estimate warning above it rather than in a
+footnote. Scoped as a pilot in one or two schools and **scaled down from the team's own
+full-launch estimate**, which the slide states so the two numbers are never confused.
+The total is written down as given and is **not computed from the rows** — silently
+correct arithmetic would imply a precision these figures do not have. The editor says so
+where the rows are edited.
+
+**The product became section 04's neighbour, not its own.** Slides 07–10 are section 03;
+the business case and the roadmap are section 04.
+
+### The app is MosAic
+
+Renamed from Mosaic, and given a mark: a ring around an A built from a pencil and a
+paintbrush — the two implements a teacher works with. It is one path in one ink, drawn
+inline as SVG and coloured by `currentColor`, so it takes the colour of whatever carries
+it and stays legible down to about 20px, which is the size it appears at on the app's
+sign-in screen.
 
 ### Two rounds of cutting, 18 December 2026
 
@@ -81,13 +121,13 @@ get from evidence to proposal. Those two slides are the run-up to the product ra
 subject of their own, so they joined it: section 03 is now the white paper draft, the existing
 solutions, and the prototype. The indicator and slide 09's own kicker finally agree.
 
-**The population figure moved onto slide 02.** It used to sit on the research-question slide and
-overlapped the thought experiment's own argument. On slide 02 it is the argument: twelve people
-in twelve colours on the left, the shared system in the middle, the same twelve in grey on the
-right. The six named systems sit on a ring *inside* the shared circle, each a glowing dot with a
-line running to the centre, which is the same hub-and-spokes motif the prompt card uses on
-slide 05. All six are persistent actors: they first appear here and travel on to the ring around
-the prompt card.
+**The population figure moved onto slide 02**, and then became the particle field itself.
+It first arrived as two drawn crowds either side of the shared circle; those were cut once
+the dots took the job, because two figures were making the same statement in the same band
+and the louder one was winning. The six named systems sit on a ring *inside* the shared
+circle, each a glowing dot with a line running to the centre — the same hub-and-spokes
+motif the prompt card uses on slide 05. All six are persistent actors: they first appear
+here and travel on to the ring around the prompt card.
 
 **Earlier the same day, three slides became one.**
 
@@ -227,7 +267,7 @@ document that has deliberately been left alone.
 ### Slide 09 is a working prototype, not a picture of one
 
 Slide 09 is the only slide that proposes rather than reports, and it says so on its face.
-It shows **Mosaic**, a prototype in which each teacher's class carries an assistant built
+It shows **MosAic**, a prototype in which each teacher's class carries an assistant built
 from that teacher's own materials, as a counter-proposal to one shared assistant answering
 every pupil the same way.
 
@@ -248,7 +288,7 @@ out-specify `[data-step].revealed`, which it does by being declared later in the
 equal weight — if the slide 09 rules are ever moved above the progressive-disclosure block,
 the question will stop fading.
 
-**The phone is live and driven by clicking it, not by the build steps.** Tapping the Mosaic
+**The phone is live and driven by clicking it, not by the build steps.** Tapping the MosAic
 icon plays an opening animation that grows from the icon's own rectangle to fill the screen,
 then the app runs: choose an institution (the search filters), sign in, pick one of four
 classes, read how that teacher's assistant is built, and ask one of its questions. Back
@@ -346,7 +386,7 @@ It is deliberately **per teacher, not one platform-wide certificate**, and that 
 load-bearing. A single central course delivered to every pupil at every school would be exactly
 the one shared filter this paper argues against; the deck would be proposing the disease as the
 cure, and it is the first thing a sharp question would find. Access being opened by the same
-person whose materials built the assistant is consistent with the rest of Mosaic.
+person whose materials built the assistant is consistent with the rest of MosAic.
 
 The gate is per class per school, so the locks on the other three classes stay shut after one is
 opened — which is the point, and worth showing rather than explaining. Dismissing is remembered
@@ -357,7 +397,7 @@ the device resets it. Under reduced motion the sheet appears without the slide-u
 hardest on the pupils with the least support — the deck's own prompt set codes for
 *"first in my family to apply, no careers adviser"* and *"I can't afford to see a doctor"*. The
 trade-off should be conceded in the room rather than discovered by a reviewer. Whether a gate of
-this kind improves anything is, like the rest of Mosaic, untested.
+this kind improves anything is, like the rest of MosAic, untested.
 
 **Integrity.** The four schools, their sixteen staff and their pupils are invented for the
 prototype. The *teaching approaches* are real and documented — concrete-pictorial-abstract,
@@ -602,9 +642,9 @@ The deck does not cross-fade between pictures of things. A single set of persist
 in the page for its whole duration and is repositioned per slide, which is what produces the
 PowerPoint Morph / Keynote Magic Move behaviour:
 
-- **~380 canvas particles** — free drift → a structured workforce → convergence on a shared system →
-  compression into channels → six clusters → ambient margins → release into independent
-  trajectories on the closing slide.
+- **~1,200 canvas particles** — free drift → a structured workforce → **the stream through the
+  shared system on 02** → compression into channels → six clusters → ambient margins → **the
+  stream back out through four teachers on 10**.
 - **Six "actor" elements** — one per AI system. They are, in turn: the endpoints of the six
   pathways on slide 04, the hexagonal ring of systems on 05, the response panels on 06, the matrix
   column headers on 07, and the chart's colour key on 08.
@@ -625,6 +665,33 @@ cancelled on re-entry, so rapid navigation cannot leave two timelines fighting o
 
 - `prefers-reduced-motion` is honoured automatically, and there is a manual toggle in
   **Theme & display**. In reduced-motion mode every slide renders in its final state instantly.
+#### The two streams are the argument, not decoration
+
+Slides 02 and 10 drive the field with their own per-frame behaviour rather than a target
+layout, and they are mirror images of each other.
+
+On **02** every dot is one of the ten thousand: its own colour, size, speed and wander. Crossing
+the shared circle drains all four at once — the colour mixes toward one grey, the energetic bob
+is replaced by a much slower float, the forward crawl drops to about a quarter, and **size and
+opacity converge on a single shared value** rather than merely fading. What leaves on the right
+is not a faded crowd but an indistinguishable one, which is the sentence the slide is making. A
+dot reaching the right edge is reborn at the left as a genuinely new person.
+
+On **10** the same engine runs backwards: the grey, identical, barely-moving band arrives, fans
+out through four teacher dots, and leaves in four colours with its spread and its movement back.
+`drain` is stored as its inverse there, so one draw path serves both figures.
+
+Two things that are easy to get wrong here:
+
+**The circle is opaque on purpose.** It was briefly made translucent so the crossing could be
+seen from inside; it reads far better solid, with the dots disappearing at its left edge and
+emerging grey on the right.
+
+**Density follows speed.** Dots pile up where they are slow, so slowing the drained half emptied
+the colourful half. The fix was to shorten and widen the drained run and raise the population —
+not to speed anything up. If you slow the grey dots further, expect the colourful side to thin
+out and compensate the same way.
+
 - The particle loop pauses when the tab is hidden, and the particle count drops on machines
   reporting four or fewer cores.
 - Matrix cells carry `aria-label` and tooltip text; DOI links are real anchors.

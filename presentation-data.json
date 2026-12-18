@@ -367,5 +367,83 @@
     "showStats": true,
     "showTrialChart": false,
     "showParticles": true
+  },
+  "why": {
+    "quote": "AI can only perceive the world the Agent [Human] perceives it to be",
+    "quoteBy": "Dr Alex Carter",
+    "quoteWhere": "ThinkLab Innovation Week 2026 · speaker session",
+    "inference": "If what a model can see is bounded by whoever shaped it, then the only question that matters is who does the shaping.",
+    "anecdoteLabel": "Anecdotal · one institution · first-hand",
+    "anecdote": "At the Singapore Institute of Technology, professors already build custom assistants for their own modules — answering in that module's context, in something close to the lecturer's own style.",
+    "anecdoteCaveat": "One person's account. Evidence that the demand is there, not that the approach works."
+  },
+  "business": {
+    "field": "Education",
+    "customer": "Schools, colleges and universities",
+    "endUser": "Students",
+    "points": [
+      {
+        "h": "Why the institution pays",
+        "b": "It gets a teaching tool built on its own staff's materials, and a defensible answer to what its students are already doing with AI unsupervised."
+      },
+      {
+        "h": "Why the student uses it",
+        "b": "It is free, it is inside a platform they already open, and it is the only assistant that answers the way their own teacher does."
+      },
+      {
+        "h": "Why that is the point",
+        "b": "Everything this paper identifies comes back to people taking the shortest path that works. Free at the point of use makes this the shortest path, instead of asking anyone to care more."
+      }
+    ],
+    "caveat": "Licence terms, per-seat pricing and the procurement route are not modelled yet."
+  },
+  "roadmap": {
+    "note": "Every figure below is an estimate. Nothing here has been quoted, costed with a supplier, or committed to.",
+    "scope": "Scoped as a pilot — one or two partner schools, run as a testbed rather than a deployment.",
+    "fullLaunch": "Scaled down from the team's own full-launch estimate of 32–50 weeks and £35,000–£70,000.",
+    "phases": [
+      {
+        "n": "01",
+        "milestone": "Prototype and software development",
+        "weeks": "8–12 weeks",
+        "cost": "£12,000–£22,000"
+      },
+      {
+        "n": "02",
+        "milestone": "Partner school recruitment",
+        "weeks": "3–5 weeks",
+        "cost": "£500–£1,500"
+      },
+      {
+        "n": "03",
+        "milestone": "Teacher data collection and AI customisation",
+        "weeks": "4–6 weeks",
+        "cost": "£4,000–£8,000"
+      },
+      {
+        "n": "04",
+        "milestone": "Educator validation and refinement",
+        "weeks": "3–5 weeks",
+        "cost": "£2,000–£4,000"
+      },
+      {
+        "n": "05",
+        "milestone": "Student testing, feedback and iteration",
+        "weeks": "5–7 weeks",
+        "cost": "£2,500–£5,000"
+      },
+      {
+        "n": "06",
+        "milestone": "Pilot report and the case for scaling",
+        "weeks": "3–5 weeks",
+        "cost": "£1,500–£3,000"
+      }
+    ],
+    "total": {
+      "n": "Total",
+      "milestone": "Initial pilot",
+      "weeks": "26–40 weeks",
+      "cost": "£22,500–£43,500"
+    }
   }
 }

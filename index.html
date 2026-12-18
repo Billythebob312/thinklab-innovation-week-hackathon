@@ -211,6 +211,7 @@ h1,h2,h3{ margin:0; font-weight:300; letter-spacing:-.02em; line-height:1.02; }
 #hub.sm .face-core .label{ font-size:11px; letter-spacing:.16em; line-height:1.7; }
 #hub.sm .face-core .sub{ display:none; }
 #hub .face-prompt{ padding:36px 42px; place-items:center start; text-align:left; }
+
 #hub .face-spokes{ padding:0; }
 #hub .face-spokes svg{ width:100%; height:100%; display:block; }
 #hub .face-spokes line{ stroke:rgba(var(--cyan-rgb),.38); stroke-width:.45; }
@@ -394,20 +395,15 @@ h1,h2,h3{ margin:0; font-weight:300; letter-spacing:-.02em; line-height:1.02; }
   font-family:var(--mono); font-size:16px; line-height:1.6; letter-spacing:.015em;
   color:var(--ink-3); padding-left:16px; border-left:2px solid rgba(var(--lime-rgb),.45);
 }
-/* The population figure. Three columns on one band: the crowd that goes in,
-   the handful of systems they all go through, and the crowd that comes out.
-   760 + 198 + 74 + 460 + 68 + 198 = 1758, inside the right content margin. */
+/* The population figure is the particle stream itself — the drawn crowds
+   that used to stand either side were a second figure saying the same thing
+   in the same band. These three labels name the three stretches the stream
+   runs across: before the shared system, inside it, and after it. */
 #s2 .popcol{ top:244px; font-size:19px; line-height:1.34; color:var(--ink-2); text-align:center; }
-#s2 .popcol.a{ left:760px; width:198px; }
+#s2 .popcol.a{ left:680px; width:352px; }
 #s2 .popcol.b{ left:1032px; width:460px; color:var(--cyan); font-weight:500; }
-#s2 .popcol.c{ left:1560px; width:198px; }
-#s2 .crowd{ top:356px; width:198px; height:368px; }
-#s2 .crowd.start{ left:760px; }
-#s2 .crowd.end{ left:1560px; }
-#s2 .flowarr{ top:528px; width:30px; height:24px; }
-#s2 .flowarr.one{ left:980px; }
-#s2 .flowarr.two{ left:1511px; }
-#s2 .popnote{ left:760px; top:800px; width:998px; text-align:center;
+#s2 .popcol.c{ left:1480px; width:290px; }
+#s2 .popnote{ left:680px; top:800px; width:1090px; text-align:center;
   font-family:var(--serif); font-style:italic; font-size:23px; color:var(--ink); }
 
 /* — Slide 03 · The problem — */
@@ -620,10 +616,9 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
   padding-top:14px; border-top:1px solid var(--paper-rule);
 }
 
-/* — Slide 10 · Interpretation — */
-#s11 .kicker{ left:150px; top:132px; }
-#s11 .slide-title{ left:150px; top:184px; width:1500px; font-size:60px; }
-#s11 .findings{ left:150px; top:352px; width:1620px; display:grid; grid-template-columns:repeat(3,1fr); gap:38px; }
+/* The .finding block below is left from the interpretation slide cut on
+   18 December. Its three #s11 rules were removed: slide 11 is now the
+   business case and they were positioning its chrome by accident. */
 .finding{ border-top:1px solid rgba(var(--ink-2-rgb),.24); padding-top:20px; }
 .finding .fn{ font-family:var(--mono); font-size:12px; letter-spacing:.2em; color:var(--cyan); }
 .finding .ft{ font-size:24px; font-weight:300; color:var(--ink); margin-top:14px; line-height:1.26; letter-spacing:-.01em; }
@@ -661,7 +656,6 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
   letter-spacing:-.01em;
 }
 .finalq .hl{ color:var(--lime); font-style:normal; font-family:var(--sans); font-weight:300; }
-#s11 .continues{ right:150px; top:132px; text-align:right; }
 
 /* ····· 03 · How a mind is filtered ·······································
    Two tracks, same five stages, same intake. In A each stage is a different
@@ -961,12 +955,14 @@ body.proto-live #morph{ z-index:5; }
 .bx-end{ transition:color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out); }
 .bx-start{ transition:color var(--t-fast) var(--ease-out); }
 
-.mk{ display:grid; grid-template-columns:repeat(2,16.9px); gap:3.9px; }
-.mk i{ display:block; width:16.9px; height:16.9px; border-radius:3.9px; }
-.mk i:nth-child(1){ background:var(--cyan); }
-.mk i:nth-child(2){ background:var(--cambridge); }
-.mk i:nth-child(3){ background:var(--lime); }
-.mk i:nth-child(4){ background:#7A3F9E; }
+/* The MosAic mark: a ring around an A built from a pencil and a brush —
+   the two implements a teacher works with, and the A the product is named
+   for. One ink, so it takes the colour of whatever carries it. */
+.mk{ display:block; flex:none; width:37.7px; height:37.7px; color:var(--cyan); }
+.mk .mkv{ display:block; width:100%; height:100%; }
+.bx-brand .mk{ width:35px; height:35px; }
+.ap-icon .sq .mk{ width:47px; height:47px; }
+.ap-brand .mk{ width:21px; height:21px; }
 
 .face-box{
   padding:0 33.8px; display:grid !important;
@@ -1243,6 +1239,92 @@ body.proto-live #morph{ z-index:5; }
 @media (prefers-reduced-motion: reduce){
   .ap-row, .ap-card, .ap-chip, .ap-btn, .ap-peer, .ap-icon .sq{ transition:none; }
 }
+
+/* Slides 10-12. Three reading slides: a quote and what we draw from it, the
+   business model, and the roadmap. No actors and no hub, so everything here
+   is plain absolute layout on the same 150/1770 margins as the rest. */
+#s10 > .kicker, #s11 > .kicker, #s12 > .kicker{ left:150px; top:118px; }
+#s10 .slide-title.one, #s11 .slide-title.one, #s12 .slide-title.one{
+  left:150px; top:158px; width:1620px; font-size:64px; }
+
+/* The quote. Set larger than any other body type on the slide, because it is
+   the only sentence on it that belongs to someone else. */
+#s10 .bigq{ left:150px; top:318px; width:756px; margin:0;
+  padding:0 0 0 26px; border-left:3px solid var(--cyan); }
+#s10 .bigq p{ margin:0; font-family:var(--serif); font-style:italic; font-size:43px;
+  line-height:1.3; color:var(--ink); letter-spacing:-.01em; }
+#s10 .bigq cite{ display:block; margin-top:18px; font-style:normal; }
+#s10 .bigq cite b{ font-size:20px; font-weight:600; color:var(--ink); }
+#s10 .bigq cite span{ display:block; margin-top:3px; font-family:var(--mono);
+  font-size:12.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--ink-3); }
+
+/* Ours, and labelled as ours. */
+#s10 .infer{ left:150px; top:594px; width:756px; }
+#s10 .infer .kicker{ position:static; color:var(--cyan); }
+#s10 .infer p{ margin:16px 0 0; font-size:25px; line-height:1.5; color:var(--ink); }
+
+/* The second figure. Three labels on one band, as on slide 02, and the four
+   teachers the stream passes through between them. */
+#s10 .rgcol{ top:250px; font-size:19px; line-height:1.34; color:var(--ink-2); text-align:center; }
+#s10 .rgcol.a{ left:986px; width:300px; }
+#s10 .rgcol.b{ left:1222px; width:300px; color:var(--cyan); font-weight:500; }
+#s10 .rgcol.c{ left:1470px; width:300px; }
+#s10 .tdiscs{ left:1346px; top:318px; width:52px; display:flex; flex-direction:column;
+  align-items:center; gap:50px; }
+#s10 .tdiscs i{ display:block; width:52px; height:52px; border-radius:50%;
+  background:radial-gradient(60% 58% at 50% 38%, color-mix(in srgb, var(--a) 70%, #fff),
+    var(--a) 78%);
+  box-shadow:0 0 0 9px color-mix(in srgb, var(--a) 12%, transparent),
+             0 10px 22px -9px color-mix(in srgb, var(--a) 70%, transparent); }
+
+/* The anecdote is walled off from the rest of the slide on purpose: it is one
+   person's account and it is labelled twice, above and below. */
+#s10 .anec{ left:150px; top:790px; width:756px; box-sizing:border-box;
+  padding:16px 20px; border-radius:14px; background:var(--surface-2);
+  border:1px solid rgba(var(--ink-2-rgb),.2); border-left:3px solid var(--ink-3); }
+#s10 .anl{ font-family:var(--mono); font-size:11px; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--ink-3); }
+#s10 .anec p{ margin:9px 0 0; font-size:16.5px; line-height:1.5; color:var(--ink-2); }
+#s10 .anc{ margin-top:8px; font-size:13.5px; line-height:1.45; color:var(--ink-3); }
+
+/* Field, customer, end user — who pays and who uses it are different people,
+   which is the whole of the business case. */
+#s11 .roles{ left:150px; top:350px; width:1620px;
+  display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+.role{ padding:24px 26px; border-radius:16px; background:var(--surface-2);
+  border:1px solid rgba(var(--ink-2-rgb),.18); }
+.role .rk{ font-family:var(--mono); font-size:12px; letter-spacing:.17em;
+  text-transform:uppercase; color:var(--cyan); }
+.role .rv{ margin-top:12px; font-size:29px; font-weight:500; line-height:1.2;
+  color:var(--ink); letter-spacing:-.015em; }
+#s11 .bwhy{ left:150px; top:586px; width:1620px;
+  display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+.bp h4{ margin:0 0 9px; font-size:20px; font-weight:600; color:var(--ink);
+  letter-spacing:-.01em; }
+.bp p{ margin:0; font-size:17px; line-height:1.55; color:var(--ink-2); }
+#s11 .takeaway{ left:150px; top:760px; width:1620px; }
+#s11 .bcav{ left:150px; top:890px; width:1620px; font-size:14.5px; color:var(--ink-3); }
+
+/* The roadmap. Every figure is an estimate and the slide says so above the
+   table, not in a footnote nobody reads. */
+#s12 .rmnote{ left:150px; top:256px; width:1300px; font-size:18px;
+  line-height:1.5; color:var(--ink-3); }
+.rm{ left:150px; top:338px; width:1620px; border-collapse:collapse; }
+.rm th, .rm td{ text-align:left; padding:14px 18px;
+  border-bottom:1px solid rgba(var(--ink-2-rgb),.16); }
+.rm th{ font-family:var(--mono); font-size:11.5px; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--ink-3); font-weight:400;
+  border-bottom-color:rgba(var(--ink-2-rgb),.3); }
+.rm td.ph{ font-family:var(--mono); font-size:16px; color:var(--cyan); width:96px; }
+.rm td.ms{ font-size:21px; color:var(--ink); }
+.rm td.wk{ font-family:var(--mono); font-size:17px; color:var(--ink-2); width:290px; }
+.rm td.ct{ font-family:var(--mono); font-size:17px; color:var(--ink-2); width:300px; }
+.rm tr.tot td{ border-bottom:none; border-top:2px solid rgba(var(--ink-rgb),.5);
+  padding-top:17px; color:var(--ink); font-weight:600; }
+.rm tr.tot td.ph{ color:var(--ink); }
+#s12 .rmfoot{ left:150px; top:826px; width:1620px; display:flex; gap:34px;
+  font-size:15.5px; line-height:1.5; color:var(--ink-3); }
+#s12 .rmfoot span:first-child{ color:var(--ink-2); }
 
 /* ── 06 · PRESENTATION CHROME ────────────────────────────────────────────── */
 #chrome .section-ind{
@@ -1822,6 +1904,84 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
     "showStats": true,
     "showTrialChart": false,
     "showParticles": true
+  },
+  "why": {
+    "quote": "AI can only perceive the world the Agent [Human] perceives it to be",
+    "quoteBy": "Dr Alex Carter",
+    "quoteWhere": "ThinkLab Innovation Week 2026 · speaker session",
+    "inference": "If what a model can see is bounded by whoever shaped it, then the only question that matters is who does the shaping.",
+    "anecdoteLabel": "Anecdotal · one institution · first-hand",
+    "anecdote": "At the Singapore Institute of Technology, professors already build custom assistants for their own modules — answering in that module's context, in something close to the lecturer's own style.",
+    "anecdoteCaveat": "One person's account. Evidence that the demand is there, not that the approach works."
+  },
+  "business": {
+    "field": "Education",
+    "customer": "Schools, colleges and universities",
+    "endUser": "Students",
+    "points": [
+      {
+        "h": "Why the institution pays",
+        "b": "It gets a teaching tool built on its own staff's materials, and a defensible answer to what its students are already doing with AI unsupervised."
+      },
+      {
+        "h": "Why the student uses it",
+        "b": "It is free, it is inside a platform they already open, and it is the only assistant that answers the way their own teacher does."
+      },
+      {
+        "h": "Why that is the point",
+        "b": "Everything this paper identifies comes back to people taking the shortest path that works. Free at the point of use makes this the shortest path, instead of asking anyone to care more."
+      }
+    ],
+    "caveat": "Licence terms, per-seat pricing and the procurement route are not modelled yet."
+  },
+  "roadmap": {
+    "note": "Every figure below is an estimate. Nothing here has been quoted, costed with a supplier, or committed to.",
+    "scope": "Scoped as a pilot — one or two partner schools, run as a testbed rather than a deployment.",
+    "fullLaunch": "Scaled down from the team's own full-launch estimate of 32–50 weeks and £35,000–£70,000.",
+    "phases": [
+      {
+        "n": "01",
+        "milestone": "Prototype and software development",
+        "weeks": "8–12 weeks",
+        "cost": "£12,000–£22,000"
+      },
+      {
+        "n": "02",
+        "milestone": "Partner school recruitment",
+        "weeks": "3–5 weeks",
+        "cost": "£500–£1,500"
+      },
+      {
+        "n": "03",
+        "milestone": "Teacher data collection and AI customisation",
+        "weeks": "4–6 weeks",
+        "cost": "£4,000–£8,000"
+      },
+      {
+        "n": "04",
+        "milestone": "Educator validation and refinement",
+        "weeks": "3–5 weeks",
+        "cost": "£2,000–£4,000"
+      },
+      {
+        "n": "05",
+        "milestone": "Student testing, feedback and iteration",
+        "weeks": "5–7 weeks",
+        "cost": "£2,500–£5,000"
+      },
+      {
+        "n": "06",
+        "milestone": "Pilot report and the case for scaling",
+        "weeks": "3–5 weeks",
+        "cost": "£1,500–£3,000"
+      }
+    ],
+    "total": {
+      "n": "Total",
+      "milestone": "Initial pilot",
+      "weeks": "26–40 weeks",
+      "cost": "£22,500–£43,500"
+    }
   }
 }
 </script>
@@ -1864,13 +2024,13 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
              every reply is written to illustrate a teaching method and none is
              produced by a model. The screens are built by the engine. -->
         <div class="face face-box">
-          <span class="bx-brand"><span class="mk"><i></i><i></i><i></i><i></i></span><b>Mosaic</b></span>
+          <span class="bx-brand"><span class="mk"><svg class="mkv" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="29.1" fill="none" stroke="currentColor" stroke-width="4.6"/><rect x="14.6" y="36.4" width="34.8" height="5.3" rx="2.65" fill="currentColor"/><path d="M 29.4 9.39 L 18.82 39.92 L 25.81 42.34 L 36.4 11.81 ZM 18.66 41.52 L 18.2 53 L 24.95 43.7 Z" fill="currentColor"/><path d="M 27.6 11.81 L 37.01 38.95 L 44 36.52 L 34.6 9.39 ZM 36.97 41.57 L 41.56 51.15 Q 47.27 57.24 47.98 48.92 L 45.66 38.56 Z" fill="currentColor"/></svg></span><b>MosAic</b></span>
           <span class="bx-start">Start?</span>
           <span class="bx-end" aria-hidden="true">›</span>
         </div>
         <div class="face face-app">
           <div class="ap-open" id="ap-open" aria-hidden="true">
-            <span class="mk"><i></i><i></i><i></i><i></i></span>
+            <span class="mk"><svg class="mkv" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="29.1" fill="none" stroke="currentColor" stroke-width="4.6"/><rect x="14.6" y="36.4" width="34.8" height="5.3" rx="2.65" fill="currentColor"/><path d="M 29.4 9.39 L 18.82 39.92 L 25.81 42.34 L 36.4 11.81 ZM 18.66 41.52 L 18.2 53 L 24.95 43.7 Z" fill="currentColor"/><path d="M 27.6 11.81 L 37.01 38.95 L 44 36.52 L 34.6 9.39 ZM 36.97 41.57 L 41.56 51.15 Q 47.27 57.24 47.98 48.92 L 45.66 38.56 Z" fill="currentColor"/></svg></span>
           </div>
           <div class="ap-bar"><span>09:41</span><span class="ap-sig"><i></i><i></i><i></i></span></div>
           <div class="ap-island" aria-hidden="true"></div>
@@ -1922,10 +2082,6 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
         <div class="popcol a fade-only" data-step="5">Everyone starts<br>somewhere different</div>
         <div class="popcol b fade-only" data-step="5" style="--i:1">everyone asks<br>the same few</div>
         <div class="popcol c fade-only" data-step="6">everyone arrives<br>somewhere similar</div>
-        <svg class="crowd start" data-step="5" viewBox="0 0 198 368" aria-hidden="true"><g transform="translate(0,0)"><circle cx="30" cy="15" r="13" fill="#F1C9A5"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#B6308F"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#2E3A45"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#2E3A45"/></g><g transform="translate(66,0)"><circle cx="30" cy="15" r="13" fill="#B8805A"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#1C7C8C"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#46525E"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#46525E"/></g><g transform="translate(132,0)"><circle cx="30" cy="15" r="13" fill="#8A5A38"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#7A4B22"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#3A4650"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#3A4650"/></g><g transform="translate(0,92)"><circle cx="30" cy="15" r="13" fill="#F6D9BC"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#2B5BD7"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#5A4536"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#5A4536"/></g><g transform="translate(66,92)"><circle cx="30" cy="15" r="13" fill="#F1C9A5"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#7A3F9E"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#2E3A45"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#2E3A45"/></g><g transform="translate(132,92)"><circle cx="30" cy="15" r="13" fill="#B8805A"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#B01B4B"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#46525E"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#46525E"/></g><g transform="translate(0,184)"><circle cx="30" cy="15" r="13" fill="#8A5A38"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#1F6B3A"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#3A4650"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#3A4650"/></g><g transform="translate(66,184)"><circle cx="30" cy="15" r="13" fill="#F6D9BC"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#3B6FE0"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#5A4536"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#5A4536"/></g><g transform="translate(132,184)"><circle cx="30" cy="15" r="13" fill="#F1C9A5"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#2563B8"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#2E3A45"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#2E3A45"/></g><g transform="translate(0,276)"><circle cx="30" cy="15" r="13" fill="#B8805A"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#C8411E"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#46525E"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#46525E"/></g><g transform="translate(66,276)"><circle cx="30" cy="15" r="13" fill="#8A5A38"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#17776B"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#3A4650"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#3A4650"/></g><g transform="translate(132,276)"><circle cx="30" cy="15" r="13" fill="#F6D9BC"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#B8911A"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#5A4536"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#5A4536"/></g></svg>
-        <svg class="flowarr one" data-step="5" viewBox="0 0 30 24" aria-hidden="true"><path d="M0 7h17V0l13 12-13 12v-7H0z" fill="#9AA4AE"/></svg>
-        <svg class="flowarr two" data-step="6" viewBox="0 0 30 24" aria-hidden="true"><path d="M0 7h17V0l13 12-13 12v-7H0z" fill="#9AA4AE"/></svg>
-        <svg class="crowd end" data-step="6" style="--i:1" viewBox="0 0 198 368" aria-hidden="true"><g transform="translate(0,0)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(66,0)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(132,0)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(0,92)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(66,92)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(132,92)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(0,184)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(66,184)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(132,184)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(0,276)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(66,276)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(132,276)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g></svg>
         <div class="popnote" data-step="6" style="--i:2">People become the channel between the models.</div>
       </section>
 
@@ -2134,6 +2290,78 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
           </article>
         </div>
 
+      </section>
+      <!-- ── 10 · Why it works ────────────────────────────────────────────
+           The only slide that argues from someone else's words. The quote is
+           reproduced as delivered and the inference drawn from it is labelled
+           as ours, because it is a step the speaker did not take. -->
+      <section class="slide" id="s10" data-slide="10">
+        <div class="kicker" data-step="1">Why it works</div>
+        <h2 class="slide-title one" data-step="1" style="--i:1">A model only sees what <em>someone</em> showed it</h2>
+
+        <blockquote class="bigq" data-step="2">
+          <p data-bind="why.quote"></p>
+          <cite><b data-bind="why.quoteBy"></b><span data-bind="why.quoteWhere"></span></cite>
+        </blockquote>
+
+        <div class="infer" data-step="3">
+          <div class="kicker">What we take from it — our extrapolation</div>
+          <p data-bind="why.inference"></p>
+        </div>
+
+        <!-- Slide 02 run backwards. The labels name the three stretches of the
+             stream again; the four discs are the four teachers it passes
+             through, and the dots leave in four colours. -->
+        <div class="rgcol a fade-only" data-step="4">the same grey<br>arrives</div>
+        <div class="rgcol b fade-only" data-step="4" style="--i:1">each shaped by<br>their own teacher</div>
+        <div class="rgcol c fade-only" data-step="4" style="--i:2">and they are<br>different again</div>
+        <div class="tdiscs" data-step="4" style="--i:1" aria-hidden="true">
+          <i style="--a:#1C7C8C"></i><i style="--a:#2E6B52"></i>
+          <i style="--a:#7A3F9E"></i><i style="--a:#B04A28"></i>
+        </div>
+
+        <article class="anec" data-step="5">
+          <div class="anl" data-bind="why.anecdoteLabel"></div>
+          <p data-bind="why.anecdote"></p>
+          <div class="anc" data-bind="why.anecdoteCaveat"></div>
+        </article>
+      </section>
+
+      <!-- ── 11 · Business case ─────────────────────────────────────────── -->
+      <section class="slide" id="s11" data-slide="11">
+        <div class="kicker" data-step="1">Section 04 · Business case</div>
+        <h2 class="slide-title one" data-step="1" style="--i:1">The school pays. The <em>student</em> does not.</h2>
+
+        <div class="roles" data-step="2">
+          <article class="role"><div class="rk">Field</div><div class="rv" data-bind="business.field"></div></article>
+          <article class="role"><div class="rk">Customer</div><div class="rv" data-bind="business.customer"></div></article>
+          <article class="role"><div class="rk">End user</div><div class="rv" data-bind="business.endUser"></div></article>
+        </div>
+
+        <div class="bwhy" data-step="3" id="biz-points"></div>
+
+        <div class="takeaway named" data-step="4">Free at the point of use is
+          <em>almost no barrier to entry</em> — which is the only thing that has ever
+          moved anyone off the shortest path.</div>
+        <div class="bcav" data-step="4" style="--i:1" data-bind="business.caveat"></div>
+      </section>
+
+      <!-- ── 12 · Product roadmap ───────────────────────────────────────── -->
+      <section class="slide" id="s12" data-slide="12">
+        <div class="kicker" data-step="1">Product roadmap</div>
+        <h2 class="slide-title one" data-step="1" style="--i:1">A <em>pilot</em>, not a launch</h2>
+        <div class="rmnote" data-step="1" style="--i:2" data-bind="roadmap.note"></div>
+
+        <table class="rm" data-step="2">
+          <thead><tr><th class="ph">Phase</th><th class="ms">Milestone</th>
+            <th class="wk">Estimated duration</th><th class="ct">Estimated cost</th></tr></thead>
+          <tbody id="rm-body"></tbody>
+        </table>
+
+        <div class="rmfoot" data-step="3">
+          <span data-bind="roadmap.scope"></span>
+          <span data-bind="roadmap.fullLaunch"></span>
+        </div>
       </section>
 
     </div>
@@ -2460,13 +2688,44 @@ const canvas = $('#particles'), ctx = canvas.getContext('2d');
 let PARTICLE_COLOURS = ['#0E6E8C','#2E6B52','#8A6D10','#3B4FA8','#B04A28','#7A3F9E'];
 const PALETTE = { linkRGB:'14,110,140' };
 
+/* Slide 02. Every dot is one of the ten thousand: its own colour, its own
+   size, its own speed. Crossing the shared system drains all three, and what
+   comes out the other side is the same grey as everything else that has been
+   through it. The mix is quantised to twelve steps so it can be cached —
+   mixing 380 colours a frame would not hold 60 FPS. */
+const DRAIN_GREY = [151,159,167];
+const drainCache = new Map();
+function drained(hex, step){
+  const key = hex + '|' + step;
+  let v = drainCache.get(key);
+  if(v) return v;
+  const u = step/12, h = hex.charAt(0) === '#' ? hex.slice(1) : hex;
+  v = 'rgb(' + [0,2,4].map((o,i) =>
+        Math.round(lerp(parseInt(h.substr(o,2),16), DRAIN_GREY[i], u))).join(',') + ')';
+  drainCache.set(key, v);
+  return v;
+}
+
+/* Where the stream runs. It is kept clear of the text column on the left, and
+   it funnels to the middle of the shared circle and leaves in a band a third
+   as wide — the spread is what is lost, not the number of people. */
+const STREAM = { x0:680, x1:1764, fade:120, inSpread:232, outSpread:148 };
+
+/* Slide 10 runs slide 02 backwards. The same grey band arrives, passes through
+   four teachers instead of one shared system, and leaves in four colours with
+   its spread and its movement back. Same engine, same dots, opposite result —
+   which is the argument the slide is making. */
+const REGAIN = { x0:986, x1:1812, fade:110, cx:1372, cy:496,
+                 lanes:[344, 446, 548, 650], inSpread:46, outSpread:62 };
+const TEACHER_COLS = ['#1C7C8C','#2E6B52','#7A3F9E','#B04A28'];
+
 const field = {
   list:[], mode:'free', link:0, alpha:1, hub:{x:1360,y:520,r:115},
   targetAlpha:1, targetLink:0, running:true
 };
 
 function buildParticles(){
-  const n = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ? 230 : 380;
+  const n = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ? 700 : 1200;
   field.list = [];
   for(let i=0;i<n;i++){
     const ang = Math.random()*Math.PI*2, sp = 0.09 + Math.random()*0.42;
@@ -2480,7 +2739,10 @@ function buildParticles(){
       ph: Math.random()*Math.PI*2,             // drift phase
       amp: 4 + Math.random()*16,               // drift amplitude when parked
       link: i % 4 === 0,                       // only some draw a connection line
-      tx:null, ty:null, grp: i % 6
+      tx:null, ty:null, grp: i % 6,
+      drain:0, vis:1, cc:null,                // stream modes only
+      fph: Math.random()*Math.PI*2,           // the slow float, for drained dots
+      fsp: 0.006 + Math.random()*0.013
     });
   }
 }
@@ -2491,6 +2753,8 @@ function setFieldLayout(mode){
   const L = field.list, n = L.length;
   L.forEach((p,i) => {
     const u = i/n;
+    /* Leaving the stream hands every dot its own colour back. */
+    if(mode !== 'through' && mode !== 'restore'){ p.drain = 0; p.vis = 1; p.cc = null; }
     switch(mode){
       case 'free':
         p.tx = null; p.ty = null; break;
@@ -2520,6 +2784,14 @@ function setFieldLayout(mode){
         else if(edge===2){ p.tx = Math.random()*110; p.ty = Math.random()*1080; }
         else { p.tx = 1810 + Math.random()*110; p.ty = Math.random()*1080; }
         break; }
+      case 'through': {                         // slide 02 — through the shared system
+        p.tx = null; p.ty = null;
+        seedStream(p, true);
+        break; }
+      case 'restore': {                         // slide 10 — out through four teachers
+        p.tx = null; p.ty = null;
+        seedRestore(p);
+        break; }
       case 'disperse': {                        // released again — independent trajectories
         p.tx = null; p.ty = null;
         const a = Math.atan2(p.y-540, p.x-960) + (Math.random()-0.5)*2.2;
@@ -2528,6 +2800,95 @@ function setFieldLayout(mode){
         break; }
     }
   });
+}
+
+/* A dot entering the stream is a different person from the one that left: its
+   own colour, size, speed, lane and wobble, all drawn fresh. */
+function seedStream(p, reborn){
+  p.lane = GEO.sysbox.cy + (Math.random()*2-1)*STREAM.inSpread;
+  p.out  = GEO.sysbox.cy + (Math.random()*2-1)*STREAM.outSpread;
+  p.sp   = 1.35 + Math.random()*2.0;
+  p.wob  = 5 + Math.random()*17;
+  p.wph  = Math.random()*Math.PI*2;
+  p.wsp  = 0.05 + Math.random()*0.095;
+  p.fph  = Math.random()*Math.PI*2;
+  p.fsp  = 0.006 + Math.random()*0.013;
+  if(reborn){
+    p.c = PARTICLE_COLOURS[(Math.random()*PARTICLE_COLOURS.length)|0];
+    p.r = 1.1 + Math.pow(Math.random(),1.7)*3.1;
+    p.a = 0.42 + Math.random()*0.5;
+    p.drain = 0; p.cc = null;
+  }
+}
+
+/* Entering the second figure, every dot is the same grey, the same size and
+   the same speed as every other. What it will become is decided here and
+   shows only once it is through a teacher. */
+function seedRestore(p){
+  p.tgrp   = (Math.random()*REGAIN.lanes.length)|0;
+  p.off    = (Math.random()*2-1)*REGAIN.inSpread;
+  p.spread = (Math.random()*2-1)*REGAIN.outSpread;
+  p.sp     = 1.25 + Math.random()*1.9;
+  p.r      = 1.1 + Math.pow(Math.random(),1.7)*3.1;
+  p.a      = 0.42 + Math.random()*0.5;
+  p.wob    = 5 + Math.random()*17;
+  p.wph    = Math.random()*Math.PI*2;
+  p.wsp    = 0.05 + Math.random()*0.095;
+  p.fph    = Math.random()*Math.PI*2;
+  p.fsp    = 0.006 + Math.random()*0.013;
+  p.drain  = 1; p.cc = null;
+}
+
+function stepRestore(dt){
+  const R = REGAIN;
+  for(const p of field.list){
+    if(p.x > R.x1 + 50){ p.x = R.x0 - 50; seedRestore(p); }
+    /* 0 before its teacher, 1 once through. drain is stored as its inverse so
+       the one draw path serves both figures. */
+    const g = clamp((p.x - (R.cx - 46)) / 108, 0, 1);
+    p.drain = 1 - g;
+    p.fph += p.fsp * dt;
+    p.wph += p.wsp * dt;
+    /* Crawling while it is grey, moving again once it is not. */
+    p.x += (p.sp * (0.4 + 0.62*g) + Math.cos(p.fph*0.73) * 0.26 * (1-g)) * dt;
+    const lane = R.lanes[p.tgrp];
+    const tIn  = clamp((p.x - (R.cx - 300)) / 300, 0, 1);
+    const tOut = clamp((p.x - R.cx) / 330, 0, 1);
+    const yPath = lerp(lerp(R.cy + p.off, lane, tIn*tIn), lane + p.spread, tOut*tOut);
+    const motion = Math.sin(p.fph) * 4.6 * (1-g) + Math.sin(p.wph) * p.wob * g;
+    p.y += ((yPath + motion) - p.y) * (0.04 + 0.05*g) * dt;
+    p.vis = Math.min(clamp((p.x - R.x0)/R.fade, 0, 1),
+                     clamp((R.x1 - p.x)/R.fade, 0, 1));
+    /* Grey at the start, its teacher's colour by the end. */
+    p.cc = drained(TEACHER_COLS[p.tgrp], 12 - Math.round(g*12));
+  }
+}
+
+function stepStream(dt){
+  const cx = GEO.sysbox.cx, cy = GEO.sysbox.cy, rad = GEO.sysbox.d/2;
+  for(const p of field.list){
+    if(p.x > STREAM.x1 + 50){ p.x = STREAM.x0 - 50; seedStream(p, true); }
+    /* 0 before the shared system, 1 once through it. */
+    const dr = clamp((p.x - (cx - rad*0.78)) / (rad*1.56), 0, 1);
+    p.drain = dr;
+    /* Almost still on the far side. Not stopped — there is life in them, it
+       just has nowhere to go: a slow crawl and a slower float. */
+    p.fph += p.fsp * dt;
+    p.x += (p.sp * (1 - 0.755*dr) + Math.cos(p.fph*0.73) * 0.26 * dr) * dt;
+    /* Its own lane on the way in, the centre line through the circle, and a
+       narrow band on the way out. */
+    const tIn  = clamp((p.x - (cx - 430)) / 430, 0, 1);
+    const tOut = clamp((p.x - cx) / 430, 0, 1);
+    const yPath = lerp(lerp(p.lane, cy, tIn*tIn), p.out, tOut*tOut);
+    p.wph += p.wsp * dt;
+    /* The energy goes with the colour, and a long shallow float takes its
+       place — the difference between still and lifeless. */
+    const motion = Math.sin(p.wph) * p.wob * (1 - dr) + Math.sin(p.fph) * 4.6 * dr;
+    p.y += ((yPath + motion) - p.y) * (0.09 - 0.05*dr) * dt;
+    p.vis = Math.min(clamp((p.x - STREAM.x0)/STREAM.fade, 0, 1),
+                     clamp((STREAM.x1 - p.x)/STREAM.fade, 0, 1));
+    p.cc = dr < 0.04 ? null : drained(p.c, Math.round(dr*12));
+  }
 }
 
 function drawField(){
@@ -2550,9 +2911,10 @@ function drawField(){
     }
   }
   for(const p of field.list){
-    ctx.globalAlpha = p.a * field.alpha;
-    ctx.fillStyle = p.c;
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+    const d = p.drain;
+    ctx.globalAlpha = lerp(p.a, 0.5, d) * field.alpha * p.vis;
+    ctx.fillStyle = p.cc || p.c;
+    ctx.beginPath(); ctx.arc(p.x, p.y, lerp(p.r, 1.65, d), 0, Math.PI*2); ctx.fill();
   }
   ctx.globalAlpha = 1;
 }
@@ -2563,6 +2925,13 @@ function fieldFrame(now){
   const dt = Math.min(2.4, (now - lastT)/16.67 || 1); lastT = now;
   field.alpha += (field.targetAlpha - field.alpha) * 0.055 * dt;
   field.link  += (field.targetLink  - field.link ) * 0.045 * dt;
+
+  if(field.mode === 'through' || field.mode === 'restore'){
+    (field.mode === 'through' ? stepStream : stepRestore)(dt);
+    drawField();
+    requestAnimationFrame(fieldFrame);
+    return;
+  }
 
   for(const p of field.list){
     if(p.tx === null){                                   // free drift
@@ -2582,6 +2951,10 @@ function fieldFrame(now){
 
 /* Static single-frame render for reduced-motion users. */
 function renderFieldStatic(){
+  /* With motion off the stream cannot run, so it is drawn settled: each dot
+     parked on its own path, already the colour that position gives it. */
+  if(field.mode === 'through') stepStream(0);
+  if(field.mode === 'restore') stepRestore(0);
   for(const p of field.list){ if(p.tx !== null){ p.x = p.tx; p.y = p.ty; } }
   field.alpha = field.targetAlpha; field.link = field.targetLink;
   drawField();
@@ -2714,6 +3087,8 @@ const MQ2 = 'Why can’t I just add the tops and the bottoms?';
 /* The gate's wording. Kept with the rest of the prototype's structure rather
    than in the editable seed, for the same reason: it is how the thing works,
    not presentation copy. */
+const MARK = '<svg class="mkv" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="29.1" fill="none" stroke="currentColor" stroke-width="4.6"/><rect x="14.6" y="36.4" width="34.8" height="5.3" rx="2.65" fill="currentColor"/><path d="M 29.4 9.39 L 18.82 39.92 L 25.81 42.34 L 36.4 11.81 ZM 18.66 41.52 L 18.2 53 L 24.95 43.7 Z" fill="currentColor"/><path d="M 27.6 11.81 L 37.01 38.95 L 44 36.52 L 34.6 9.39 ZM 36.97 41.57 L 41.56 51.15 Q 47.27 57.24 47.98 48.92 L 45.66 38.56 Z" fill="currentColor"/></svg>';
+
 const GATE = {
   title: 'Not open to you yet',
   body: t => `Access opens once you have sat ${t}’s session on using this assistant — what it is ` +
@@ -2982,11 +3357,11 @@ const proto = (() => {
     $('#ap-home').innerHTML =
       '<div class="ap-home" id="ap-homewrap"><div class="ap-wall">' +
       Array(4).fill('<span class="ap-tile"></span>').join('') +
-      '<button class="ap-icon" id="ap-launch" aria-label="Open Mosaic">' +
-      '<span class="sq"><span class="mk"><i></i><i></i><i></i><i></i></span></span>' +
-      '<span class="lb">Mosaic</span></button>' +
+      '<button class="ap-icon" id="ap-launch" aria-label="Open MosAic">' +
+      '<span class="sq"><span class="mk">'+MARK+'</span></span>' +
+      '<span class="lb">MosAic</span></button>' +
       Array(4).fill('<span class="ap-tile"></span>').join('') +
-      '</div><div class="ap-hint">Tap Mosaic to open it</div></div>';
+      '</div><div class="ap-hint">Tap MosAic to open it</div></div>';
     built = true;
   }
 
@@ -2999,7 +3374,7 @@ const proto = (() => {
       '<div><div class="t">Choose your institution</div><div class="s">Step 1 of 2</div></div></div>' +
       '<div class="ap-scroll">' +
       `<input class="ap-search" id="ap-q" placeholder="Search for your school" autocomplete="off" value="${esc(filter || '')}">` +
-      '<div class="ap-lbl">Schools using Mosaic</div>' +
+      '<div class="ap-lbl">Schools using MosAic</div>' +
       (hits.length ? hits.map(s =>
         `<button class="ap-row" data-school="${s.id}">` +
         `<span class="ap-crest" style="--a:${s.a}">${esc(s.crest)}</span>` +
@@ -3014,7 +3389,7 @@ const proto = (() => {
     const s = bySchool(st.school);
     $('#ap-signin').innerHTML =
       '<div class="ap-scroll"><div class="ap-signin">' +
-      '<div class="ap-brand"><span class="mk"><i></i><i></i><i></i><i></i></span>Mosaic</div>' +
+      '<div class="ap-brand"><span class="mk">'+MARK+'</span>MosAic</div>' +
       '<div class="ap-h">Sign in to your classes</div>' +
       `<div class="ap-sub">${esc(s.name)} · student access</div>` +
       '<button class="ap-link" data-nav="school">Not your school? Change</button>' +
@@ -3060,7 +3435,7 @@ const proto = (() => {
       c.principles.map((p,i) => `<li><span class="i">0${i+1}</span><span>${esc(p)}</span></li>`).join('') +
       `</ul><p class="ap-src">${esc(c.source)}</p></div>` +
       (taught > 1
-        ? `<div class="ap-xs"><span>${esc(c.subject)} is taught at ${taught} schools on Mosaic, ` +
+        ? `<div class="ap-xs"><span>${esc(c.subject)} is taught at ${taught} schools on MosAic, ` +
           `by ${taught} different members of staff. <b>Each assistant is built only from its own ` +
           'teacher’s materials.</b>' +
           (comparable ? ' Open a question below and you can read the other schools’ answers to it.' : '') +
@@ -3375,7 +3750,11 @@ function applyScene(slide, step){
   /* ····· Particle field ····· */
   const fieldPlan = {
     1 : { mode:'free',      alpha:1,    link:0,   hub:{x:1360,y:520,r:115} },
-    2 : { mode: st>=5 ? 'converge' : 'workforce', alpha:1, link: st>=5 ? 1 : 0,
+    /* The dots are the ten thousand. Up to step 4 they are a workforce; from
+       step 5 they stream through the shared system and come out grey. No link
+       lines here — the stream is the connection, and the spokes inside the
+       circle are the only other thing drawn. */
+    2 : { mode: st>=5 ? 'through' : 'workforce', alpha:1, link:0,
           hub:{x:GEO.sysbox.cx, y:GEO.sysbox.cy, r:200} },
     /* The diagram is dense, so the field is held well back and parked off to
        one side, clear of both tracks. */
@@ -3389,7 +3768,14 @@ function applyScene(slide, step){
     8 : { mode:'disperse',  alpha:.5,   link:0,   hub:{x:960,y:540,r:60} },
     /* Held low behind the device: the field is the backdrop here, not the
        subject, and it must not compete with a screen the audience is reading. */
-    9 : { mode:'ambient',   alpha:.2,   link:0,   hub:{x:GEO.phone.cx,y:GEO.phone.cy,r:80} }
+    9 : { mode:'ambient',   alpha:.2,   link:0,   hub:{x:GEO.phone.cx,y:GEO.phone.cy,r:80} },
+    /* Slide 10 is the one place the field argues rather than decorates: from
+       step 4 it runs slide 02's stream in reverse. The other two are reading
+       slides and the field is a wash behind the text. */
+    10: { mode: st>=4 ? 'restore' : 'ambient', alpha: st>=4 ? 1 : .26, link:0,
+          hub:{x:REGAIN.cx, y:REGAIN.cy, r:60} },
+    11: { mode:'disperse',  alpha:.42,  link:0,   hub:{x:960,y:540,r:60} },
+    12: { mode:'ambient',   alpha:.18,  link:0,   hub:{x:960,y:540,r:60} }
   }[S];
   if(DATA.visibility.showParticles === false) fieldPlan.alpha = 0;
   field.hub = fieldPlan.hub;
@@ -3422,7 +3808,8 @@ function applyScene(slide, step){
       ? { cx:GEO.phone.cx, cy:GEO.phone.cy, w:GEO.phone.w, h:GEO.phone.h,
           r:'46px', face:'app', phone:true }
       : { cx:GEO.phone.cx, cy:GEO.phone.cy, w:GEO.phone.boxW, h:GEO.phone.boxH,
-          r:'20px', face:'box', box:true }
+          r:'20px', face:'box', box:true },
+    10:null, 11:null, 12:null
   }[S];
   if(hubPlan){
     hub.classList.add('on');
@@ -3601,9 +3988,13 @@ const SLIDES = [
   { n:6,  section:2, nav:'Results',                    steps:()=>2 },
   { n:7,  section:3, nav:'The white paper draft',      steps:()=>4 },
   { n:8,  section:3, nav:'What already exists',        steps:()=>4 },
-  { n:9,  section:3, nav:'Proposed product',           steps:()=>5 }
+  { n:9,  section:3, nav:'Proposed product',           steps:()=>5 },
+  { n:10, section:3, nav:'Why it works',               steps:()=>5 },
+  { n:11, section:4, nav:'Business case',              steps:()=>4 },
+  { n:12, section:4, nav:'Product roadmap',            steps:()=>3 }
 ];
-const SECTIONS = { 1:'Introduction', 2:'Findings and Literature', 3:'Proposed Product' };
+const SECTIONS = { 1:'Introduction', 2:'Findings and Literature', 3:'Proposed Product',
+                   4:'Business Case' };
 
 /** Resolve a dotted path against DATA. */
 function dataAt(path){
@@ -3643,6 +4034,7 @@ function renderAll(){
   renderChart();
   renderLiterature();
   renderLimitations();
+  renderProduct();
   renderLiterature2();
   renderOverview();
   paintCells();
@@ -3756,6 +4148,29 @@ function renderEducation(){
 }
 
 /* ····· Slide 06 — methodology + verbatim prompt ····· */
+/* ── Slides 10, 11 and 12 ────────────────────────────────────────────────
+   The product's case, its business model and its roadmap. All three are
+   reading slides built from the seed, so one renderer fills all of them and
+   every line stays editable. */
+function renderProduct(){
+  const b = DATA.business || {}, r = DATA.roadmap || {};
+  /* The three mechanics that used to be listed here are in the presenter
+     notes now: the slide shows the argument, the presenter says the how. */
+  const bp = $('#biz-points');
+  if(bp) bp.innerHTML = (b.points || []).map(it =>
+    `<article class="bp"><h4>${esc(it.h || '')}</h4><p>${esc(it.b || '')}</p></article>`).join('');
+  const rb = $('#rm-body');
+  if(rb){
+    /* Nothing here is computed. The totals are the team's estimate, written
+       down as given, and the slide says so rather than implying arithmetic. */
+    const row = (p,cls) => `<tr${cls ? ' class="'+cls+'"' : ''}>` +
+      `<td class="ph">${esc(p.n || '')}</td><td class="ms">${esc(p.milestone || '')}</td>` +
+      `<td class="wk">${esc(p.weeks || '')}</td><td class="ct">${esc(p.cost || '')}</td></tr>`;
+    rb.innerHTML = (r.phases || []).map(p => row(p,'')).join('') +
+      (r.total ? row(r.total,'tot') : '');
+  }
+}
+
 function renderMethodology(){
   const e = DATA.experiment;
   const rows = [
@@ -3991,7 +4406,7 @@ function applyTheme(){
   const cs = getComputedStyle(root);
   PALETTE.linkRGB = cs.getPropertyValue('--cyan-rgb').trim() || PALETTE.linkRGB;
   const modelCols = (DATA.models || []).map(m => m.colour).filter(Boolean);
-  if(modelCols.length) PARTICLE_COLOURS = modelCols.slice();
+  if(modelCols.length){ PARTICLE_COLOURS = modelCols.slice(); drainCache.clear(); }
   if(field.list.length){
     field.list.forEach((p,i) => { p.c = PARTICLE_COLOURS[i % PARTICLE_COLOURS.length]; });
   }
@@ -4007,9 +4422,10 @@ const DEFAULT_NOTES = {
   2:{ duration:'45–55 seconds',
       points:['Advance one line at a time. Let each “10,000” land.',
               'State clearly that this is a thought experiment, not a measured statistic.',
-              'On “One shared AI assistant”, the panel opens and the six systems are named. This is the first time the audience sees them — read the six out, slowly, and stop.',
-              'Then the second crowd. Do not explain it; let them notice that everyone came out the same.'],
-      visual:'Twenty-four people. Twelve go in, all different; the shared system opens as a panel naming the six assistants they all use; twelve come out, identical. The panel is the same object that becomes the prompt card on 05 and the device on 09.',
+              'On “A few AI assistants”, the circle opens and the six systems are named inside it. This is the first time the audience sees them — read the six out, slowly, and stop.',
+              'Then say nothing at all for a few seconds and let them watch the dots. Every one of them is a different colour and a different size going in, and every one is the same grey going out. Nobody needs that explained.',
+              'If you want one line over it: the question is not whether they used AI. It is that there were only ever six answers to borrow.'],
+      visual:'The particle field is the ten thousand. Each dot has its own colour, size, speed and wander on the way in; crossing the shared circle drains all four, and what leaves on the right is an identical grey band — same number of dots, no way left to tell them apart. The disc is held translucent on this slide alone so the crossing can be seen. The six named systems sit on a ring inside it with a line to the centre, and the disc is the same object that becomes the prompt card on 05 and the device on 09.',
       next:'Hold the shared system on screen. It carries into the classroom on the next slide.' },
   3:{ duration:'55–70 seconds',
       points:['Make the handover explicit: nobody arrives in that workforce fully formed, so go back fifteen years.',
@@ -4070,7 +4486,36 @@ const DEFAULT_NOTES = {
               'Say what the four answers have in common: the same correct mathematics, reached four different ways. Divergence of method, not of fact.',
               'Say plainly that this is a proposal, not a result. Do not claim it preserves creativity — that is the study we have not run.'],
       visual:'The “How might we” holds the centre of the stage alone and is replaced in place by the proposal, which in turn fades upward as a box carrying the name arrives in the space it has left — the same object that was the shared AI system on slides 02–04 and the verbatim prompt card on slide 05. Clicking the box grows it into a phone, still centre stage, and the prototype is then driven live: institution, sign-in, that school’s own four classes under its own four teachers, an approval gate each teacher controls for their own assistant, and an assistant that answers in its teacher’s method. Every tap answers with motion — the control depresses, a ripple opens under the finger, and the next screen slides in from the direction of travel. In Mathematics, a row at the foot of the chat puts the identical question to the other three schools’ teachers in place. The two written answers arrive either side of the device.',
-      next:'Invite questions, or hand to the implementation section once it is written.' }
+      next:'The device has shown what it does. The next slide says why it should work at all.' },
+
+  10:{ duration:'70–85 seconds',
+      points:['Say whose words these are before you read them: Dr Alex Carter, in a speaker session at this event.',
+              'Read the quote. Then say, in terms, that the next line is ours and not his — he said what a model can see is bounded by whoever shapes it; the inference that the shaper is therefore the variable is the step we are taking.',
+              'The inference is the hinge of the whole deck, and it is one sentence on the slide: the only question that matters is who does the shaping.',
+              'Advance and let the figure run before you say anything. It is slide 02 backwards — the same grey band arrives, passes through four teachers instead of one shared system, and leaves in four colours, moving again. The audience has already seen the first half of that sentence; this is the second.',
+              'The three mechanics are no longer on the slide. Say them if you are asked how it works, and keep them short: it lives inside the learning management system the students already sign in to, so there is no new habit to form; it is free to them because the institution pays; and it carries all three of slide 07&rsquo;s solutions in one place — customised AI is the product, skills training is the gate, and the gate is the advertisement.',
+              'The anecdote is last and it is labelled twice. It is one team member’s first-hand account of professors at SIT building module-specific assistants. Say plainly that it is anecdotal and that it is evidence of demand, not of effect. If you oversell this line you lose the room, and it is strong enough as it stands.',
+              'If asked whether the teacher’s own bias simply replaces the model’s: concede it. The claim is not that any one teacher is unbiased, it is that many differently-shaped assistants preserve variation that one shared assistant removes.'],
+      visual:'The quote sits under a cyan rule at the left, set larger than anything else in the deck because it is the only sentence in it that belongs to someone else; one line of our own sits beneath it, under a heading naming it as ours. The right half is slide 02 inverted: the grey, identical, barely-moving band arrives, fans out through four teachers, and leaves in four colours with its spread and its movement back. The anecdote sits quietly under the left column, labelled above and qualified below.',
+      next:'Having said why it works, say who pays for it.' },
+
+  11:{ duration:'55–70 seconds',
+      points:['Three roles, and the point is that two of them are different people: the field is education, the customer is the institution, the end user is the student.',
+              'The school pays. The student does not. Say it as plainly as the title does.',
+              'Then the three reasons in order — what the institution is buying, why the student opens it, and why free at the point of use is the whole argument rather than a pricing detail.',
+              'Tie it back: every problem in this paper comes back to people taking the shortest path that works. This does not ask anyone to care more. It makes the good path the short one.',
+              'Concede the caveat on the slide before anyone raises it: licence terms, per-seat pricing and the procurement route are not modelled. Schools’ procurement is slow and that is a real risk to the model, not a detail.'],
+      visual:'Three cards name the field, the customer and the end user, then three columns beneath give the reason each party moves. The takeaway and the caveat arrive together, so the claim and its limit are read at the same time.',
+      next:'Close on what it would take to find out — the pilot.' },
+
+  12:{ duration:'50–65 seconds',
+      points:['Open by saying the figures are estimates. All of them. Nothing has been quoted or costed with a supplier, and the slide says so above the table rather than in a footnote.',
+              'Say what it is scoped as: a pilot in one or two partner schools, a testbed rather than a deployment. That is why it is smaller than the figure in the white paper draft.',
+              'Walk the six phases quickly. The weight is in phase 01 — the software — and in phase 03, where a teacher’s own materials become their assistant. Phases 04 and 05 are where the educators and the students tell us it does not work.',
+              'The total is 26–40 weeks and £22,500–£43,500, scaled down from the team’s own full-launch estimate of 32–50 weeks and £35,000–£70,000.',
+              'If asked how the figures were reached: say honestly that they are the team’s estimate, not a costing. The number that matters is the shape — most of the money is building the thing, and most of the time is finding out whether teachers will actually feed it.'],
+      visual:'One table, nothing else. The estimate warning sits above it rather than under it, and the total is set off by a rule so the eye lands there last.',
+      next:'Thank the room and take questions.' }
 };
 
 function noteFor(n){
@@ -4247,7 +4692,8 @@ function wake(){
 const ED_TABS = [
   ['title','Title & team'], ['education','Education'], ['experiment','Experiment'],
   ['models','AI systems'], ['patterns','Response patterns'], ['chart','Limitations'],
-  ['refs','References'], ['notes','Notes'], ['theme','Theme & display']
+  ['refs','References'], ['product','Product & business'],
+  ['notes','Notes'], ['theme','Theme & display']
 ];
 let edTab = 'title';
 
@@ -4310,6 +4756,53 @@ function buildEditor(){
       artwork over and it gets embedded in the source, the same way the two source figures on
       slides 08 and 09 were. Until then each tile shows a labelled placeholder, and nothing is
       invented in its place.</div></div>`;
+  }
+
+  if(edTab === 'product'){
+    h += `<div class="fgroup"><div class="hint"><b>Slide 10 quotes a named speaker.</b>
+      Reproduce the quote exactly as delivered and keep the attribution with it. The
+      extrapolation below it is the team&rsquo;s own inference and is labelled as such by the
+      heading above it &mdash; that heading is the only thing marking it as ours, so do not
+      remove it. If you edit one, check the other still follows from it.</div></div>`;
+    h += field_('Quote — verbatim','why.quote',{area:1,rows:3});
+    h += `<div class="fgrid2">${field_('Attributed to','why.quoteBy')}
+      ${field_('Where it was said','why.quoteWhere')}</div>`;
+    h += field_('Our extrapolation — one sentence','why.inference',{area:1,rows:3,
+      hint:'Kept to a single sentence on purpose. The slide carries the quote and the figure; this is the one line that joins them.'});
+    h += `<div class="fgroup"><div class="hint"><b>The anecdote is one person&rsquo;s account.</b>
+      It is labelled anecdotal above and qualified below, and both labels have to survive any
+      edit to the account itself. It is evidence that the demand exists, not that the approach
+      works.</div></div>`;
+    h += field_('Anecdote — label','why.anecdoteLabel');
+    h += field_('Anecdote','why.anecdote',{area:1,rows:4});
+    h += field_('Anecdote — what it does not show','why.anecdoteCaveat',{area:1,rows:3});
+    h += `<div class="fgrid2">${field_('Field','business.field')}
+      ${field_('End user','business.endUser')}</div>`;
+    h += field_('Customer','business.customer');
+    (DATA.business && DATA.business.points || []).forEach((it,i) => {
+      h += `<div class="ed-card"><div class="ch"><span class="cn">Business point ${i+1}</span></div>
+        ${field_('Heading','business.points.'+i+'.h')}
+        ${field_('Body','business.points.'+i+'.b',{area:1,rows:3})}</div>`;
+    });
+    h += field_('Business case — what is not modelled','business.caveat',{area:1,rows:2});
+    h += `<div class="fgroup"><div class="hint"><b>Every roadmap figure is an estimate.</b>
+      Nothing has been quoted or costed with a supplier. The total is written down as the team
+      gave it and is not computed from the rows, so if you change a row, change the total too
+      &mdash; the deck will not do it for you, and silently correct arithmetic would be a worse
+      lie than an open estimate.</div></div>`;
+    h += field_('Estimate warning','roadmap.note',{area:1,rows:2});
+    h += field_('Scope','roadmap.scope',{area:1,rows:2});
+    h += field_('What it was scaled down from','roadmap.fullLaunch',{area:1,rows:2});
+    (DATA.roadmap && DATA.roadmap.phases || []).forEach((p,i) => {
+      h += `<div class="ed-card"><div class="ch"><span class="cn">Phase ${esc(p.n||i+1)}</span></div>
+        ${field_('Milestone','roadmap.phases.'+i+'.milestone')}
+        <div class="fgrid2">${field_('Estimated duration','roadmap.phases.'+i+'.weeks')}
+        ${field_('Estimated cost','roadmap.phases.'+i+'.cost')}</div></div>`;
+    });
+    h += `<div class="ed-card"><div class="ch"><span class="cn">Total row</span></div>
+      ${field_('Label','roadmap.total.milestone')}
+      <div class="fgrid2">${field_('Estimated duration','roadmap.total.weeks')}
+      ${field_('Estimated cost','roadmap.total.cost')}</div></div>`;
   }
 
   if(edTab === 'experiment'){
