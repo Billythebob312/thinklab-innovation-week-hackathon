@@ -1,0 +1,5 @@
+# Local dev convenience, not part of the deck.
+.claude/
+
+# Built by rebuilding the deck; not served by Pages.
+the-silent-convergence.zip

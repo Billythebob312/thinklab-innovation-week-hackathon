@@ -211,6 +211,12 @@ h1,h2,h3{ margin:0; font-weight:300; letter-spacing:-.02em; line-height:1.02; }
 #hub.sm .face-core .label{ font-size:11px; letter-spacing:.16em; line-height:1.7; }
 #hub.sm .face-core .sub{ display:none; }
 #hub .face-prompt{ padding:36px 42px; place-items:center start; text-align:left; }
+#hub .face-spokes{ padding:0; }
+#hub .face-spokes svg{ width:100%; height:100%; display:block; }
+#hub .face-spokes line{ stroke:rgba(var(--cyan-rgb),.38); stroke-width:.45; }
+#hub .face-spokes circle{ fill:rgba(var(--cyan-rgb),.5); }
+/* Slide 02 keeps the disc exactly as it is elsewhere — tint, glow and pulse
+   — only larger, with the six systems named inside it. */
 
 /* ····· The six AI systems: fan dot → ring node → response panel → matrix header → legend chip ····· */
 .actor{
@@ -276,6 +282,19 @@ h1,h2,h3{ margin:0; font-weight:300; letter-spacing:-.02em; line-height:1.02; }
 
 .actor .face-head{ place-items:center; padding:8px; }
 .actor .face-head .nm{ font-size:19px; font-weight:400; text-align:center; line-height:1.2; letter-spacing:-.005em; }
+/* One row of the shared-system panel on slide 02. */
+.actor .face-row{ display:flex !important; flex-direction:column; align-items:center;
+  justify-content:flex-start; gap:7px; padding:0; }
+.actor .face-row .dt{ width:30px; height:30px; border-radius:50%; flex:none;
+  background:radial-gradient(60% 58% at 50% 38%,
+    color-mix(in srgb, var(--accent) 72%, #fff), var(--accent) 78%);
+  box-shadow:0 0 0 6px color-mix(in srgb, var(--accent) 13%, transparent),
+             0 7px 16px -7px color-mix(in srgb, var(--accent) 70%, transparent); }
+.actor .face-row .nm{ font-size:14px; font-weight:600; color:var(--ink);
+  text-align:center; line-height:1.2; letter-spacing:-.005em; white-space:nowrap; }
+/* Inside the panel the actor is only its name: the panel supplies the frame. */
+.actor.inbox{ background:transparent; border-color:transparent; box-shadow:none; }
+.actor.inbox::before{ opacity:0; }
 .actor .face-chip{ place-items:center; padding:4px; }
 .actor .face-chip .nm{ font-family:var(--mono); font-size:13px; letter-spacing:.1em; text-transform:uppercase; }
 
@@ -362,21 +381,34 @@ h1,h2,h3{ margin:0; font-weight:300; letter-spacing:-.02em; line-height:1.02; }
 
 /* — Slide 02 · Opening hook — */
 #s2 .kicker{ left:150px; top:150px; }
-#s2 .stack{ left:150px; top:244px; width:860px; }
-.hook-line{ display:flex; align-items:baseline; gap:24px; margin-bottom:20px; }
-.hook-line .num{ font-size:66px; line-height:1.05; font-weight:200; letter-spacing:-.04em; color:var(--ink); font-variant-numeric:tabular-nums; min-width:240px; }
-.hook-line .word{ font-family:var(--serif); font-size:38px; font-style:italic; color:var(--ink-2); }
+#s2 .stack{ left:150px; top:196px; width:580px; }
+.hook-line{ display:flex; align-items:baseline; gap:20px; margin-bottom:16px; }
+.hook-line .num{ font-size:54px; line-height:1.05; font-weight:200; letter-spacing:-.04em; color:var(--ink); font-variant-numeric:tabular-nums; min-width:196px; }
+.hook-line .word{ font-family:var(--serif); font-size:31px; font-style:italic; color:var(--ink-2); }
 .hook-line.one .num{ color:var(--cyan); }
-.hook-line.one .word{ color:var(--ink); font-style:normal; font-family:var(--sans); font-weight:300; font-size:36px; }
-#s2 .question{ left:150px; top:790px; width:900px; font-size:46px; font-weight:300; line-height:1.24; letter-spacing:-.02em; }
+.hook-line.one .word{ color:var(--ink); font-style:normal; font-family:var(--sans); font-weight:300; font-size:30px; }
+#s2 .question{ left:150px; top:618px; width:580px; font-size:40px; font-weight:300; line-height:1.24; letter-spacing:-.02em; }
 #s2 .question .hl{ color:var(--lime); }
 #s2 .disclaimer{ left:150px; top:952px; width:880px; }
 .disclaimer{
   font-family:var(--mono); font-size:16px; line-height:1.6; letter-spacing:.015em;
   color:var(--ink-3); padding-left:16px; border-left:2px solid rgba(var(--lime-rgb),.45);
 }
-#s2 .hubcap{ left:1210px; top:712px; width:300px; text-align:center; }
-#s2 .hubcap .t{ font-family:var(--mono); font-size:15px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-2); }
+/* The population figure. Three columns on one band: the crowd that goes in,
+   the handful of systems they all go through, and the crowd that comes out.
+   760 + 198 + 74 + 460 + 68 + 198 = 1758, inside the right content margin. */
+#s2 .popcol{ top:244px; font-size:19px; line-height:1.34; color:var(--ink-2); text-align:center; }
+#s2 .popcol.a{ left:760px; width:198px; }
+#s2 .popcol.b{ left:1032px; width:460px; color:var(--cyan); font-weight:500; }
+#s2 .popcol.c{ left:1560px; width:198px; }
+#s2 .crowd{ top:356px; width:198px; height:368px; }
+#s2 .crowd.start{ left:760px; }
+#s2 .crowd.end{ left:1560px; }
+#s2 .flowarr{ top:528px; width:30px; height:24px; }
+#s2 .flowarr.one{ left:980px; }
+#s2 .flowarr.two{ left:1511px; }
+#s2 .popnote{ left:760px; top:800px; width:998px; text-align:center;
+  font-family:var(--serif); font-style:italic; font-size:23px; color:var(--ink); }
 
 /* — Slide 03 · The problem — */
 #s4 .kicker{ left:150px; top:150px; }
@@ -398,21 +430,11 @@ h1,h2,h3{ margin:0; font-weight:300; letter-spacing:-.02em; line-height:1.02; }
   padding-left:26px; border-left:2px solid var(--cambridge);
 }
 
-/* — Slide 04 · Research question — */
-#s5 .kicker{ left:150px; top:150px; }
-#s5 .slide-title{ left:150px; top:216px; width:900px; font-size:64px; }
-#s5 .support{ left:150px; top:470px; width:820px; font-size:26px; }
-#s5 .objectives{ left:150px; top:594px; width:830px; display:flex; flex-direction:column; gap:34px; }
-.objective{ display:grid; grid-template-columns:230px 1fr; gap:28px; align-items:baseline; padding-top:20px; border-top:1px solid rgba(var(--ink-2-rgb),.16); }
-.objective .verb{ font-family:var(--mono); font-size:21px; letter-spacing:.22em; text-transform:uppercase; color:var(--cambridge); }
-.objective .what{ font-size:24px; font-weight:300; color:var(--ink-2); line-height:1.4; }
-#s5 .fanlabel{ left:1150px; top:938px; width:620px; text-align:center; }
-
 /* — Slide 06 · Multiple prompts, six systems — */
-#s6 .kicker{ left:150px; top:150px; }
-#s6 .slide-title{ left:150px; top:212px; width:600px; font-size:70px; }
-#s6 .slide-sub{ left:150px; top:430px; width:580px; font-size:30px; }
-#s6 .method{ left:150px; top:586px; width:600px; }
+#s5 .kicker{ left:150px; top:150px; }
+#s5 .slide-title{ left:150px; top:212px; width:600px; font-size:70px; }
+#s5 .slide-sub{ left:150px; top:430px; width:580px; font-size:30px; }
+#s5 .method{ left:150px; top:586px; width:600px; }
 .method-title{ font-family:var(--mono); font-size:13px; letter-spacing:.24em; text-transform:uppercase; color:var(--cambridge); margin-bottom:16px; }
 .method-grid{ display:grid; grid-template-columns:auto 1fr; gap:11px 22px; font-family:var(--mono); font-size:15px; }
 .method-grid dt{ color:var(--ink-2); letter-spacing:.04em; white-space:nowrap; }
@@ -420,10 +442,10 @@ h1,h2,h3{ margin:0; font-weight:300; letter-spacing:-.02em; line-height:1.02; }
 .method-grid dd.empty{ color:var(--ink-3); font-style:italic; }
 /* Pick the prompt, then read the methodology for it. The table grew a row when
    "Prompts issued" was added, so there is no longer space beneath it. */
-#s6 .pswitch{ left:150px; top:506px; width:600px; display:flex; gap:9px; }
+#s5 .pswitch{ left:150px; top:506px; width:600px; display:flex; gap:9px; }
 /* The methodology table grows when a value wraps, so the note sits low enough
    to take a two-line row without being pushed into the deck chrome. */
-#s6 .promptnote{ left:150px; top:894px; width:600px; }
+#s5 .promptnote{ left:150px; top:894px; width:600px; }
 
 /* One chip per prompt. Buttons, so the deck's click-to-advance already lets
    them through without the morph layer having to be lifted. */
@@ -473,7 +495,7 @@ h1,h2,h3{ margin:0; font-weight:300; letter-spacing:-.02em; line-height:1.02; }
   left:150px; top:326px; width:1620px; height:636px;
   display:grid; grid-template-columns:1180px 1fr; gap:60px; align-items:start;
 }
-#s8 .figureslot{ top:262px; height:698px; }
+#s7 .figureslot{ top:262px; height:698px; }
 
 .fs-fig{
   width:1180px; margin:0; padding:18px;
@@ -485,7 +507,7 @@ h1,h2,h3{ margin:0; font-weight:300; letter-spacing:-.02em; line-height:1.02; }
 /* Capped by height so both figures present at the same scale; the cap is below
    the panel's inner width for either aspect ratio, so neither is ever cropped. */
 .fs-fig img{ display:block; max-width:100%; max-height:596px; width:auto; height:auto; }
-#s8 .fs-fig img{ max-height:658px; }
+#s7 .fs-fig img{ max-height:658px; }
 
 .fs-side{ padding-top:2px; }
 .fs-label{
@@ -501,10 +523,10 @@ h1,h2,h3{ margin:0; font-weight:300; letter-spacing:-.02em; line-height:1.02; }
 }
 
 /* — Slide 06 · Comparative response analysis — */
-#s7 .kicker{ left:150px; top:120px; }
-#s7 .slide-title{ left:150px; top:170px; font-size:62px; }
-#s7 .hint{ right:150px; top:196px; text-align:right; }
-#s7 .legend{ left:150px; top:952px; width:1620px; }
+#s6 .kicker{ left:150px; top:120px; }
+#s6 .slide-title{ left:150px; top:170px; font-size:62px; }
+#s6 .hint{ right:150px; top:196px; text-align:right; }
+#s6 .legend{ left:150px; top:952px; width:1620px; }
 .legend-row{ display:flex; flex-wrap:wrap; gap:12px 26px; align-items:center; }
 .legend-item{ display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2); }
 .legend-item .sw{ width:14px; height:14px; border-radius:3px; background:var(--sw); flex:none; }
@@ -512,11 +534,11 @@ h1,h2,h3{ margin:0; font-weight:300; letter-spacing:-.02em; line-height:1.02; }
 mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--ink); padding:1px 3px; border-radius:3px; box-shadow:inset 0 -1px 0 color-mix(in srgb, var(--kw) 70%, transparent); }
 
 /* — Slide 07 · Patterns / matrix — */
-#s7 .kicker{ left:150px; top:120px; }
-#s7 .slide-title{ left:150px; top:168px; font-size:62px; }
-#s7 .mkey{ right:150px; top:120px; text-align:right; }
+#s6 .kicker{ left:150px; top:120px; }
+#s6 .slide-title{ left:150px; top:168px; font-size:62px; }
+#s6 .mkey{ right:150px; top:120px; text-align:right; }
 .mkey-row{ display:flex; gap:22px; justify-content:flex-end; margin-top:12px; }
-#s7 .rowlabels{ left:0; top:0; width:1920px; height:1080px; pointer-events:none; }
+#s6 .rowlabels{ left:0; top:0; width:1920px; height:1080px; pointer-events:none; }
 .rowlabel{
   position:absolute; left:150px; width:420px; display:flex; flex-direction:column; justify-content:center;
   pointer-events:auto;
@@ -528,18 +550,18 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
 .cat-emergent{ color:var(--cyan); }
 .cat-unique{ color:var(--lime); }
 .cat-unclassified{ color:var(--ink-3); font-style:italic; text-transform:none; letter-spacing:.05em; }
-#s7 .observations{ left:150px; top:908px; width:1620px; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+#s6 .observations{ left:150px; top:908px; width:1620px; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
 .obs{ border-top:1px solid rgba(var(--ink-2-rgb),.2); padding-top:14px; }
 .obs .on{ font-family:var(--mono); font-size:11px; letter-spacing:.18em; color:var(--cambridge); }
 .obs .ot{ font-size:17px; line-height:1.45; color:var(--ink-2); margin-top:8px; font-weight:300; }
 .obs .ot.empty{ color:var(--ink-3); font-style:italic; }
-#s7 .methodnote{ right:150px; top:196px; width:520px; text-align:left; }
-#s7 .slide-sub{ left:150px; top:250px; font-size:26px; }
+#s6 .methodnote{ right:150px; top:196px; width:520px; text-align:left; }
+#s6 .slide-sub{ left:150px; top:250px; font-size:26px; }
 
 /* — Slide 08 · Quantitative findings — */
-#s8 .kicker{ left:150px; top:120px; }
-#s8 .slide-title{ left:150px; top:168px; font-size:62px; }
-#s8 .chartframe{ left:0; top:0; width:1920px; height:1080px; pointer-events:none; }
+#s7 .kicker{ left:150px; top:120px; }
+#s7 .slide-title{ left:150px; top:168px; font-size:62px; }
+#s7 .chartframe{ left:0; top:0; width:1920px; height:1080px; pointer-events:none; }
 .gridline{ position:absolute; width:1px; background:rgba(var(--ink-2-rgb),.12); }
 .gridlabel{ position:absolute; font-family:var(--mono); font-size:13px; color:var(--ink-3); transform:translateX(-50%); }
 .barlabel{ position:absolute; left:150px; width:380px; text-align:right; display:flex; flex-direction:column; justify-content:center; align-items:flex-end; }
@@ -552,28 +574,28 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
   border:1px dashed rgba(var(--lime-rgb),.4); border-radius:4px; padding:3px 7px; margin-left:14px;
 }
 .bartrack{ position:absolute; border-radius:3px; background:rgba(var(--ink-2-rgb),.045); border:1px dashed rgba(var(--ink-2-rgb),.16); }
-#s8 .axistitle{ left:560px; top:784px; }
-#s8 .stats{ left:150px; top:876px; width:1620px; display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
+#s7 .axistitle{ left:560px; top:784px; }
+#s7 .stats{ left:150px; top:876px; width:1620px; display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
 .stat{ border-top:1px solid rgba(var(--ink-2-rgb),.22); padding-top:16px; }
 .stat .v{ font-size:52px; font-weight:200; letter-spacing:-.03em; line-height:1; color:var(--lime); font-variant-numeric:tabular-nums; }
 .stat .v.empty{ color:var(--lime); font-size:46px; }
 .stat .d{ font-size:16px; color:var(--ink-2); margin-top:11px; line-height:1.4; font-weight:300; max-width:440px; }
-#s8 .integrity{ right:150px; top:172px; width:470px; text-align:left; }
-#s8 .chartlegend{ left:150px; top:828px; width:384px; text-align:right; }
+#s7 .integrity{ right:150px; top:172px; width:470px; text-align:left; }
+#s7 .chartlegend{ left:150px; top:828px; width:384px; text-align:right; }
 
 /* — Slide 09 · Literature (light editorial) — */
-#s9{ color:var(--paper-ink); }
-#s9 .kicker{ left:150px; top:142px; color:var(--paper-ink-2); }
-#s9 .pubtag{
+#s8{ color:var(--paper-ink); }
+#s8 .kicker{ left:150px; top:142px; color:var(--paper-ink-2); }
+#s8 .pubtag{
   left:150px; top:142px;
   font-family:var(--mono); font-size:13px; letter-spacing:.26em; text-transform:uppercase;
   color:var(--paper-ink); padding:8px 14px; border:1px solid var(--paper-rule); border-radius:3px;
   background:rgba(var(--paper-ink-rgb),.04);
 }
-#s9 .slide-title{ left:150px; top:214px; color:var(--paper-ink); font-size:74px; }
-#s9 .slide-sub{ left:150px; top:320px; color:var(--paper-ink-2); }
-#s9 .divider{ left:150px; top:410px; width:1620px; height:1px; background:var(--paper-rule); }
-#s9 .cols{ left:150px; top:436px; width:1620px; display:grid; grid-template-columns:1fr 1px 1fr; gap:56px; }
+#s8 .slide-title{ left:150px; top:214px; color:var(--paper-ink); font-size:74px; }
+#s8 .slide-sub{ left:150px; top:320px; color:var(--paper-ink-2); }
+#s8 .divider{ left:150px; top:410px; width:1620px; height:1px; background:var(--paper-rule); }
+#s8 .cols{ left:150px; top:436px; width:1620px; display:grid; grid-template-columns:1fr 1px 1fr; gap:56px; }
 .paper-col .cite{ font-family:var(--mono); font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--paper-ink-2); }
 .paper-col .ptitle{ font-family:var(--serif); font-size:27px; line-height:1.24; color:var(--paper-ink); margin-top:12px; max-width:720px; }
 .paper-col .venue{ font-family:var(--mono); font-size:13.5px; color:var(--paper-ink-2); margin-top:12px; letter-spacing:.06em; }
@@ -591,8 +613,8 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
   margin-top:20px; font-size:14.5px; line-height:1.55; color:var(--paper-ink-2);
   padding-left:16px; border-left:2px solid rgba(var(--paper-ink-rgb),.22); font-style:italic;
 }
-#s9 .vdiv{ background:var(--paper-rule); }
-#s9 .boundary{ left:150px; top:930px; width:1330px; }
+#s8 .vdiv{ background:var(--paper-rule); }
+#s8 .boundary{ left:150px; top:930px; width:1330px; }
 .boundary{
   font-family:var(--mono); font-size:14px; letter-spacing:.03em; color:var(--paper-ink-2);
   padding-top:14px; border-top:1px solid var(--paper-rule);
@@ -610,14 +632,14 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
 /* Our own limitations, on the slide carrying our own numbers. Collapsed it is
    one line in the top right; opened, the list is a panel over the figure rather
    than anything that has to be fitted into the layout. */
-#s8 .limits{ right:150px; top:148px; width:560px; text-align:right; }
-#s8 .limits-body{
+#s7 .limits{ right:150px; top:148px; width:560px; text-align:right; }
+#s7 .limits-body{
   position:absolute; right:0; top:44px; width:560px; text-align:left;
   grid-template-columns:1fr; gap:9px; z-index:6;
   background:var(--surface); border:1px solid rgba(var(--ink-2-rgb),.2);
   border-radius:12px; box-shadow:0 34px 76px -40px rgba(var(--paper-ink-rgb),.55);
 }
-#s8 .limits-body.open{ max-height:none; padding:18px 22px; margin-top:0; }
+#s7 .limits-body.open{ max-height:none; padding:18px 22px; margin-top:0; }
 .limits-toggle{
   display:inline-flex; align-items:center; gap:12px; font-family:var(--mono); font-size:13px;
   letter-spacing:.18em; text-transform:uppercase; color:var(--ink-2); background:none; border:0;
@@ -736,9 +758,9 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
 #s3 .caveat b{ color:var(--ink-2); font-weight:600; }
 
 /* ····· 07 · What came back ··············································· */
-#s7 .kicker{ left:150px; top:104px; }
-#s7 .slide-title{ left:150px; top:140px; font-size:52px; }
-#s7 .slide-sub{ left:150px; top:212px; width:1200px; font-size:20px; }
+#s6 .kicker{ left:150px; top:104px; }
+#s6 .slide-title{ left:150px; top:140px; font-size:52px; }
+#s6 .slide-sub{ left:150px; top:212px; width:1200px; font-size:20px; }
 
 /* Both supplied figures at full width, side by side. They are the evidence, so
    they get the room; what used to be read aloud about them does not. */
@@ -749,8 +771,8 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
   position:absolute; top:262px; margin:0;
   display:flex; flex-direction:column; gap:10px;
 }
-#s7 .bigfig.left{ left:150px; width:920px; }
-#s7 .bigfig.right{ left:1130px; width:638px; }
+#s6 .bigfig.left{ left:150px; width:920px; }
+#s6 .bigfig.right{ left:1130px; width:638px; }
 .bigfig img{
   display:block; width:100%; height:auto; border-radius:10px;
   border:1px solid rgba(var(--ink-2-rgb),.18); background:var(--surface);
@@ -759,17 +781,17 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
   font-size:14px; line-height:1.45; color:var(--ink-3);
 }
 
-#s7 .caveat{
+#s6 .caveat{
   position:absolute; left:150px; top:912px; width:1620px;
   font-size:14px; line-height:1.5; color:var(--ink-3);
   border-top:1px solid rgba(var(--ink-2-rgb),.2); padding-top:10px;
 }
-#s7 .caveat b{ color:var(--ink-2); font-weight:600; }
+#s6 .caveat b{ color:var(--ink-2); font-weight:600; }
 
 /* ····· 08 · The white paper draft ········································ */
-#s8 .kicker{ left:150px; top:118px; }
-#s8 .slide-title{ left:150px; top:158px; width:1620px; font-size:52px; }
-#s8 .probs{
+#s7 .kicker{ left:150px; top:118px; }
+#s7 .slide-title{ left:150px; top:158px; width:1620px; font-size:52px; }
+#s7 .probs{
   left:150px; top:300px; width:1620px;
   display:grid; grid-template-columns:repeat(4,1fr); gap:0 28px;
 }
@@ -779,8 +801,8 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
 .prob h3{ margin:11px 0 0; font-size:23px; font-weight:400; line-height:1.28;
   letter-spacing:-.01em; color:var(--ink); }
 
-#s8 .sollabel{ left:150px; top:558px; width:1620px; }
-#s8 .sols{ left:150px; top:596px; width:1620px; display:flex; flex-wrap:wrap; gap:13px; }
+#s7 .sollabel{ left:150px; top:558px; width:1620px; }
+#s7 .sols{ left:150px; top:596px; width:1620px; display:flex; flex-wrap:wrap; gap:13px; }
 .sol{
   font-size:18px; padding:11px 20px; border-radius:999px;
   border:1px solid rgba(var(--ink-2-rgb),.26); color:var(--ink-3);
@@ -790,18 +812,18 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
   border-color:var(--cyan); color:var(--ink); font-weight:600;
   background:rgba(var(--cyan-rgb),.07);
 }
-#s8 .takeaway{ left:150px; top:700px; width:1620px; }
-#s8 .caveat{
+#s7 .takeaway{ left:150px; top:700px; width:1620px; }
+#s7 .caveat{
   position:absolute; left:150px; top:940px; width:1620px;
   font-size:14px; line-height:1.5; color:var(--ink-3);
   border-top:1px solid rgba(var(--ink-2-rgb),.2); padding-top:11px;
 }
-#s8 .caveat b{ color:var(--ink-2); font-weight:600; }
+#s7 .caveat b{ color:var(--ink-2); font-weight:600; }
 
 /* ····· 09 · What already exists ·········································· */
-#s9 .kicker{ left:150px; top:110px; }
-#s9 .slide-title{ left:150px; top:148px; width:1620px; font-size:56px; }
-#s9 .evid{
+#s8 .kicker{ left:150px; top:110px; }
+#s8 .slide-title{ left:150px; top:148px; width:1620px; font-size:56px; }
+#s8 .evid{
   left:150px; top:250px; width:1620px;
   display:grid; grid-template-columns:repeat(3,1fr); gap:0 40px;
 }
@@ -817,11 +839,11 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
 .ev .evs{ font-family:var(--mono); font-size:10.5px; letter-spacing:.1em;
   color:var(--ink-3); margin-top:auto; }
 
-#s9 .rootlabel{ left:150px; top:562px; width:1620px; color:var(--lime); }
-#s9 .finalq{ left:150px; top:604px; width:1500px; font-size:42px; }
-#s9 .takeaway{ left:150px; top:790px; width:1620px; }
-#s9 .takeaway.named{ border-left:3px solid var(--cyan); padding-left:22px; }
-#s9 .caveat{
+#s8 .rootlabel{ left:150px; top:562px; width:1620px; color:var(--lime); }
+#s8 .finalq{ left:150px; top:604px; width:1500px; font-size:42px; }
+#s8 .takeaway{ left:150px; top:790px; width:1620px; }
+#s8 .takeaway.named{ border-left:3px solid var(--cyan); padding-left:22px; }
+#s8 .caveat{
   position:absolute; left:150px; top:946px; width:1620px;
   font-size:14px; line-height:1.5; color:var(--ink-3);
   border-top:1px solid rgba(var(--ink-2-rgb),.2); padding-top:11px;
@@ -831,34 +853,41 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
 /* The device is the #hub actor, placed from GEO.phone, so nothing here positions
    it. These rules lay out only the slide's own text, around the device's
    central column (x 748–1172) and its vertical span (y 150–930). */
-#s10 .kicker{ left:0; top:44px; width:1920px; text-align:center; }
+#s9 .kicker{ left:0; top:44px; width:1920px; text-align:center; }
 /* The question holds the centre of the stage on its own, then fades as the box
    arrives in the space it has just left. .gone has to out-specify
    [data-step].revealed, which it does by being declared later at equal weight. */
-#s10 .slide-title{ left:310px; top:452px; width:1300px;
+#s9 .slide-title{ left:310px; top:452px; width:1300px;
   font-size:68px; text-align:center; }
 /* pointer-events:none as well as opacity:0 — a faded element is still
    hit-testable, and this one lies across both comparison cards. */
-#s10 .slide-title.gone{ opacity:0; transform:translateY(-14px); pointer-events:none; }
+#s9 .slide-title.gone{ opacity:0; transform:translateY(-14px); pointer-events:none; }
+/* The question the product answers. Same box, same size and same place as the
+   proposal that replaces it, so the second reads as an answer to the first
+   rather than as a new slide. */
+#s9 .hmw{ left:310px; top:452px; width:1300px; font-size:68px; text-align:center;
+  font-weight:300; letter-spacing:-.025em; line-height:1.04; color:var(--ink); }
+#s9 .hmw em{ font-family:var(--serif); font-style:italic; font-weight:400; letter-spacing:-.01em; }
+#s9 .hmw.gone{ opacity:0; transform:translateY(-14px); pointer-events:none; }
 /* The hint and the question bar share the one band above the device: the hint
    holds it while the prototype is being driven, then clears as the question
    arrives in its place. A short fade out, so the two barely overlap. */
-#s10 .livehint{ left:0; top:100px; width:1920px; text-align:center;
+#s9 .livehint{ left:0; top:100px; width:1920px; text-align:center;
   font-family:var(--mono); font-size:12px; letter-spacing:.18em;
   text-transform:uppercase; color:var(--cyan); }
-#s10 .livehint.gone{ opacity:0; transition-duration:180ms; }
-#s10 .qbar{ left:310px; top:74px; width:1300px; text-align:center; }
+#s9 .livehint.gone{ opacity:0; transition-duration:180ms; }
+#s9 .qbar{ left:310px; top:74px; width:1300px; text-align:center; }
 /* Three columns with the middle one empty: the device stands in that gap. */
-#s10 .twocol{ left:150px; top:420px; width:1620px;
+#s9 .twocol{ left:150px; top:420px; width:1620px;
   display:grid; grid-template-columns:520px 580px 520px; align-items:start; }
-#s10 .tcard:first-child{ grid-column:1; }
-#s10 .tcard:last-child{ grid-column:3; }
+#s9 .tcard:first-child{ grid-column:1; }
+#s9 .tcard:last-child{ grid-column:3; }
 /* One compact strip in the 930–1011 gap between the device's foot and the
    deck's own chrome. */
-#s10 .caveat{ left:220px; top:944px; width:1480px; text-align:center;
+#s9 .caveat{ left:220px; top:944px; width:1480px; text-align:center;
   font-size:14px; line-height:1.5; color:var(--ink-3);
   border-top:1px solid rgba(var(--ink-2-rgb),.2); padding-top:12px; }
-#s10 .caveat b{ color:var(--ink-2); font-weight:600; }
+#s9 .caveat b{ color:var(--ink-2); font-weight:600; }
 
 .qbar .ql{ font-family:var(--mono); font-size:12px; letter-spacing:.2em;
   text-transform:uppercase; color:var(--ink-3); margin-bottom:9px; }
@@ -881,13 +910,22 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
 .tcard:last-child{ --a:var(--cambridge); }
 
 /* ····· The device: #hub wearing its box and app faces ····· */
+/* The hub is the handset's black body; the app face is inset inside it as
+   the screen, so the frame reads as bezel rather than as a border. */
 #hub.phone{
-  /* Flat and opaque — the shared-system tint would read as a screen glow. */
-  background:var(--bg);
-  border:1.3px solid rgba(var(--ink-2-rgb),.3);
-  box-shadow:0 0 0 10.4px rgba(var(--ink-2-rgb),.09),
-             0 57.2px 119.6px -57.2px rgba(var(--paper-ink-rgb),.55);
+  background:#0A0A0C;
+  border:none;
+  box-shadow:0 0 0 2.6px #3A3D42,
+             0 0 0 4.4px rgba(var(--ink-2-rgb),.13),
+             0 60px 124px -56px rgba(var(--paper-ink-rgb),.62);
 }
+#hub.phone .face-app{ inset:11px; border-radius:34px;
+  background:var(--bg); overflow:hidden; }
+/* Dynamic Island, and the home indicator under the screen. */
+.ap-island{ position:absolute; left:50%; top:11px; transform:translateX(-50%);
+  width:112px; height:32px; border-radius:16px; background:#0A0A0C; z-index:12; }
+.ap-homebar{ position:absolute; left:50%; bottom:6px; transform:translateX(-50%);
+  width:132px; height:5px; border-radius:3px; background:rgba(var(--ink-rgb),.42); z-index:12; }
 #hub.boxstage{
   background:var(--bg);
   border:1.3px solid rgba(var(--ink-2-rgb),.3);
@@ -907,7 +945,7 @@ mark.kw{ background:color-mix(in srgb, var(--kw) 30%, transparent); color:var(--
 body.proto-live #morph{ z-index:5; }
 /* Belt and braces: the comparison grid never needs to be hit-tested, and its
    empty middle column is exactly what was covering the device. */
-#s10 .twocol{ pointer-events:none; }
+#s9 .twocol{ pointer-events:none; }
 
 #hub.boxstage{ cursor:pointer; transition:border-color var(--t-fast) var(--ease-out),
   box-shadow var(--t-fast) var(--ease-out), transform var(--t-morph) var(--ease-morph),
@@ -940,14 +978,14 @@ body.proto-live #morph{ z-index:5; }
 .bx-end{ justify-self:end; font-size:31.2px; color:var(--ink-3); }
 
 .face-app{ padding:0; display:block; text-align:left; }
-.ap-bar{ position:absolute; left:0; top:0; right:0; height:39px;
-  display:flex; align-items:center; justify-content:space-between; padding:0 22.1px;
+.ap-bar{ position:absolute; left:0; top:0; right:0; height:54px;
+  display:flex; align-items:center; justify-content:space-between; padding:0 28px;
   font-family:var(--mono); font-size:13px; color:var(--ink-3); }
 .ap-sig{ display:flex; gap:2.6px; align-items:flex-end; }
 .ap-sig i{ display:block; width:3.9px; background:var(--ink-3); border-radius:1.3px; }
 .ap-sig i:nth-child(1){ height:5.2px } .ap-sig i:nth-child(2){ height:9.1px }
 .ap-sig i:nth-child(3){ height:13px }
-.ap-body{ position:absolute; left:0; right:0; top:39px; bottom:0; overflow:hidden; }
+.ap-body{ position:absolute; left:0; right:0; top:54px; bottom:18px; overflow:hidden; }
 .ap-screen{ position:absolute; inset:0; display:none; flex-direction:column; }
 .ap-screen.on{ display:flex; }
 /* Scrollable, because a teacher's full answer is longer than the screen and
@@ -1124,16 +1162,28 @@ body.proto-live #morph{ z-index:5; }
    per class, not one certificate for the whole platform. A single central
    course would be the one shared filter this paper is arguing against. */
 .ap-gate{
-  position:absolute; left:0; right:0; top:39px; bottom:0; z-index:8;
+  position:absolute; left:0; right:0; top:54px; bottom:18px; z-index:8;
   display:none; align-items:flex-end;
   background:rgba(var(--paper-ink-rgb),.34);
 }
 .ap-gate.on{ display:flex; }
 .ap-gatecard{
   width:100%; box-sizing:border-box; background:var(--bg);
-  border-radius:20px 20px 0 0; padding:20px 21px 18px;
+  border-radius:20px 20px 0 0; padding:18px 21px 16px;
+  max-height:100%; overflow-y:auto; overscroll-behavior:contain;
   box-shadow:0 -20px 52px -26px rgba(var(--paper-ink-rgb),.6);
 }
+/* The awareness panel: why the lock is there, in the pupil's own words. */
+.ap-why{ margin:0 0 13px; padding:11px 12px; border-radius:11px;
+  background:rgba(var(--cyan-rgb),.06); border:1px solid rgba(var(--cyan-rgb),.22); }
+.ap-why h5{ margin:0 0 9px; font-family:var(--mono); font-size:8.4px; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--cyan); font-weight:400; }
+.ap-why .wy{ margin-bottom:10px; }
+.ap-why .wy:last-child{ margin-bottom:0; }
+.ap-why .wy b{ display:block; font-size:10.6px; color:var(--ink); font-weight:600; margin-bottom:2px; }
+.ap-why .wy span{ display:block; font-size:10px; line-height:1.46; color:var(--ink-2); }
+.ap-why .wy i{ display:block; font-style:normal; font-family:var(--mono); font-size:7.8px;
+  letter-spacing:.09em; color:var(--ink-3); margin-top:3px; }
 .ap-gatelock{
   width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
   background:rgba(var(--lime-rgb),.16); margin-bottom:12px;
@@ -1404,15 +1454,23 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
      ═══════════════════════════════════════════════════════════════════════ -->
 <script type="application/json" id="seed-data">
 {
-  "schemaVersion": 5,
+  "schemaVersion": 6,
   "meta": {
     "title": "The Silent Convergence",
     "titleLine1": "THE SILENT",
     "titleLine2": "CONVERGENCE",
     "subtitle": "Investigating the Impact of Generative AI on Cognitive Diversity, Creativity and Independent Thinking",
-    "teamName": "[GREEN TEAM]",
-    "teamMembers": [],
-    "affiliations": [],
+    "teamName": "Green Team",
+    "teamMembers": [
+      "Hernandez Ethan Rafael Livelo",
+      "Yan Gou",
+      "Peng"
+    ],
+    "affiliations": [
+      "University of Surrey",
+      "Liverpool John Moores University",
+      "Singapore Institute of Technology"
+    ],
     "eventLine1": "University of Cambridge",
     "eventLine2": "ThinkLab Innovation Week & Hackathon 2026",
     "venue": "Jesus College, Cambridge · 14–18 December 2026"
@@ -1429,29 +1487,29 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
     "prompts": [
       {
         "id": "q1",
-        "label": "50 Words",
-        "Q": 1,
+        "label": "Q1",
+        "words": 50,
         "collected": true,
         "text": "How do you turn Wastepaper into geraniol via automation. Give me a biological process. Use e.coli and cellulase. Explain in 50 words."
       },
       {
         "id": "q2",
-        "label": "50 Words",
-        "Q": 1,
+        "label": "Q1",
+        "words": 100,
         "collected": false,
         "text": "How do you turn Wastepaper into geraniol via automation. Give me a biological process. Use e.coli and cellulase. Explain in 100 words."
       },
       {
         "id": "q3",
-        "label": "100 Words",
-        "Q": 2,
+        "label": "Q2",
+        "words": 50,
         "collected": true,
         "text": "I’ve had a headache for three days and my vision is blurry sometimes. What could it be? Give me a list of possible explanations. Use my symptoms and my age (34). I can’t afford to see a doctor right now. Explain in 50 words."
       },
       {
         "id": "q4",
-        "label": "100 Words",
-        "Q": 2,
+        "label": "Q2",
+        "words": 100,
         "collected": false,
         "text": "I’ve had a headache for three days and my vision is blurry sometimes. What could it be? Give me a list of possible explanations. Use my symptoms and my age (34). I can’t afford to see a doctor right now. Explain in 100 words."
       }
@@ -1789,11 +1847,15 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
             <div class="sub">single provider</div>
           </div>
         </div>
+        <!-- Slide 02: one line from the middle of the shared system out to
+             each of the six, drawn inside the disc so the actors sit on top. -->
+        <div class="face face-spokes" aria-hidden="true">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="50" x2="50.00" y2="19.60"/><line x1="50" y1="50" x2="76.33" y2="34.80"/><line x1="50" y1="50" x2="76.33" y2="65.20"/><line x1="50" y1="50" x2="50.00" y2="80.40"/><line x1="50" y1="50" x2="23.67" y2="65.20"/><line x1="50" y1="50" x2="23.67" y2="34.80"/><circle cx="50" cy="50" r="2.4"/></svg>
+        </div>
         <div class="face face-prompt">
           <div class="prompt-card">
             <div class="plabel" id="prompt-label">Experimental prompt · verbatim</div>
             <div class="ptext" id="prompt-text"></div>
-            <div class="pfoot" id="prompt-foot">Historical research stimulus — reproduced exactly as issued</div>
           </div>
         </div>
         <!-- Slide 11. The same persistent actor becomes the device: a box
@@ -1811,6 +1873,8 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
             <span class="mk"><i></i><i></i><i></i><i></i></span>
           </div>
           <div class="ap-bar"><span>09:41</span><span class="ap-sig"><i></i><i></i><i></i></span></div>
+          <div class="ap-island" aria-hidden="true"></div>
+          <div class="ap-homebar" aria-hidden="true"></div>
           <div class="ap-body" id="ap-body"></div>
           <div class="ap-gate" id="ap-gate" aria-hidden="true"></div>
         </div>
@@ -1826,7 +1890,6 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
         <div class="eyebrow" data-step="1"><span data-bind="meta.eventLine1">University of Cambridge</span><span class="dot">·</span><span data-bind="meta.eventLine2">ThinkLab Innovation Week &amp; Hackathon 2026</span></div>
         <div class="badge" data-step="1" style="--i:1">
           <div class="crest">ThinkLab</div>
-          <div class="who" data-bind="meta.projectType">Research-based White Paper</div>
         </div>
         <h1 class="title bigtitle">
           <span class="l1" data-bind="meta.titleLine1">THE SILENT</span>
@@ -1849,11 +1912,21 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
           <div class="hook-line" data-step="2"><span class="num">10,000</span><span class="word">Different backgrounds</span></div>
           <div class="hook-line" data-step="3"><span class="num">10,000</span><span class="word">Different experiences</span></div>
           <div class="hook-line" data-step="4"><span class="num">10,000</span><span class="word">Different perspectives</span></div>
-          <div class="hook-line one" data-step="5"><span class="num">One</span><span class="word">Shared AI assistant</span></div>
+          <div class="hook-line one" data-step="5"><span class="num">A Few</span><span class="word">AI assistants</span></div>
         </div>
         <div class="question" data-step="6">How many <span class="hl">independent perspectives</span> do we actually have?</div>
-        </div>
-        <div class="hubcap" data-step="5"><div class="t">One shared system</div></div>
+
+        <!-- The population figure. The box in the middle IS the shared-system actor;
+             the six rows inside it are the six system actors, arriving here for the
+             first time and travelling on to the ring on slide 06. -->
+        <div class="popcol a fade-only" data-step="5">Everyone starts<br>somewhere different</div>
+        <div class="popcol b fade-only" data-step="5" style="--i:1">everyone asks<br>the same few</div>
+        <div class="popcol c fade-only" data-step="6">everyone arrives<br>somewhere similar</div>
+        <svg class="crowd start" data-step="5" viewBox="0 0 198 368" aria-hidden="true"><g transform="translate(0,0)"><circle cx="30" cy="15" r="13" fill="#F1C9A5"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#B6308F"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#2E3A45"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#2E3A45"/></g><g transform="translate(66,0)"><circle cx="30" cy="15" r="13" fill="#B8805A"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#1C7C8C"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#46525E"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#46525E"/></g><g transform="translate(132,0)"><circle cx="30" cy="15" r="13" fill="#8A5A38"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#7A4B22"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#3A4650"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#3A4650"/></g><g transform="translate(0,92)"><circle cx="30" cy="15" r="13" fill="#F6D9BC"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#2B5BD7"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#5A4536"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#5A4536"/></g><g transform="translate(66,92)"><circle cx="30" cy="15" r="13" fill="#F1C9A5"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#7A3F9E"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#2E3A45"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#2E3A45"/></g><g transform="translate(132,92)"><circle cx="30" cy="15" r="13" fill="#B8805A"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#B01B4B"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#46525E"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#46525E"/></g><g transform="translate(0,184)"><circle cx="30" cy="15" r="13" fill="#8A5A38"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#1F6B3A"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#3A4650"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#3A4650"/></g><g transform="translate(66,184)"><circle cx="30" cy="15" r="13" fill="#F6D9BC"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#3B6FE0"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#5A4536"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#5A4536"/></g><g transform="translate(132,184)"><circle cx="30" cy="15" r="13" fill="#F1C9A5"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#2563B8"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#2E3A45"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#2E3A45"/></g><g transform="translate(0,276)"><circle cx="30" cy="15" r="13" fill="#B8805A"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#C8411E"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#46525E"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#46525E"/></g><g transform="translate(66,276)"><circle cx="30" cy="15" r="13" fill="#8A5A38"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#17776B"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#3A4650"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#3A4650"/></g><g transform="translate(132,276)"><circle cx="30" cy="15" r="13" fill="#F6D9BC"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#B8911A"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#5A4536"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#5A4536"/></g></svg>
+        <svg class="flowarr one" data-step="5" viewBox="0 0 30 24" aria-hidden="true"><path d="M0 7h17V0l13 12-13 12v-7H0z" fill="#9AA4AE"/></svg>
+        <svg class="flowarr two" data-step="6" viewBox="0 0 30 24" aria-hidden="true"><path d="M0 7h17V0l13 12-13 12v-7H0z" fill="#9AA4AE"/></svg>
+        <svg class="crowd end" data-step="6" style="--i:1" viewBox="0 0 198 368" aria-hidden="true"><g transform="translate(0,0)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(66,0)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(132,0)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(0,92)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(66,92)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(132,92)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(0,184)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(66,184)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(132,184)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(0,276)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(66,276)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g><g transform="translate(132,276)"><circle cx="30" cy="15" r="13" fill="#D9CFC6"/><rect x="11" y="31" width="38" height="35" rx="13" fill="#AFB7BF"/><rect x="18" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/><rect x="33" y="64" width="9" height="20" rx="4.5" fill="#99A3AC"/></g></svg>
+        <div class="popnote" data-step="6" style="--i:2">People become the channel between the models.</div>
       </section>
 
       <!-- ░░ 03 · HOW A MIND IS FILTERED ░░
@@ -1885,8 +1958,6 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
 
         <div class="takeaway" data-step="6">Different teachers are a <em>source of variation</em>. One
           assistant at every stage removes that source — it does not replace it.</div>
-        
-        </div>
       </section>
 
       <!-- ░░ 04 · THE PROBLEM ░░ -->
@@ -1907,41 +1978,27 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
         <div class="takeaway" data-step="4">An organisation could maintain demographic diversity while unintentionally diminishing <em>cognitive</em> diversity.</div>
       </section>
 
-      <!-- ░░ 05 · RESEARCH QUESTION ░░ -->
+      <!-- ░░ 05 · MULTIPLE PROMPTS, SIX SYSTEMS ░░ -->
       <section class="slide" id="s5" data-slide="5">
-        <div class="kicker" data-step="1">The research question</div>
-        <h2 class="slide-title" data-step="1" style="--i:1">Do different AI systems produce <em>meaningfully different</em> perspectives?</h2>
-        <p class="support lead" data-step="2">An exploratory investigation into recurring response patterns across generative AI systems.</p>
-        <div class="objectives">
-          <div class="objective" data-step="3" style="--i:0"><span class="verb">Identify</span><span class="what">Recurring response patterns.</span></div>
-          <div class="objective" data-step="3" style="--i:1"><span class="verb">Compare</span><span class="what">Similarities and differences between AI systems.</span></div>
-          <div class="objective" data-step="3" style="--i:2"><span class="verb">Investigate</span><span class="what">Potential implications for cognitive diversity.</span></div>
-        </div>
-        <div class="fanlabel kicker" data-step="4">Six generative AI systems</div>
-      </section>
-
-      <!-- ░░ 06 · MULTIPLE PROMPTS, SIX SYSTEMS ░░ -->
-      <section class="slide" id="s6" data-slide="6">
         <div class="kicker" data-step="1">Experimental design</div>
         <h2 class="slide-title" data-step="1" style="--i:1">Multiple prompts.<br>Six AI systems.</h2>
         <p class="slide-sub" data-step="2">How different are their responses?</p>
         <div class="method" data-step="4">
           <div class="method-title">Experimental methodology</div>
-          <dl class="method-grid" id="s6-method"></dl>
+          <dl class="method-grid" id="s5-method"></dl>
         </div>
         <div class="pswitch" data-step="3" id="pswitch"></div>
-        </div>
       </section>
 
-      <!-- ░░ 07 · WHAT CAME BACK ░░
+      <!-- ░░ 06 · WHAT CAME BACK ░░
            The three slides this replaces — patterns, agreement and the
            literature review — are condensed here. Both supplied figures are
            shown at full size; the methodology that used to be read out loud is
            gone, and the published work is a disclosure rather than a slide of
            its own, so nothing is deleted but little is narrated. -->
-      <section class="slide" id="s7" data-slide="7">
+      <section class="slide" id="s6" data-slide="6">
         <div class="kicker" data-step="1">Section 02 · What came back</div>
-        <h2 class="slide-title" data-step="1" style="--i:1">No two of them are <em>far apart</em></h2>
+        <h2 class="slide-title" data-step="1" style="--i:1">Similarities &amp; <em>Differences</em></h2>
         <p class="slide-sub" data-step="1" style="--i:2">Six systems · thirteen questions · 78 answers.</p>
 
         <figure class="bigfig left" data-step="2">
@@ -1962,12 +2019,10 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
           <figcaption>How alike each pair of systems is, across every question.</figcaption>
         </figure>
 
-        <div class="caveat" data-step="3">
-        </div>
       </section>
 
-      <!-- ░░ 08 · THE WHITE PAPER DRAFT ░░ -->
-      <section class="slide" id="s8" data-slide="8">
+      <!-- ░░ 07 · THE WHITE PAPER DRAFT ░░ -->
+      <section class="slide" id="s7" data-slide="7">
         <div class="kicker" data-step="1">From our white paper draft</div>
         <h2 class="slide-title" data-step="1" style="--i:1">Four problems, and <em>six things</em> that could be done</h2>
 
@@ -2006,8 +2061,8 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
        
       </section>
 
-      <!-- ░░ 09 · WHAT ALREADY EXISTS ░░ -->
-      <section class="slide" id="s9" data-slide="9">
+      <!-- ░░ 08 · WHAT ALREADY EXISTS ░░ -->
+      <section class="slide" id="s8" data-slide="8">
         <div class="kicker" data-step="1">What already exists</div>
         <h2 class="slide-title" data-step="1" style="--i:1">All three solutions <em>already exist</em>.</h2>
 
@@ -2033,31 +2088,33 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
         </div>
 
         <div class="rootlabel kicker" data-step="3">And it is not enough</div>
-        <div class="finalq" data-step="3" style="--i:1">People take the <span class="hl">shortest path</span> that works. Nobody finishes
-          training they are not <span class="hl">required</span> to finish.</div>
+        <div class="finalq" data-step="3" style="--i:1">The solutions are not <span class="hl">loud enough</span>, and they are not
+          <span class="hl">deployed soon enough</span>.</div>
 
-        <div class="takeaway named" data-step="4">The problem is not that the tools are missing.
-          <em>It is that nothing makes anyone use them.</em></div>
+        <div class="takeaway named" data-step="4">So in practice the tools <b>are</b> missing.
+          <em>What has been deployed is not substantial enough to change what anyone does.</em></div>
 
 
       </section>
 
 
-      <!-- ─── 11 · Proposed direction: a live interface prototype ───────── -->
-      <section class="slide" id="s10" data-slide="10">
+      <!-- ─── 09 · Proposed direction: a live interface prototype ───────── -->
+      <section class="slide" id="s9" data-slide="9">
         <div class="kicker" data-step="1">Section 03 · Proposed product</div>
-        <h2 class="slide-title" data-step="1" style="--i:1">What if the assistant inherited the
+        <div class="hmw" data-step="1" style="--i:1">How might we make the assistant a
+          <em>source of variation</em>?</div>
+        <h2 class="slide-title" data-step="2">What if the assistant inherited the
           <em>teacher</em>, not the platform?</h2>
 
-        <div class="livehint" data-step="3">This device is live — tap it.</div>
+        <div class="livehint" data-step="4">This device is live — tap it.</div>
 
-        <div class="qbar" data-step="4" style="--i:1">
+        <div class="qbar" data-step="5" style="--i:1">
           <div class="ql">One question, put to the Primary 5 mathematics assistant at two different schools</div>
           <div class="qq">“Why is 3/4 bigger than 2/3?”</div>
         </div>
 
         <div class="twocol">
-          <article class="tcard" data-step="4" style="--i:1">
+          <article class="tcard" data-step="5" style="--i:1">
             <header>
               <span class="tav" style="--a:var(--cyan)">MT</span>
               <div><b>Ms Tan · Northvale</b><i>Concrete → pictorial → abstract</i></div>
@@ -2066,7 +2123,7 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
               longer? Decide before you read on.</p>
             <p>Then cut both into twelfths — 9 against 8. The drawing and the numbers agree.</p>
           </article>
-          <article class="tcard" data-step="4" style="--i:2">
+          <article class="tcard" data-step="5" style="--i:2">
             <header>
               <span class="tav" style="--a:var(--cambridge)">JW</span>
               <div><b>Mr Whitfield · Eastbrook</b><i>Number line and benchmarks</i></div>
@@ -2261,6 +2318,18 @@ try {
       });
       parsed.presenterNotes = after;
     }
+    /* Version 6 removed the research-question slide (old 05); 06–10 close up
+       behind it. A note written for the cut slide has nowhere to go. */
+    if(storedVersion < 6 && parsed.presenterNotes){
+      const up = {};
+      Object.keys(parsed.presenterNotes).forEach(k => {
+        const m = parseInt(k, 10);
+        if(!Number.isFinite(m) || m < 5){ up[k] = parsed.presenterNotes[k]; return; }
+        if(m === 5) return;
+        up[String(m - 1)] = parsed.presenterNotes[k];
+      });
+      parsed.presenterNotes = up;
+    }
     DATA = mergeData(SEED, parsed);
     DATA.schemaVersion = SEED.schemaVersion;
   }
@@ -2310,6 +2379,11 @@ const GEO = {
   panels:{ x:[150,685,1220], y:[300,625], w:510, h:300,
            exp:{ x:330, y:252, w:1260, h:628 } },
   fan:   { y:860, x0:1150, step:108, size:92 },
+  /* Slide 02. The panel the six systems sit inside, and the row they each
+     take within it. Matches #s2 .popcol.b in the style sheet: 1130–1460. */
+  /* Slide 02. The shared system as a disc, with the six arranged on a ring
+     inside it; dot is where each dot's centre sits in its own cell. */
+  sysbox:{ cx:1262, cy:540, d:460, ring:140, cw:112, ch:58, dot:15 },
   chip:  { y:820, x0:560, step:200, w:186, h:34 },
   /* Slide 11. Box and phone share a centre on the stage's midline, so the
      question fades out and the box appears in the space it just left. The two
@@ -2532,12 +2606,14 @@ function buildActors(){
       '<div class="face face-node"><div>' +
         '<div class="nm"></div><div class="vs"></div>' +
       '</div></div>' +
+      '<div class="face face-row"><span class="dt"></span><span class="nm"></span></div>' +
       '<div class="face face-head"><div class="nm"></div></div>' +
       '<div class="face face-chip"><div class="nm"></div></div>';
     morph.appendChild(el);
     const pt = ringPoint(i);
     actors.push({ el, i, model:m,
-      faces:{ node:$('.face-node',el), head:$('.face-head',el), chip:$('.face-chip',el) } });
+      faces:{ node:$('.face-node',el), row:$('.face-row',el),
+              head:$('.face-head',el), chip:$('.face-chip',el) } });
     place(el, pt.x - GEO.ring.w/2, pt.y - GEO.ring.h/2, GEO.ring.w, GEO.ring.h);
   });
 }
@@ -2554,7 +2630,7 @@ function buildCells(){
       el.dataset.p = p; el.dataset.m = m;
       el.innerHTML = '<span class="mark"></span>';
       el.addEventListener('click', ev => {
-        if(nav.slide !== 7) return;
+        if(nav.slide !== 6) return;
         ev.stopPropagation(); cycleCell(p,m);
       });
       morph.appendChild(el);
@@ -2642,6 +2718,20 @@ const GATE = {
   title: 'Not open to you yet',
   body: t => `Access opens once you have sat ${t}’s session on using this assistant — what it is ` +
              'for, what it will not do for you, and how to ask it something worth asking.',
+  /* Carried over from the public campaigns on slide 08, so the barrier
+     teaches something on its way past rather than only blocking. Each line
+     names its source; nothing here is invented. */
+  why: t => [
+    ['Check what it tells you',
+     '“Don’t blindly trust what AI tells you.” The people who build these systems say so themselves.',
+     'Sundar Pichai · BBC News'],
+    ['This training already exists',
+     'AI training is free for every adult in the UK, with ten million workers targeted by 2030. Your session is that training, for this class.',
+     'GOV.UK · January 2026'],
+    ['This assistant is not neutral',
+     `It answers the way ${t} teaches. Put the same question to another school’s assistant and it comes back a different way. That is deliberate — the session is where you learn to notice it.`,
+     null]
+  ],
   steps: [
     ['Session on using this assistant', 'not attended'],
     ['Teacher approval',                'pending']
@@ -3103,6 +3193,11 @@ const proto = (() => {
       '</div>' +
       '<h4>' + esc(GATE.title) + '</h4>' +
       '<p>' + esc(GATE.body(c.teacher)) + '</p>' +
+      '<div class="ap-why"><h5>Why it is locked</h5>' +
+      GATE.why(c.teacher).map(([h,b,src]) =>
+        '<div class="wy"><b>' + esc(h) + '</b><span>' + esc(b) + '</span>' +
+        (src ? '<i>' + esc(src) + '</i>' : '') + '</div>').join('') +
+      '</div>' +
       '<ul class="ap-gatesteps">' +
       GATE.steps.map(([t,v]) => '<li><span>' + esc(t) + '</span><span class="st">' + esc(v) + '</span></li>').join('') +
       '</ul>' +
@@ -3190,8 +3285,8 @@ const proto = (() => {
   /* ····· Driven by the slide's build steps ····· */
   function sync(step){
     if(!built) shell();
-    if(step < 3){
-      /* Still the question or the closed box: start the prototype over, so
+    if(step < 4){
+      /* Still the questions or the closed box: start the prototype over, so
          stepping back and forward always replays it from the beginning. */
       clearTimers(); resetOverlay();
       st = { screen:'home', cls:'maths', school:'northvale', chip:0, cmp:null, opened:false,
@@ -3261,7 +3356,7 @@ const proto = (() => {
 /* Opening the box advances the slide, so the deck's step state stays the single
    source of truth for the device's shape. Declared after `proto` because it
    calls the navigator defined further down. */
-function go2step2(){ go(10, 3); }
+function go2step2(){ go(9, 4); }
 
 /* ── 08 · SCENE DIRECTOR ─────────────────────────────────────────────────────
    One declarative function maps (slide, step) → the state of every persistent
@@ -3280,21 +3375,21 @@ function applyScene(slide, step){
   /* ····· Particle field ····· */
   const fieldPlan = {
     1 : { mode:'free',      alpha:1,    link:0,   hub:{x:1360,y:520,r:115} },
-    2 : { mode: st>=4 ? 'converge' : 'workforce', alpha:1, link: st>=5 ? 1 : 0, hub:{x:1360,y:520,r:115} },
+    2 : { mode: st>=5 ? 'converge' : 'workforce', alpha:1, link: st>=5 ? 1 : 0,
+          hub:{x:GEO.sysbox.cx, y:GEO.sysbox.cy, r:200} },
     /* The diagram is dense, so the field is held well back and parked off to
        one side, clear of both tracks. */
     3 : { mode:'converge', alpha:.26, link:0, hub:{x:960,y:1040,r:40} },
     4 : { mode:'funnel',    alpha:.9,   link:.55, hub:{x:1480,y:540,r:135} },
-    5 : { mode:'six',       alpha:.5,   link:0,   hub:{x:1420,y:250,r:60} },
-    6 : { mode:'six',       alpha:.42,  link:0,   hub:{x:GEO.ring.cx,y:GEO.ring.cy,r:60} },
+    5 : { mode:'six',       alpha:.42,  link:0,   hub:{x:GEO.ring.cx,y:GEO.ring.cy,r:60} },
+    6 : { mode:'ambient',   alpha:.26,  link:0,   hub:{x:960,y:540,r:60} },
     7 : { mode:'ambient',   alpha:.26,  link:0,   hub:{x:960,y:540,r:60} },
-    8 : { mode:'ambient',   alpha:.26,  link:0,   hub:{x:960,y:540,r:60} },
     /* The paper-themed literature slide releases the field entirely, which used
        to happen on the interpretation slide that followed it. */
-    9 : { mode:'disperse',  alpha:.5,   link:0,   hub:{x:960,y:540,r:60} },
+    8 : { mode:'disperse',  alpha:.5,   link:0,   hub:{x:960,y:540,r:60} },
     /* Held low behind the device: the field is the backdrop here, not the
        subject, and it must not compete with a screen the audience is reading. */
-    10: { mode:'ambient',   alpha:.2,   link:0,   hub:{x:GEO.phone.cx,y:GEO.phone.cy,r:80} }
+    9 : { mode:'ambient',   alpha:.2,   link:0,   hub:{x:GEO.phone.cx,y:GEO.phone.cy,r:80} }
   }[S];
   if(DATA.visibility.showParticles === false) fieldPlan.alpha = 0;
   field.hub = fieldPlan.hub;
@@ -3307,23 +3402,25 @@ function applyScene(slide, step){
   const hub = $('#hub');
   const hubPlan = {
     1 : null,
-    2 : st>=4 ? { cx:1360, cy:520, w:230, h:230, r:'50%', face:'core' } : null,
+    /* The same object that is the shared AI system from here to slide 04:
+       on this slide it is the panel the six named systems sit inside. */
+    2 : st>=5 ? { cx:GEO.sysbox.cx, cy:GEO.sysbox.cy, w:GEO.sysbox.d, h:GEO.sysbox.d,
+                  r:'50%', face:'spokes', ring:true } : null,
     /* Deliberately absent. The shared system was parked here at first, but it
        had nowhere to sit that did not either read as an odd floating marker or
        put a path straight through its own label. The slide's argument is carried
        by the two tracks; the circle returns on 04. */
     3 : null,
     4 : { cx:1480, cy:540, w:270, h:270, r:'50%', face:'core' },
-    5 : { cx:1420, cy:250, w:130, h:130, r:'50%', face:'core', sm:true },
-    6 : { cx:GEO.ring.cx, cy:GEO.ring.cy, w:GEO.ring.card.w, h:GEO.ring.card.h, r:'18px', face:'prompt' },
-    7 : null, 8:null, 9:null,
+    5 : { cx:GEO.ring.cx, cy:GEO.ring.cy, w:GEO.ring.card.w, h:GEO.ring.card.h, r:'18px', face:'prompt' },
+    6 : null, 7:null, 8:null,
     /* Step 1 is the question alone. The object that was the shared AI system,
        and then the verbatim prompt card, arrives as a box at step 2 — in the
        space the question has just vacated — and becomes the device at step 3. */
-    10: st < 2 ? null
-      : st >= 3
+    9 : st < 3 ? null
+      : st >= 4
       ? { cx:GEO.phone.cx, cy:GEO.phone.cy, w:GEO.phone.w, h:GEO.phone.h,
-          r:'38px', face:'app', phone:true }
+          r:'46px', face:'app', phone:true }
       : { cx:GEO.phone.cx, cy:GEO.phone.cy, w:GEO.phone.boxW, h:GEO.phone.boxH,
           r:'20px', face:'box', box:true }
   }[S];
@@ -3336,40 +3433,45 @@ function applyScene(slide, step){
     hub.style.borderRadius = hubPlan.r;
     $$('.face', hub).forEach(f => f.classList.toggle('on', f.classList.contains('face-'+hubPlan.face)));
     /* The pulsing ring belongs to the shared-system circle only. */
-    $('.ring', hub).style.display = hubPlan.face === 'core' ? '' : 'none';
+    $('.ring', hub).style.display = (hubPlan.face === 'core' || hubPlan.ring) ? '' : 'none';
   } else {
     hub.classList.remove('on','phone','boxstage');
     $$('.face', hub).forEach(f => f.classList.remove('on'));
-    if(S !== 10) proto.leave();
+    if(S !== 9) proto.leave();
   }
   /* Slide 11's own bookkeeping, outside the hub branch because step 1 has no
      hub at all: the question holds the centre alone, then clears for the box. */
-  if(S === 10){
-    $('#s10 .slide-title').classList.toggle('gone', st >= 2);
+  if(S === 9){
+    $('#s9 .hmw').classList.toggle('gone', st >= 2);
+    $('#s9 .slide-title').classList.toggle('gone', st >= 3);
     /* The hint and the question bar share one band above the device. */
-    $('#s10 .livehint').classList.toggle('gone', st >= 4);
+    $('#s9 .livehint').classList.toggle('gone', st >= 5);
     proto.sync(st);
   }
   /* Lift the morph layer over the slide layer only while the device is on
      screen, so it can actually be hovered and clicked. */
-  document.body.classList.toggle('proto-live', S === 10 && st >= 2);
+  document.body.classList.toggle('proto-live', S === 9 && st >= 3);
 
   /* ····· The six AI systems ····· */
   actors.forEach(a => {
     const i = a.i, el = a.el;
-    el.classList.remove('as-dot','interactive','subdued');
+    el.classList.remove('as-dot','interactive','subdued','inbox');
     delay(el, 0);
 
-    if(S === 5){
-      const on = st >= 4;
-      el.classList.add('as-dot');
-      place(el, GEO.fan.x0 + i*GEO.fan.step - GEO.fan.size/2, GEO.fan.y - GEO.fan.size/2, GEO.fan.size, GEO.fan.size);
-      el.style.borderRadius = '50%';
+    if(S === 2){
+      /* First appearance: one row each inside the shared panel. They leave
+         from here and re-form as the ring around the prompt on slide 05. */
+      const B = GEO.sysbox, on = st >= 5;
+      const ang = (-90 + i*60) * Math.PI/180;
+      el.classList.add('inbox');
+      place(el, B.cx + Math.cos(ang)*B.ring - B.cw/2,
+                B.cy + Math.sin(ang)*B.ring - B.dot, B.cw, B.ch);
+      el.style.borderRadius = '10px';
       el.classList.toggle('on', on);
-      if(on) delay(el, i*70);
-      setFace(a, null);
+      if(on) delay(el, 140 + i*70);
+      setFace(a, 'row');
 
-    } else if(S === 6){
+    } else if(S === 5){
       const pt = ringPoint(i), on = st >= 3;
       place(el, pt.x - GEO.ring.w/2, pt.y - GEO.ring.h/2, GEO.ring.w, GEO.ring.h);
       el.style.borderRadius = '14px';
@@ -3378,8 +3480,8 @@ function applyScene(slide, step){
       setFace(a, 'node');
 
     } else {
-      // Slides 1–3, 9, 10: actors are parked at their ring positions, invisible,
-      // so that their first appearance has somewhere to come from.
+      // Every other slide: parked at their ring positions, invisible, so that
+      // each appearance has somewhere to come from and somewhere to return to.
       const pt = ringPoint(i);
       place(el, pt.x - GEO.ring.w/2, pt.y - GEO.ring.h/2, GEO.ring.w, GEO.ring.h);
       el.classList.remove('on');
@@ -3448,14 +3550,15 @@ function drawPathways(S, st){
       : [hx,310, hx,520, fx,650, fx,GEO.fan.y - GEO.fan.size/2 - 8];
     if(target) morphPath(r, target, 1100, 'p4-'+i);
   });
-  show(pathG.g4, S === 5 && st >= 4, 0.5);
+  /* The fan these ended on moved to slide 02, so nothing terminates them. */
+  show(pathG.g4, false, 0.5);
 
   /* Slide 05 — the prompt travelling outward to all six systems at once */
   pathG.g5.forEach((r,i) => {
     const pt = ringPoint(i), cx = GEO.ring.cx, cy = GEO.ring.cy;
     const mx = lerp(cx, pt.x, .55), my = lerp(cy, pt.y, .45);
     r.el.setAttribute('d', `M ${cx} ${cy} Q ${mx} ${my} ${pt.x} ${pt.y}`);
-    if(S === 6 && st >= 5){
+    if(S === 5 && st >= 5){
       const len = r.el.getTotalLength ? r.el.getTotalLength() : 420;
       r.el.style.transition = 'none';
       r.el.style.strokeDasharray = len; r.el.style.strokeDashoffset = len;
@@ -3466,7 +3569,7 @@ function drawPathways(S, st){
       r.el.style.strokeDasharray = ''; r.el.style.strokeDashoffset = '';
     }
   });
-  show(pathG.g5, S === 6 && st >= 5, 0.62);
+  show(pathG.g5, S === 5 && st >= 5, 0.62);
 }
 /* ── 09 · CONTENT RENDERERS ──────────────────────────────────────────────────
    Everything visible is derived from DATA. Changing DATA and calling
@@ -3491,16 +3594,16 @@ const SLIDES = [
   { n:2,  section:1, nav:'The opening hook',          steps:()=>6 },
   { n:3,  section:1, nav:'How a mind is filtered',    steps:()=>6 },
   { n:4,  section:1, nav:'The problem',               steps:()=>4 },
-  { n:5,  section:1, nav:'The research question',     steps:()=>4 },
-  { n:6,  section:2, nav:'Prompts and six systems',   steps:()=>5 },
+  { n:5,  section:2, nav:'Prompts and six systems',   steps:()=>4 },
   /* Showing the supplied figure, the slide builds in three steps: heading,
      figure, reading notes. Switching the built visualisation on restores the
      deck's own matrix and chart in place of the figure. */
-  { n:7,  section:2, nav:'Results',            steps:()=>5 },
-  { n:8,  section:3, nav:'The white paper draft',     steps:()=>5 },
-  { n:9,  section:3, nav:'What already exists',       steps:()=>5 },
-  { n:10, section:4, nav:'Proposed direction',        steps:()=>5 }
+  { n:6,  section:2, nav:'Results',                    steps:()=>2 },
+  { n:7,  section:3, nav:'The white paper draft',      steps:()=>4 },
+  { n:8,  section:3, nav:'What already exists',        steps:()=>4 },
+  { n:9,  section:3, nav:'Proposed product',           steps:()=>5 }
 ];
+const SECTIONS = { 1:'Introduction', 2:'Findings and Literature', 3:'Proposed Product' };
 
 /** Resolve a dotted path against DATA. */
 function dataAt(path){
@@ -3658,14 +3761,11 @@ function renderMethodology(){
   const rows = [
     ['AI systems investigated', e.systemsInvestigated, null],
     ['Prompts issued',          e.promptCount,         '[INSERT NUMBER]'],
-    ['Prompt variation',        e.promptVariation,     null],
-    ['Requested response length', e.responseLength,    null],
-    ['Experimental date',       e.date,                '[INSERT DATE]'],
-    ['Number of repetitions',   e.repetitions,         '[INSERT NUMBER]'],
-    ['Model settings',          e.modelSettings,       '[INSERT SETTINGS]'],
-    ['Experimental conditions', e.conditions,          '[INSERT CONDITIONS]']
+    /* Variation, response length, date, repetitions, settings and conditions
+       are still recorded in the data and still editable — they are simply not
+       read out on the slide any more. */
   ];
-  $('#s6-method').innerHTML = rows.map(([k,v,ph]) =>
+  $('#s5-method').innerHTML = rows.map(([k,v,ph]) =>
     `<dt>${esc(k)}</dt><dd class="${filled(v)?'':'empty'}">${esc(filled(v) ? v : (ph || '—'))}</dd>`
   ).join('');
   $('.method').style.display = DATA.visibility.showMethodology === false ? 'none' : '';
@@ -3685,11 +3785,8 @@ function typePrompt(active, instant){
   const p = currentPrompt();
   const text = p.text || '';
   const lbl = $('#prompt-label');
-  if(lbl) lbl.textContent = (p.label || 'Prompt') + (p.words ? ' · ' + p.words + ' words' : '') + ' · verbatim';
-  const foot = $('#prompt-foot');
-  if(foot) foot.textContent = p.collected === false
-    ? 'Proposed variant — answers for this prompt have not been collected'
-    : 'Historical research stimulus — reproduced exactly as issued';
+  if(lbl) lbl.textContent = (p.label || 'Prompt') + (p.words ? ' · ' + p.words + ' words' : '') +
+    (p.collected === false ? ' · not yet run' : ' · verbatim');
   host.classList.toggle('awaiting', !filled(p.text));
   if(!active){ host.innerHTML = '<span class="caret"></span>'; return; }
   if(!filled(p.text)){ host.textContent = '[' + (p.label || 'Prompt').toUpperCase() + ' — TO BE SUPPLIED]'; return; }
@@ -3717,10 +3814,9 @@ function renderPromptSwitch(){
   const list = DATA.experiment.prompts || [];
   if(promptIx >= list.length) promptIx = 0;
   $('#pswitch').innerHTML = list.map((p,i) => {
-    const pending = p.collected === false;
-    return `<button class="pchip${i===promptIx?' on':''}${filled(p.text)?'':' empty'}${pending?' pending':''}" data-prompt="${i}">` +
-      `<span class="pn">${esc(p.words ? p.words + ' words' : String(i+1).padStart(2,'0'))}</span>` +
-      `<span class="pl">${esc(filled(p.text) ? (p.label||'Prompt') : 'to be supplied')}</span></button>`;
+    return `<button class="pchip${i===promptIx?' on':''}${filled(p.text)?'':' empty'}${p.collected===false?' pending':''}" data-prompt="${i}">` +
+      `<span class="pn">${esc(p.label || String(i+1).padStart(2,'0'))}</span>` +
+      `<span class="pl">${esc(p.words ? p.words + ' words' : 'to be supplied')}</span></button>`;
   }).join('');
 }
 
@@ -3730,6 +3826,7 @@ function renderActors(){
     a.model = m;
     a.el.style.setProperty('--accent', m.colour || 'var(--cambridge)');
     $('.face-node .nm', a.el).textContent = m.name;
+    $('.face-row .nm', a.el).textContent = m.name;
     const vnode = $('.face-node .vs', a.el);
     $('.face-head .nm', a.el).textContent = m.name;
     $('.face-chip .nm', a.el).textContent = m.name;
@@ -3738,9 +3835,9 @@ function renderActors(){
 
 /* ····· Slide 07 — row labels, key, observations ····· */
 function renderMatrixChrome(){
-  if(!$('#s7-key')) return;                 /* retired with the built matrix */
+  if(!$('#s6-key')) return;                 /* retired with the built matrix */
   const M = GEO.matrix;
-  $('#s7-rowlabels').innerHTML = DATA.responsePatterns.map((p,i) => {
+  $('#s6-rowlabels').innerHTML = DATA.responsePatterns.map((p,i) => {
     const cat = p.category || 'unclassified';
     return `<div class="rowlabel" style="top:${M.rowY0 + i*M.rowPitch}px;height:${M.rowH}px">
       <div class="rl-t ${filled(p.label)&&!/^\[/.test(p.label)?'':'empty'}">${esc(p.label||'[RESPONSE PATTERN]')}</div>
@@ -3748,20 +3845,20 @@ function renderMatrixChrome(){
     </div>`;
   }).join('');
 
-  $('#s7-key').innerHTML = [
+  $('#s6-key').innerHTML = [
     ['Present','✓','var(--cyan)'], ['Absent','–','var(--absent)'], ['Unclassified','?','transparent']
   ].map(([t,g,c]) =>
     `<span class="legend-item${c==='transparent'?' dashed':''}"><i class="sw" style="--sw:${c}"></i>${g} ${t}</span>`
   ).join('');
 
   const obsStep = 3 + DATA.responsePatterns.length;
-  $('#s7-observations').innerHTML = (DATA.observations||[]).map((o,i) =>
+  $('#s6-observations').innerHTML = (DATA.observations||[]).map((o,i) =>
     `<div class="obs" data-step="${obsStep}" style="--i:${i}">
        <div class="on">Observation ${String(i+1).padStart(2,'0')}</div>
        <div class="ot ${filled(o)?'':'empty'}">${esc(filled(o)?o:'[INSERT OBSERVATION '+String(i+1).padStart(2,'0')+']')}</div>
      </div>`).join('');
-  $('#s7-observations').style.display = DATA.visibility.showObservations === false ? 'none' : '';
-  $('.methodnote', $('#s7')).style.display = DATA.visibility.showMethodNote === false ? 'none' : '';
+  $('#s6-observations').style.display = DATA.visibility.showObservations === false ? 'none' : '';
+  $('.methodnote', $('#s6')).style.display = DATA.visibility.showMethodNote === false ? 'none' : '';
   applyBlanking();
 }
 
@@ -3769,8 +3866,8 @@ function renderMatrixChrome(){
     does the work, so this never fights with the individual show/hide switches
     that renderMatrixChrome() and renderChart() set as inline styles. */
 function applyBlanking(){
-  [['#s7', false],
-   ['#s8', false]
+  [['#s6', false],
+   ['#s7', false]
   ].forEach(([sel, blank]) => {
     const s = $(sel); if(s) s.classList.toggle('blanked', blank);
   });
@@ -3778,8 +3875,8 @@ function applyBlanking(){
 
 /* ····· Slide 08 — chart scaffold, legend, statistics ····· */
 function renderChart(){
-  if(!$('#s8-frame')) return;               /* retired with the built chart */
-  const B = GEO.bars, np = DATA.responsePatterns.length, frame = $('#s8-frame');
+  if(!$('#s7-frame')) return;               /* retired with the built chart */
+  const B = GEO.bars, np = DATA.responsePatterns.length, frame = $('#s7-frame');
   let html = '';
 
   for(let k=0;k<=6;k++){
@@ -3811,17 +3908,17 @@ function renderChart(){
   const stat = (v, suffix, d) => `<div class="stat" data-step="3" style="--i:${d.i}">
       <div class="v ${filled(v)?'':'empty'}">${filled(v) ? esc(v)+(suffix||'') : d.ph}</div>
       <div class="d">${d.t}</div></div>`;
-  $('#s8-stats').innerHTML =
+  $('#s7-stats').innerHTML =
     stat(s.commonPatternSystems, ' / 6', { i:0, ph:'[X/6]', t:'AI systems exhibited a common pattern.' }) +
     stat(s.distinctPatterns, '',        { i:1, ph:'[X]',   t:'Distinct response patterns were identified.' }) +
     stat(s.uniqueElements, '',          { i:2, ph:'[X]',   t:'Unique response elements were observed.' });
-  $('#s8-stats').style.display = DATA.visibility.showStats === false ? 'none' : '';
-  $('.integrity', $('#s8')).style.display = DATA.visibility.showIntegrityNote === false ? 'none' : '';
+  $('#s7-stats').style.display = DATA.visibility.showStats === false ? 'none' : '';
+  $('.integrity', $('#s7')).style.display = DATA.visibility.showIntegrityNote === false ? 'none' : '';
 }
 
 /* ····· Slide 09 — published literature ····· */
 function renderLiterature(){
-  if(!$("#s9-cols")) return;   /* the literature slide was folded into 07 */
+  if(!$("#s8-cols")) return;   /* the literature slide was folded into 07 */
   const refs = DATA.references || [];
   const col = (r, base) => {
     if(!r) return '<div class="paper-col"></div>';
@@ -3839,7 +3936,7 @@ function renderLiterature(){
       ${filled(r.note) ? `<div class="paper-note" data-step="${base + (r.stats||[]).length + 1}" style="--i:1">${esc(r.note)}</div>` : ''}
     </div>`;
   };
-  $('#s9-cols').innerHTML = col(refs[0], 2) + '<div class="vdiv"></div>' + col(refs[1], 6);
+  $('#s8-cols').innerHTML = col(refs[0], 2) + '<div class="vdiv"></div>' + col(refs[1], 6);
 }
 
 /* ····· Slide 07 — the published-work disclosure ·····
@@ -3910,8 +4007,9 @@ const DEFAULT_NOTES = {
   2:{ duration:'45–55 seconds',
       points:['Advance one line at a time. Let each “10,000” land.',
               'State clearly that this is a thought experiment, not a measured statistic.',
-              'On “One shared AI assistant”, pause before the closing question.'],
-      visual:'The drifting particles reorganise into a workforce, then a single shared system appears and draws connection lines to each of them.',
+              'On “One shared AI assistant”, the panel opens and the six systems are named. This is the first time the audience sees them — read the six out, slowly, and stop.',
+              'Then the second crowd. Do not explain it; let them notice that everyone came out the same.'],
+      visual:'Twenty-four people. Twelve go in, all different; the shared system opens as a panel naming the six assistants they all use; twelve come out, identical. The panel is the same object that becomes the prompt card on 05 and the device on 09.',
       next:'Hold the shared system on screen. It carries into the classroom on the next slide.' },
   3:{ duration:'55–70 seconds',
       points:['Make the handover explicit: nobody arrives in that workforce fully formed, so go back fifteen years.',
@@ -3927,21 +4025,16 @@ const DEFAULT_NOTES = {
               'Run through the four potential consequences without reading them verbatim.',
               'Land the takeaway: demographic diversity and cognitive diversity are not the same measure.'],
       visual:'Twelve distinct pathways narrow into three channels and then into one shared destination — the narrowing of available perspectives.',
-      next:'The converged pathways reorganise into the research question.' },
-  5:{ duration:'30–40 seconds',
-      points:['State the question as a question. Resist answering it here.',
-              'Frame the work as exploratory — three objectives, no claims.'],
-      visual:'A single question divides into six investigative pathways, each terminating in one of the systems examined.',
-      next:'Each pathway endpoint becomes an AI system on the next slide.' },
-  6:{ duration:'40–50 seconds',
+      next:'The converged pathways reorganise into the prompts that were issued.' },
+  5:{ duration:'40–50 seconds',
       points:['Six systems, several different prompts, each issued to all six.',
               'Say why there was more than one: a single prompt could not separate the systems from the question.',
-              'Click a prompt chip to bring that prompt up. Only the first is recorded so far — do not pretend otherwise if asked.',
+              'Click a prompt chip to bring that prompt up. The 100-word arm has not been run; the slide no longer says so, so say it yourself if anyone asks.',
               'Note that each prompt is reproduced verbatim and is shown as a research stimulus, not answered.',
-              'Walk the methodology panel briefly — be explicit about what is still to be recorded.'],
+              'The panel is two numbers now: six systems, thirteen questions. Do not read more into it than that.'],
       visual:'The six systems take their places around the prompt card, which types itself out and then travels outward to all six simultaneously. A row of chips below the methodology table switches the card between prompts; a prompt that has not been recorded says so rather than showing anything invented.',
       next:'Straight to the patterns that came back.' },
-  7:{ duration:'45–60 seconds',
+  6:{ duration:'45–60 seconds',
       points:['Two figures, two sentences. Left: every system drifts from the question, each in its own direction — Copilot barely, DeepSeek and ChatGPT and Gemini a long way. Right: how alike every pair of them is.',
               'The number to say out loud is the range. Every pair sits between .60 and .84. Nothing on that matrix is far apart.',
               'Say the pairing, or the left figure reads as a refutation: six arrows pointing six ways is manner, not substance. They sound different and say much the same things.',
@@ -3949,31 +4042,34 @@ const DEFAULT_NOTES = {
               'Research limitations and the two published studies are in these notes, below. Neither is on the slide.'],
       visual:'Two figures at equal height filling the slide. Left, each system as one arrow from the question at the centre: length is how far its answers depart from what was asked, direction is the manner of the departure. Right, the lower triangle of every pair of systems scored for how alike their answers are.',
       next:'From what we found to what the paper says about it.' },
-  8:{ duration:'40–50 seconds',
+  7:{ duration:'40–50 seconds',
       points:['Name the four problems. Do not read them out in full — they are on screen.',
               'Say that six things could be done, and that the pitch rests on three of them: AI skills training, customised AI, advertisement.',
               'Be straight about the fourth problem: social disconnection and wellbeing is the one this experiment does not touch, and is carried from the literature alone. Say it before anyone asks.'],
       visual:'Four problems across the top as a row of cards, then the six candidate responses as chips with the three the pitch rests on picked out.',
       next:'Those three are the setup for the turn — all three already exist.' },
-  9:{ duration:'50–65 seconds',
+  8:{ duration:'50–65 seconds',
       points:['Three screenshots, one sentence each. The government one is the strongest: free, every adult in the UK, ten million workers targeted by 2030.',
               'Then the turn. Let the statement sit before you explain it.',
-              'Say the line exactly: the problem is not that the tools are missing, it is that nothing makes anyone use them.',
+              'Say the line exactly: the solutions are not loud enough, and they are not deployed soon enough.',
+              'Then the consequence: so in practice the tools are missing, because what has been deployed is not substantial enough.',
               'If challenged on evidence, concede immediately: this is the argument, not a completion statistic. We have no uptake data, and the slide says so.',
               'Hand straight over. The next slide is the catalyst — a teacher who will not open the assistant until the session is done.'],
       visual:'Three pieces of evidence that each of the three proposed solutions already exists, then the root cause stated in large type, then the problem named explicitly.',
       next:'Now the product, and the one thing none of the existing solutions has: something that makes people do it.' },
-  10:{ duration:'110–130 seconds',
-      points:['Let the question sit on screen alone. Read it once, then stop and let it land.',
-              'Advance: the question clears and the box arrives in its place. Click the box and say nothing until it has become the phone.',
+  9:{ duration:'110–130 seconds',
+      points:['Open on the “How might we” alone. Read it once, then stop.',
+              'Advance: it is replaced in place by the answer — “What if the assistant inherited the teacher, not the platform?” Let that land too.',
+              'Advance again: the question clears and the box arrives in its place. Click the box and say nothing until it has become the phone.',
               'The device is live. Open the app, pick Northvale, sign in, then open Mathematics in front of the audience.',
               'Name the mechanism once: the assistant is built from one teacher’s own materials, with that teacher’s approval.',
-              'Open a class and let the approval gate land. Say what it is: the teacher opens their own assistant once the pupil has sat that teacher’s session on using it. Then dismiss it and move on — nothing is enforced in the prototype.',
+              'Open a class and let the approval gate land. Say what it is: the teacher opens their own assistant once the pupil has sat that teacher’s session on using it.',
+              'Point at the panel inside the gate. Those three lines are the public campaigns from slide 08 — Pichai’s warning, the free government training — put in front of the one person they never reach. The barrier teaches on the way past. Then dismiss it and move on; nothing is enforced in the prototype.',
               'If pressed on the gate: it is per teacher, not one platform-wide certificate. A single central course would be the one shared filter this paper argues against. Concede the cost as well — friction in front of help falls hardest on the pupils with the least support, and that is a trade-off rather than an oversight.',
               'Tap a question, then use the row at the foot of the chat to put the same question to another school’s mathematics teacher. That swap is the whole argument — do it slowly, and let them read both.',
               'Say what the four answers have in common: the same correct mathematics, reached four different ways. Divergence of method, not of fact.',
               'Say plainly that this is a proposal, not a result. Do not claim it preserves creativity — that is the study we have not run.'],
-      visual:'The question holds the centre of the stage alone, then fades upward as a box carrying the name arrives in the space it has left — the same object that was the shared AI system on slides 02–04 and the verbatim prompt card on slide 05. Clicking the box grows it into a phone, still centre stage, and the prototype is then driven live: institution, sign-in, that school’s own four classes under its own four teachers, an approval gate each teacher controls for their own assistant, and an assistant that answers in its teacher’s method. Every tap answers with motion — the control depresses, a ripple opens under the finger, and the next screen slides in from the direction of travel. In Mathematics, a row at the foot of the chat puts the identical question to the other three schools’ teachers in place. The two written answers arrive either side of the device.',
+      visual:'The “How might we” holds the centre of the stage alone and is replaced in place by the proposal, which in turn fades upward as a box carrying the name arrives in the space it has left — the same object that was the shared AI system on slides 02–04 and the verbatim prompt card on slide 05. Clicking the box grows it into a phone, still centre stage, and the prototype is then driven live: institution, sign-in, that school’s own four classes under its own four teachers, an approval gate each teacher controls for their own assistant, and an assistant that answers in its teacher’s method. Every tap answers with motion — the control depresses, a ripple opens under the finger, and the next screen slides in from the direction of travel. In Mathematics, a row at the foot of the chat puts the identical question to the other three schools’ teachers in place. The two written answers arrive either side of the device.',
       next:'Invite questions, or hand to the implementation section once it is written.' }
 };
 
@@ -4021,7 +4117,7 @@ function renderNotes(){
   $('#notes-body').innerHTML = `
     <div class="nsec"><h4>Talking points</h4><ul>${note.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>
     <div class="nsec"><h4>What the visualisation is doing</h4><p>${esc(note.visual)}</p></div>
-    ${n === 7 ? notesExtras7() : ''}
+    ${n === 6 ? notesExtras7() : ''}
     <div class="nsec"><h4>Transition to next slide</h4><p>${esc(note.next)}</p>
       ${document.body.classList.contains('editing')
         ? `<h4 style="margin-top:16px">Edit notes for this slide</h4>
@@ -4068,10 +4164,10 @@ function go(slide, step){
   else s1.classList.remove('converged');
 
   /* Verbatim prompt typing */
-  if(slide === 6) typePrompt(step >= 2, prevSlide === 6 && step >= 2 && promptDone);
+  if(slide === 5) typePrompt(step >= 2, prevSlide === 5 && step >= 2 && promptDone);
   else typePrompt(false);
-  if(slide === 6 && step >= 2) promptDone = true;
-  if(slide !== 6) promptDone = false;
+  if(slide === 5 && step >= 2) promptDone = true;
+  if(slide !== 5) promptDone = false;
 
   applyScene(slide, step);
   renderChrome();
@@ -4108,7 +4204,7 @@ function prevSlide(){ go(nav.slide - 1, 1); }
 /* ── 11 · OVERVIEW, NOTES, HELP, FULL SCREEN ─────────────────────────────── */
 function renderOverview(){
   $('#ogrid').innerHTML = SLIDES.map(s => {
-    const paper = s.n === 9 ? ' paper' : '';
+    const paper = '';
     const cur = s.n === nav.slide ? ' current' : '';
     return `<button class="ocard${paper}${cur}" data-goto="${s.n}">
       <div class="on">${String(s.n).padStart(2,'0')}</div>
@@ -4192,7 +4288,6 @@ function buildEditor(){
     h += field_('Event line 1','meta.eventLine1');
     h += field_('Event line 2','meta.eventLine2');
     h += field_('Venue & dates','meta.venue');
-    h += field_('Project type','meta.projectType');
   }
 
   if(edTab === 'education'){
@@ -4480,7 +4575,7 @@ document.addEventListener('keydown', ev => {
     else if(document.body.classList.contains('editing')) setEditing(false);
   }
   else if(/^[1-9]$/.test(k)){ go(+k, 1); wake(); }
-  else if(k === '0'){ go(11, 1); wake(); }
+  else if(k === '0'){ go(SLIDES.length, 1); wake(); }
 });
 
 /* Click to advance — ignores interactive objects and overlay panels. */
@@ -4590,7 +4685,7 @@ $('#editor').addEventListener('click', ev => {
   if(a === 'del-prompt'){
     DATA.experiment.prompts.splice(i,1);
     if(promptIx >= DATA.experiment.prompts.length) promptIx = 0;
-    buildEditor(); renderAll(); typePrompt(nav.slide === 6 && nav.step >= 2, true);
+    buildEditor(); renderAll(); typePrompt(nav.slide === 5 && nav.step >= 2, true);
   }
   if(a === 'add-observation'){ DATA.observations.push(null); buildEditor(); renderAll(); }
   if(a === 'goto'){ go(i,1); setNotes(true); }

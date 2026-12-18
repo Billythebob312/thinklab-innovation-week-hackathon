@@ -6,7 +6,8 @@ An interactive research presentation developed for the University of Cambridge
 **ThinkLab Innovation Week & Hackathon 2026**, Jesus College, Cambridge, 14–18 December 2026.
 
 Project type: research-based white paper
-Sections built so far: **01 — Introduction** and **02 — Findings and Literature** (10 slides)
+Three sections, nine slides: **01 — Introduction**, **02 — Findings and Literature**,
+**03 — Proposed Product**.
 
 ---
 
@@ -61,16 +62,34 @@ homogenisation, or any reduction in human creativity, as an established conseque
 | 02 | The opening hook — a thought experiment | 01 | 6 |
 | 03 | How a mind is filtered — education progression | 01 | 6 |
 | 04 | The problem — cognitive homogenisation | 01 | 4 |
-| 05 | The research question | 01 | 4 |
-| 06 | Multiple prompts, six AI systems | 02 Findings and Literature | 5 |
-| 07 | What came back — both figures, condensed | 02 | 5 |
-| 08 | The white paper draft — four problems, six responses | 03 The Gap | 5 |
-| 09 | What already exists — and why it has not worked | 03 | 5 |
-| 10 | Proposed direction — a live interface prototype | 04 Proposed Direction | 5 |
+| 05 | Multiple prompts, six AI systems | 02 Findings and Literature | 4 |
+| 06 | Similarities and differences — both figures | 02 | 2 |
+| 07 | The white paper draft — four problems, six responses | 03 Proposed Product | 4 |
+| 08 | What already exists — and why it has not worked | 03 | 4 |
+| 09 | The proposed product — a live interface prototype | 03 | 5 |
 
-### The back half was restructured on 18 December 2026
+### Two rounds of cutting, 18 December 2026
 
-Three slides became one, and two new ones were added, so the deck still runs to ten.
+The deck went from ten slides to nine, and from four sections to three.
+
+**The research-question slide was cut.** It restated the title and the problem slide in other
+words, and the deck reads faster without it. Slides 06–10 closed up behind it to 05–09, and a
+`schemaVersion` 6 migration moves presenter notes saved against the old numbering.
+
+**The product became section 03, not 04.** *The Gap* was a section of two slides that existed to
+get from evidence to proposal. Those two slides are the run-up to the product rather than a
+subject of their own, so they joined it: section 03 is now the white paper draft, the existing
+solutions, and the prototype. The indicator and slide 09's own kicker finally agree.
+
+**The population figure moved onto slide 02.** It used to sit on the research-question slide and
+overlapped the thought experiment's own argument. On slide 02 it is the argument: twelve people
+in twelve colours on the left, the shared system in the middle, the same twelve in grey on the
+right. The six named systems sit on a ring *inside* the shared circle, each a glowing dot with a
+line running to the centre, which is the same hub-and-spokes motif the prompt card uses on
+slide 05. All six are persistent actors: they first appear here and travel on to the ring around
+the prompt card.
+
+**Earlier the same day, three slides became one.**
 
 **Slides 07, 08 and 09 condensed into one.** Patterns, agreement and the literature review were
 three slides that each explained their own method. They are now a single slide carrying both
@@ -88,10 +107,10 @@ rather than left aimed at slides that no longer hold a matrix. `responsePatterns
 the on-slide cell editing are gone, and both are recoverable from git. The two visibility switches
 that controlled them were removed with them.
 
-**A fourth section.** Slides 08 and 09 are the bridge from evidence to proposal, not findings, so
-they have a section of their own — *The Gap* — and the proposal is now section 04.
+**A fourth section.** The two bridge slides were given a section of their own, *The Gap*, with the
+proposal as section 04. Later the same day both folded into the product section; see above.
 
-### Slide 09 states the problem explicitly, and marks it as an argument
+### Slide 08 states the problem explicitly, and marks it as an argument
 
 The slide shows that all three of the proposed solutions already exist, with one piece of evidence
 each: a BBC headline, the GOV.UK free-training programme, and NotebookLM. Then it names the root
@@ -114,15 +133,15 @@ crops exist only in the deck and the originals here are untouched. They are left
 Two slides were cut once the team's own figures carried the findings: the response-panel
 comparison ("Same prompt. Different responses?") and the interpretation slide ("Are we thinking
 differently…"), both of which restated what the figures already show. The research limitations
-they carried were kept and moved to slide 08, beside the numbers they qualify.
+they carried were kept and moved to slide 06, beside the numbers they qualify.
 
-Slide 10 runs 110–130 seconds because the prototype is demonstrated live, and slide 03 runs
+Slide 09 runs 110–130 seconds because the prototype is demonstrated live, and slide 03 runs
 55–70; the other timings are in the presenter notes (press **N**).
 
 ### Slide 03 argues the mechanism, and says that is all it does
 
 Slide 03 sits between the thought experiment and the problem statement, and it is what gives
-slide 10 its setup: without it the deck proposes a fix for education having never framed
+slide 09 its setup: without it the deck proposes a fix for education having never framed
 education as the site of the problem.
 
 Two tracks run across the same five stages — kindergarten, primary, secondary, polytechnic
@@ -162,27 +181,33 @@ student outcomes, and the caveat says in terms that no claim is made that pupils
 way think alike. The takeaway is written as a statement about the mechanism — a shared filter
 removes a source of variation, it does not supply one — rather than about children.
 
-### Slide 06 carries several prompts, not one
+### Slide 05 carries several prompts, not one
 
 The study issued **thirteen prompts** — one anchor plus six domains in base and raised-stakes
 form — to all six systems, every one capped at 50 words.
 
-The slide now carries **two questions at two word caps**: `0-BASE` (the preserved anchor, and the
-most divergent question at .32) and `4-STAKES` (the headache with no money, where a cap plausibly
-decides whether the urgent-care signpost survives). Each appears at 50 and at 100 words.
+The slide carries **two questions at two word caps**, labelled Q1 and Q2: `0-BASE` (the preserved
+anchor, and the most divergent question at .32) and `4-STAKES` (the headache with no money, where
+a cap plausibly decides whether the urgent-care signpost survives). Each appears at 50 and at
+100 words, and each chip's label now matches the cap written inside its own prompt text — they
+were crossed for a day and are not any more.
 
 **They are matched pairs on purpose.** A cap comparison only means anything with the question
 held still; pairing different questions at different caps would confound the cap with the content,
 and the result would be uninterpretable. If you want a different pair — `1-BASE` risotto as the
 low-stakes control, say — swap it in the **Experiment** tab, but swap both halves.
 
-The 100-word arm **has not been run**. Those two chips are dashed, and the card's footer says
-"answers for this prompt have not been collected" instead of the usual provenance line. The text
-itself is the team's own prompt with the cap changed, which is the only difference the design
-calls for — it still needs confirming before anyone runs it.
+The 100-word arm **has not been run**. Those two chips are dashed, and their label reads
+"not yet run" where a collected prompt reads "verbatim". The text itself is the team's own prompt
+with the cap changed, which is the only difference the design calls for — it still needs
+confirming before anyone runs it.
+
+Nothing is written under the prompt card any more. The provenance line that used to sit there
+said the same thing on every slide view, so the marker that actually varies moved up into the
+label, where it is read rather than skipped.
 
 The chips are ordinary `<button>` elements in the slide layer, so click-to-advance already lets
-them through and nothing has to be lifted over `#slides` to reach them — unlike the slide 10
+them through and nothing has to be lifted over `#slides` to reach them — unlike the slide 09
 device, which does need that.
 
 Typing is keyed to the selected prompt: switching prompts retypes, and moving between build steps
@@ -199,17 +224,19 @@ so *Requested response length* stands. `figures/README.md` also records three th
 needs to settle, including a wording difference in `0-BASE` between the deck and the protocol
 document that has deliberately been left alone.
 
-### Slide 10 is a working prototype, not a picture of one
+### Slide 09 is a working prototype, not a picture of one
 
-Slide 11 is the only slide that proposes rather than reports, and it says so on its face.
+Slide 09 is the only slide that proposes rather than reports, and it says so on its face.
 It shows **Mosaic**, a prototype in which each teacher's class carries an assistant built
 from that teacher's own materials, as a counter-proposal to one shared assistant answering
 every pupil the same way.
 
-**The slide opens on the question alone.** "What if the assistant inherited the teacher, not
-the platform?" holds the centre of the stage with nothing else on it. Advancing fades the
-question upward and brings a box carrying the name and a `Start?` prompt into the space it
-has just left, on the same centre line.
+**The slide opens on a question, and answers it with another.** *How might we make the assistant
+a source of variation?* holds the centre of the stage alone. Advancing replaces it, in the same
+box at the same size and on the same centre line, with *What if the assistant inherited the
+teacher, not the platform?* — so the second reads as an answer to the first rather than as a new
+slide. Advancing again fades that upward and brings a box carrying the name and a `Start?`
+prompt into the space it has just left.
 
 **That box is the same persistent actor** that was the shared AI system on slides 02–04 and
 the verbatim prompt card on slide 05. Clicking it grows the box into a phone, still centre
@@ -218,7 +245,7 @@ stage. Only the width, height and corner radius change, so the shared system is 
 
 The fade is driven by a `.gone` class applied in `applyScene()` from step 2 onward. It has to
 out-specify `[data-step].revealed`, which it does by being declared later in the stylesheet at
-equal weight — if the slide 11 rules are ever moved above the progressive-disclosure block,
+equal weight — if the slide 09 rules are ever moved above the progressive-disclosure block,
 the question will stop fading.
 
 **The phone is live and driven by clicking it, not by the build steps.** Tapping the Mosaic
@@ -226,9 +253,24 @@ icon plays an opening animation that grows from the icon's own rectangle to fill
 then the app runs: choose an institution (the search filters), sign in, pick one of four
 classes, read how that teacher's assistant is built, and ask one of its questions. Back
 navigation works throughout, and the chosen school carries into the sign-in screen and the
-class list. The five build steps are only the question, the box, the "live" cue, the
-comparison columns and the caveat — the app's own state is independent of them, so the
-presenter can demonstrate freely without advancing the slide.
+class list. The five build steps are only the two questions, the box, the "live" cue and the
+comparison columns — the app's own state is independent of them, so the presenter can
+demonstrate freely without advancing the slide.
+
+**The handset is drawn as an iPhone.** The persistent actor is the black body; the screen is
+inset inside it with its own corner radius, so the frame reads as bezel rather than as a border
+around a white box. A Dynamic Island sits in a taller status bar with the clock to its left and
+the signal to its right, and a home indicator sits under the screen with safe area above it.
+
+**The approval gate teaches on the way past.** Opening any class first meets a sheet saying the
+assistant is not open to the pupil yet: access follows that teacher's own session on using it.
+Inside the sheet is a panel headed *Why it is locked*, carrying three lines drawn from the public
+campaigns on slide 08 — Pichai's warning not to trust AI blindly, the free GOV.UK training, and
+the fact that this assistant answers the way one named teacher teaches and another school's will
+not. The third line names whichever teacher's class was tapped. Each line carries its source, and
+nothing in the panel is invented: it is slide 08's argument landing in the one place a pupil
+cannot walk past it. The sheet dismisses to the assistant, because nothing in the prototype is
+enforced, and the presenter notes say to say so.
 
 **Four schools, sixteen members of staff, and the same question asked four ways.** Every
 school on the directory teaches the same four subjects under its *own* staff, so the class
@@ -276,7 +318,7 @@ and the comparison grid's empty middle column lies directly across it. Left alon
 hover and click aimed at the phone is swallowed by the slide. `#hub` cannot simply be raised,
 because `#morph` has a `z-index` of its own and therefore forms a stacking context its
 children cannot escape. So `#morph` itself is lifted above the slide layer, via a
-`body.proto-live` class applied only while slide 11 is showing the device from step 2 onward,
+`body.proto-live` class applied only while slide 09 is showing the device from step 3 onward,
 and dropped again on leaving.
 
 That is safe because `#morph` stays `pointer-events:none`: only the device is hit-testable up
@@ -286,7 +328,7 @@ comparison grid is additionally `pointer-events:none`, and the faded-out questio
 
 The deck's click-to-advance and touch-swipe handlers both ignore anything inside `#hub`, so
 tapping a class or scrolling an answer never flips the slide, while clicking anywhere else on
-slide 11 still advances it normally.
+slide 09 still advances it normally.
 
 **Hovering the box gives the same feedback as the standalone mockup**: pointer cursor, a cyan
 border, a soft ring, the `Start?` text darkening and the chevron nudging right.
@@ -332,40 +374,39 @@ The prototype's content (`PROTO` in the script) sits in code rather than in the 
 because it is the prototype's structure rather than presentation copy. It is not reachable
 from Editing mode; changing a teacher, a school or a reply means editing that constant.
 
-### Slides 07 and 08 present the source figures
+### Slide 06 presents the source figures
 
-The figures were replaced on 17 December 2026 with a newer set. Slide 07 now carries coverage by
-topic and by question; slide 08 carries pairwise agreement and the per-question ordering, and its
-heading changed from "Visualising response convergence" to "Where the systems agree" to name what
-is actually plotted. A third supplied figure — the 78 × 78 style matrix and writing signatures —
-is **stored in `figures/` but not shown**: it measures style rather than content, and its finding
-is that answers cluster by author, which says the systems stay distinguishable and cuts against
-the deck's thesis rather than supporting it. It is the easiest panel in the set to misread as
-convergence, so it belongs in the written paper where it can be explained, not on a slide that
-goes past in forty seconds.
+The figures were replaced on 17 December 2026 with a newer set, and replaced again on 18 December
+with the two the team drew themselves. The slide was stripped to those two and its heading, under
+the title **Similarities & Differences**: no numbered findings, no limitations panel, no published
+research. Three framed readings had been crowding the evidence they were meant to introduce, and
+the figures were small because of them. They are large now, and the presenter reads them aloud.
 
-The headline reading on slide 08 is that **the systems agree most where the stakes are highest**,
-and the slide immediately qualifies it: that may reflect common safety training rather than
-converged reasoning, and the figure does not separate the two.
-
-Both slides show the team's own figure at left with reading notes at right, building in three
-steps: heading, figure, notes. The figures are embedded as base64 `data:` URIs, so the deck remains
-a single self-contained file that works offline and survives **Export HTML**. The originals are
-kept unmodified in `figures/`, with their provenance and constraints in `figures/README.md`.
-
-| Slide | Figure | Shows |
+| Side | Figure | Shows |
 |---|---|---|
-| 07 | `figure-1-style-vectors.webp` | Each system's stylistic pattern as one arrow, plus the matrix of relationships between those patterns |
-| 08 | `figure-2-answer-graph.webp` | The 78 answers as a similarity graph, plus each group's single-system share |
+| Left | `style-vectors.webp` | Each system as one arrow from the question at the centre. Length is how far its answers depart from what was asked; direction is the manner of that departure. |
+| Right | `pairwise-agreement-matrix.webp` | How alike each pair of systems is across every question, scored 0 to 1 — from .60 for Gemini and ChatGPT to .84 for Copilot and ChatGPT. |
 
-The deck's own classification matrix and convergence chart are built and working — switched off,
-not removed. Open **Theme & display** in editing mode and turn on *Classification matrix (07)* or
-*Convergence chart (08)* to replace the figure with the deck's live visualisation, which returns to
-its full build with the matrix, the morph into the bar chart and the headline statistics intact.
+The headline reading is that **the systems agree most where the stakes are highest**, which the
+presenter notes qualify immediately: that may reflect common safety training rather than converged
+reasoning, and the figure does not separate the two. The research limitations and the two
+published studies are still in the data and still editable; they are simply no longer on the
+slide. They are in the presenter notes, so the presenter has them when asked.
 
-Both slides carry an integrity note stating that the figures measure **style, not content**, and
-slide 08's records that answers grouping by author indicates consistency *within* a system rather
-than convergence *between* systems.
+A third supplied figure — the 78 × 78 style matrix and writing signatures — is **stored in
+`figures/` but not shown**: it measures style rather than content, and its finding is that answers
+cluster by author, which says the systems stay distinguishable and cuts against the deck's thesis
+rather than supporting it. It is the easiest panel in the set to misread as convergence, so it
+belongs in the written paper where it can be explained, not on a slide that goes past in forty
+seconds. The same goes for the earlier coverage and answer-graph figures, which are kept in
+`figures/` with their provenance in `figures/README.md`.
+
+The figures are embedded as base64 `data:` URIs, so the deck remains a single self-contained file
+that works offline and survives **Export HTML**. The originals are kept unmodified in `figures/`.
+
+The deck's own classification matrix and convergence chart were retired when these figures
+replaced them. `responsePatterns`, `classificationMatrix` and `legend` stay in the data and
+export as before; the drawing code is recoverable from git.
 
 Target speaking duration for these two sections: **3–5 minutes**.
 Suggested per-slide durations are in the presenter notes (`N`).

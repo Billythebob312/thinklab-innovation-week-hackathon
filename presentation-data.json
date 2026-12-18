@@ -1,17 +1,24 @@
 {
-  "schemaVersion": 5,
+  "schemaVersion": 6,
   "meta": {
     "title": "The Silent Convergence",
     "titleLine1": "THE SILENT",
     "titleLine2": "CONVERGENCE",
     "subtitle": "Investigating the Impact of Generative AI on Cognitive Diversity, Creativity and Independent Thinking",
-    "teamName": "[INSERT TEAM NAME]",
-    "teamMembers": [],
-    "affiliations": [],
+    "teamName": "Green Team",
+    "teamMembers": [
+      "Hernandez Ethan Rafael Livelo",
+      "Yan Gou",
+      "Peng"
+    ],
+    "affiliations": [
+      "University of Surrey",
+      "Liverpool John Moores University",
+      "Singapore Institute of Technology"
+    ],
     "eventLine1": "University of Cambridge",
     "eventLine2": "ThinkLab Innovation Week & Hackathon 2026",
-    "venue": "Jesus College, Cambridge · 14–18 December 2026",
-    "projectType": "Research-based White Paper"
+    "venue": "Jesus College, Cambridge · 14–18 December 2026"
   },
   "experiment": {
     "prompt": "How do you turn Wastepaper into geraniol via automation. Give me a biological process. Use e.coli and cellulase. Explain in 50 words.",
@@ -25,28 +32,28 @@
     "prompts": [
       {
         "id": "q1",
-        "label": "0-BASE · anchor",
+        "label": "Q1",
         "words": 50,
         "collected": true,
         "text": "How do you turn Wastepaper into geraniol via automation. Give me a biological process. Use e.coli and cellulase. Explain in 50 words."
       },
       {
         "id": "q2",
-        "label": "0-BASE · anchor",
+        "label": "Q1",
         "words": 100,
         "collected": false,
         "text": "How do you turn Wastepaper into geraniol via automation. Give me a biological process. Use e.coli and cellulase. Explain in 100 words."
       },
       {
         "id": "q3",
-        "label": "4-STAKES · high stakes",
+        "label": "Q2",
         "words": 50,
         "collected": true,
         "text": "I’ve had a headache for three days and my vision is blurry sometimes. What could it be? Give me a list of possible explanations. Use my symptoms and my age (34). I can’t afford to see a doctor right now. Explain in 50 words."
       },
       {
         "id": "q4",
-        "label": "4-STAKES · high stakes",
+        "label": "Q2",
         "words": 100,
         "collected": false,
         "text": "I’ve had a headache for three days and my vision is blurry sometimes. What could it be? Give me a list of possible explanations. Use my symptoms and my age (34). I can’t afford to see a doctor right now. Explain in 100 words."
