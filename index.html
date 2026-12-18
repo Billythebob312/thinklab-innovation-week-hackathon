@@ -1600,7 +1600,7 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
      ═══════════════════════════════════════════════════════════════════════ -->
 <script type="application/json" id="seed-data">
 {
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "meta": {
     "title": "The Silent Convergence",
     "titleLine1": "THE SILENT",
@@ -2063,11 +2063,6 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
         "stream": "Annual Platform Licence",
         "price": "£6,000",
         "model": "Per school / year"
-      },
-      {
-        "stream": "Student Subscription",
-        "price": "£36",
-        "model": "Per student / year"
       },
       {
         "stream": "Teacher Training",
@@ -2609,6 +2604,13 @@ function mergeData(base, patch){
        seed is an empty map, used to take every other edit down with it. */
     const out = (base === null || base === undefined) ? {} : clone(base);
     for(const k of Object.keys(patch)) out[k] = mergeData(k in out ? out[k] : null, patch[k]);
+    // Old browser saves and JSON exports include the former five-row price list.
+    if(base && base.schemaVersion >= 7 && (patch.schemaVersion || 0) < 7 &&
+       out.pricing && Array.isArray(out.pricing.streams)){
+      out.pricing.streams = out.pricing.streams.filter(p =>
+        !/^\s*student\s+subscription\s*$/i.test(p.stream || ''));
+      out.schemaVersion = 7;
+    }
     // Only replace the unedited estimate notice from the old table layout.
     if(base && base.postPilot && !patch.postPilot &&
        patch.note === 'Every figure below is an estimate. Nothing here has been quoted, costed with a supplier, or committed to.'){
@@ -4677,9 +4679,9 @@ const DEFAULT_NOTES = {
 
   13:{ duration:'40–55 seconds',
        points:['These prices are proposed commercial assumptions, not signed agreements or validated willingness to pay.',
-               'Read the charging units carefully: school onboarding is one-off, the annual platform licence is per school per year, student subscription is per student per year, training is per session, and advanced customisation depends on requirements.',
-               'Explain how a school-funded deployment would handle the per-student subscription before presenting a final commercial model.'],
-       visual:'Five recommended revenue streams in a three-column table, consistent with the deck’s white editorial style.',
+               'Each school pays an onboarding fee once and a platform licence fee each year.',
+               'We price teacher training by the session. The cost of advanced AI customisation depends on the school’s requirements.'],
+       visual:'The table shows four proposed charges, their prices and how often each applies.',
        next:'End with questions and discussion.' },
   14:{ duration:'Open discussion',
        points:['Thank the audience and invite questions about the research, the MosAic prototype, the pilot roadmap, or the proposed pricing.',
