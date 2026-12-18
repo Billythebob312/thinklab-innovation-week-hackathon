@@ -69,7 +69,7 @@ homogenisation, or any reduction in human creativity, as an established conseque
 | 09 | The proposed product — a live interface prototype | 03 | 5 |
 | 10 | Why it works — the quote, and slide 02 reversed | 03 | 5 |
 | 11 | Business case — who pays and who uses it | 04 Business Case | 4 |
-| 12 | Product roadmap — a costed pilot | 04 | 3 |
+| 12 | Product roadmap — a costed pilot | 04 | 2 |
 
 ### The product sections, 18 December 2026
 
@@ -85,17 +85,32 @@ the student, it carries all three solutions) came off the slide and went into th
 presenter notes. The SIT anecdote stays, set quiet, labelled anecdotal above and
 qualified below.
 
-**11 · Business case.** Field, customer and end user as three cards — the point being
-that the customer and the end user are different people. Then why each party moves, the
-takeaway, and a caveat naming what is not modelled: licence terms, per-seat pricing and
-the procurement route.
+**11 · Business case.** *Example* field, customer and end user as three cards — the point
+being that the customer and the end user are different people, and that education is the
+example worked through rather than the whole claim. Then why each party moves, and the
+takeaway.
 
 **12 · Product roadmap.** One table, with the estimate warning above it rather than in a
-footnote. Scoped as a pilot in one or two schools and **scaled down from the team's own
-full-launch estimate**, which the slide states so the two numbers are never confused.
-The total is written down as given and is **not computed from the rows** — silently
-correct arithmetic would imply a precision these figures do not have. The editor says so
-where the rows are edited.
+footnote. The total is written down as given and is **not computed from the rows** —
+silently correct arithmetic would imply a precision these figures do not have. The editor
+says so where the rows are edited. The figures are pilot figures, scaled down from the
+team's own full-launch estimate; **the title is the only thing on the slide that says so
+now**, and the presenter notes carry the rest.
+
+### What came off these two slides, and where it went
+
+A round of edits on 18 December removed three disclosure lines: the business case's
+caveat naming what is not modelled, and the roadmap's scope and full-launch-comparison
+lines. The markup bound to them was left behind and rendered as empty boxes, so it was
+removed with them, and slide 12 dropped from three steps to two.
+
+**None of that information is gone — it moved into the presenter notes**, which now tell
+the presenter to say it rather than point at it. That is a real trade: a line on a slide
+is read by everyone in the room, and a line in the notes is only said if the presenter
+says it. Slide 11's note opens by stating that nothing on the slide concedes anything, so
+the presenter has to. If the room is one where the limits need to be on the record,
+restoring `business.caveat`, `roadmap.scope` and `roadmap.fullLaunch` to the seed and
+their elements to the markup is the shortest route back; both are in the history.
 
 **The product became section 04's neighbour, not its own.** Slides 07–10 are section 03;
 the business case and the roadmap are section 04.
@@ -642,9 +657,12 @@ The deck does not cross-fade between pictures of things. A single set of persist
 in the page for its whole duration and is repositioned per slide, which is what produces the
 PowerPoint Morph / Keynote Magic Move behaviour:
 
-- **~1,200 canvas particles** — free drift → a structured workforce → **the stream through the
-  shared system on 02** → compression into channels → six clusters → ambient margins → **the
-  stream back out through four teachers on 10**.
+- **~1,200 canvas particles** — free drift on 01 → a structured workforce → **the stream through
+  the shared system on 02** → compression into channels on 04 → **the stream back out through
+  four teachers on 10**. The field is now drawn on **four slides only — 01, 02, 04 and 10** —
+  the ones where the dots are the argument. Everywhere else its alpha target is 0, which fades
+  it out rather than stopping it, so the layouts and modes are all still there and a slide can
+  be switched back on by restoring its alpha in `fieldPlan`.
 - **Six "actor" elements** — one per AI system. They are, in turn: the endpoints of the six
   pathways on slide 04, the hexagonal ring of systems on 05, the response panels on 06, the matrix
   column headers on 07, and the chart's colour key on 08.

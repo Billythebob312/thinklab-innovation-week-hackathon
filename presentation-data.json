@@ -12,9 +12,9 @@
       "Peng"
     ],
     "affiliations": [
-      "University of Surrey",
+      "Singapore Institute of Technology",
       "Liverpool John Moores University",
-      "Singapore Institute of Technology"
+      "University of Surrey"
     ],
     "eventLine1": "University of Cambridge",
     "eventLine2": "ThinkLab Innovation Week & Hackathon 2026",
@@ -64,7 +64,7 @@
   "models": [
     {
       "id": "m1",
-      "name": "Grok 4.7",
+      "name": "Grok",
       "version": null,
       "response": null,
       "keywords": [],
@@ -84,7 +84,7 @@
     },
     {
       "id": "m3",
-      "name": "Claude Opus 5",
+      "name": "Claude",
       "version": null,
       "response": null,
       "keywords": [],
@@ -394,13 +394,10 @@
         "h": "Why that is the point",
         "b": "Everything this paper identifies comes back to people taking the shortest path that works. Free at the point of use makes this the shortest path, instead of asking anyone to care more."
       }
-    ],
-    "caveat": "Licence terms, per-seat pricing and the procurement route are not modelled yet."
+    ]
   },
   "roadmap": {
     "note": "Every figure below is an estimate. Nothing here has been quoted, costed with a supplier, or committed to.",
-    "scope": "Scoped as a pilot — one or two partner schools, run as a testbed rather than a deployment.",
-    "fullLaunch": "Scaled down from the team's own full-launch estimate of 32–50 weeks and £35,000–£70,000.",
     "phases": [
       {
         "n": "01",
@@ -434,7 +431,7 @@
       },
       {
         "n": "06",
-        "milestone": "Pilot report and the case for scaling",
+        "milestone": "Pilot launch",
         "weeks": "3–5 weeks",
         "cost": "£1,500–£3,000"
       }

@@ -249,9 +249,9 @@ h1,h2,h3{ margin:0; font-weight:300; letter-spacing:-.02em; line-height:1.02; }
 .actor.as-dot::before{ opacity:0; }
 
 .actor .face-node{ padding:14px 18px; place-items:center; }
-/* balance keeps a trailing version number company: "Claude Opus 5" breaks as
-   "Claude / Opus 5" rather than stranding the 5 on a line of its own. Browsers
-   without it simply wrap as before, so no name depends on it to fit. */
+/* The six names are single words now, so nothing here wraps. balance is kept
+   for the next longer name someone types into the editor: it breaks a name
+   evenly rather than stranding a trailing version number on its own line. */
 .actor .face-node .nm{ font-size:26px; font-weight:400; letter-spacing:-.01em; color:var(--ink);
   text-wrap:balance; }
 .actor .face-node .vs{ font-family:var(--mono); font-size:13px; letter-spacing:.14em; color:var(--ink-2); margin-top:8px; text-transform:uppercase; }
@@ -1303,7 +1303,6 @@ body.proto-live #morph{ z-index:5; }
   letter-spacing:-.01em; }
 .bp p{ margin:0; font-size:17px; line-height:1.55; color:var(--ink-2); }
 #s11 .takeaway{ left:150px; top:760px; width:1620px; }
-#s11 .bcav{ left:150px; top:890px; width:1620px; font-size:14.5px; color:var(--ink-3); }
 
 /* The roadmap. Every figure is an estimate and the slide says so above the
    table, not in a footnote nobody reads. */
@@ -1322,9 +1321,6 @@ body.proto-live #morph{ z-index:5; }
 .rm tr.tot td{ border-bottom:none; border-top:2px solid rgba(var(--ink-rgb),.5);
   padding-top:17px; color:var(--ink); font-weight:600; }
 .rm tr.tot td.ph{ color:var(--ink); }
-#s12 .rmfoot{ left:150px; top:826px; width:1620px; display:flex; gap:34px;
-  font-size:15.5px; line-height:1.5; color:var(--ink-3); }
-#s12 .rmfoot span:first-child{ color:var(--ink-2); }
 
 /* ── 06 · PRESENTATION CHROME ────────────────────────────────────────────── */
 #chrome .section-ind{
@@ -1931,10 +1927,10 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
         "h": "Why that is the point",
         "b": "Everything this paper identifies comes back to people taking the shortest path that works. Free at the point of use makes this the shortest path, instead of asking anyone to care more."
       }
-    ],
+    ]
   },
   "roadmap": {
-    "note": "Every figure below is an estimate. Nothing here has been quoted, costed with a supplier, or committed to."
+    "note": "Every figure below is an estimate. Nothing here has been quoted, costed with a supplier, or committed to.",
     "phases": [
       {
         "n": "01",
@@ -2150,7 +2146,7 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
            its own, so nothing is deleted but little is narrated. -->
       <section class="slide" id="s6" data-slide="6">
         <div class="kicker" data-step="1">Section 02 · What came back</div>
-        <h2 class="slide-title" data-step="1" style="--i:1"> <em>Similarities &amp; Differences</em></h2>
+        <h2 class="slide-title" data-step="1" style="--i:1"><em>Similarities &amp; Differences</em></h2>
         <p class="slide-sub" data-step="1" style="--i:2">Six systems · thirteen questions · 78 answers.</p>
 
         <figure class="bigfig left" data-step="2">
@@ -2329,9 +2325,9 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
         <h2 class="slide-title one" data-step="1" style="--i:1">The institution pays. The <em>end user</em> does not.</h2>
 
         <div class="roles" data-step="2">
-          <article class="role"><div class="rk">Field</div><div class="rv" data-bind="business.field"></div></article>
-          <article class="role"><div class="rk">Customer</div><div class="rv" data-bind="business.customer"></div></article>
-          <article class="role"><div class="rk">End user</div><div class="rv" data-bind="business.endUser"></div></article>
+          <article class="role"><div class="rk">Example field</div><div class="rv" data-bind="business.field"></div></article>
+          <article class="role"><div class="rk">Example customer</div><div class="rv" data-bind="business.customer"></div></article>
+          <article class="role"><div class="rk">Example end user</div><div class="rv" data-bind="business.endUser"></div></article>
         </div>
 
         <div class="bwhy" data-step="3" id="biz-points"></div>
@@ -2339,7 +2335,6 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
         <div class="takeaway named" data-step="4">Free at the point of use is
           <em>almost no barrier to entry</em> — which is the only thing that has ever
           moved anyone off the shortest path.</div>
-        <div class="bcav" data-step="4" style="--i:1" data-bind="business.caveat"></div>
       </section>
 
       <!-- ── 12 · Product roadmap ───────────────────────────────────────── -->
@@ -2354,10 +2349,6 @@ body.reduced-motion #hub .ring, body.reduced-motion .prompt-card .ptext .caret{ 
           <tbody id="rm-body"></tbody>
         </table>
 
-        <div class="rmfoot" data-step="3">
-          <span data-bind="roadmap.scope"></span>
-          <span data-bind="roadmap.fullLaunch"></span>
-        </div>
       </section>
 
     </div>
@@ -3754,24 +3745,26 @@ function applyScene(slide, step){
           hub:{x:GEO.sysbox.cx, y:GEO.sysbox.cy, r:200} },
     /* The diagram is dense, so the field is held well back and parked off to
        one side, clear of both tracks. */
-    3 : { mode:'converge', alpha:.26, link:0, hub:{x:960,y:1040,r:40} },
+    /* Off from here on except where the dots are the argument: slides 01,
+       02, 04 and 10. Everywhere else they were noise over the content. */
+    3 : { mode:'converge', alpha:0,   link:0, hub:{x:960,y:1040,r:40} },
     4 : { mode:'funnel',    alpha:.9,   link:.55, hub:{x:1480,y:540,r:135} },
-    5 : { mode:'six',       alpha:.42,  link:0,   hub:{x:GEO.ring.cx,y:GEO.ring.cy,r:60} },
-    6 : { mode:'ambient',   alpha:.26,  link:0,   hub:{x:960,y:540,r:60} },
-    7 : { mode:'ambient',   alpha:.26,  link:0,   hub:{x:960,y:540,r:60} },
+    5 : { mode:'six',       alpha:0,    link:0,   hub:{x:GEO.ring.cx,y:GEO.ring.cy,r:60} },
+    6 : { mode:'ambient',   alpha:0,    link:0,   hub:{x:960,y:540,r:60} },
+    7 : { mode:'ambient',   alpha:0,    link:0,   hub:{x:960,y:540,r:60} },
     /* The paper-themed literature slide releases the field entirely, which used
        to happen on the interpretation slide that followed it. */
-    8 : { mode:'disperse',  alpha:.5,   link:0,   hub:{x:960,y:540,r:60} },
+    8 : { mode:'disperse',  alpha:0,    link:0,   hub:{x:960,y:540,r:60} },
     /* Held low behind the device: the field is the backdrop here, not the
        subject, and it must not compete with a screen the audience is reading. */
-    9 : { mode:'ambient',   alpha:.2,   link:0,   hub:{x:GEO.phone.cx,y:GEO.phone.cy,r:80} },
+    9 : { mode:'ambient',   alpha:0,    link:0,   hub:{x:GEO.phone.cx,y:GEO.phone.cy,r:80} },
     /* Slide 10 is the one place the field argues rather than decorates: from
        step 4 it runs slide 02's stream in reverse. The other two are reading
        slides and the field is a wash behind the text. */
-    10: { mode: st>=4 ? 'restore' : 'ambient', alpha: st>=4 ? 1 : .26, link:0,
+    10: { mode: st>=4 ? 'restore' : 'ambient', alpha: st>=4 ? 1 : 0, link:0,
           hub:{x:REGAIN.cx, y:REGAIN.cy, r:60} },
-    11: { mode:'disperse',  alpha:.42,  link:0,   hub:{x:960,y:540,r:60} },
-    12: { mode:'ambient',   alpha:.18,  link:0,   hub:{x:960,y:540,r:60} }
+    11: { mode:'disperse',  alpha:0,    link:0,   hub:{x:960,y:540,r:60} },
+    12: { mode:'ambient',   alpha:0,    link:0,   hub:{x:960,y:540,r:60} }
   }[S];
   if(DATA.visibility.showParticles === false) fieldPlan.alpha = 0;
   field.hub = fieldPlan.hub;
@@ -3987,7 +3980,7 @@ const SLIDES = [
   { n:9,  section:3, nav:'Proposed product',           steps:()=>5 },
   { n:10, section:3, nav:'Why it works',               steps:()=>5 },
   { n:11, section:4, nav:'Business case',              steps:()=>4 },
-  { n:12, section:4, nav:'Product roadmap',            steps:()=>3 }
+  { n:12, section:4, nav:'Product roadmap',            steps:()=>2 }
 ];
 const SECTIONS = { 1:'Introduction', 2:'Findings and Literature', 3:'Proposed Product',
                    4:'Business Case' };
@@ -4496,21 +4489,22 @@ const DEFAULT_NOTES = {
       next:'Having said why it works, say who pays for it.' },
 
   11:{ duration:'55–70 seconds',
-      points:['Three roles, and the point is that two of them are different people: the field is education, the customer is the institution, the end user is the student.',
+      points:['Three roles, and the point is that two of them are different people: the customer is the institution, the end user is the student.',
+              'The cards say *example* field, customer and end user, and they mean it. Education is the one we have worked through; the structure is the claim, not the market.',
               'The school pays. The student does not. Say it as plainly as the title does.',
               'Then the three reasons in order — what the institution is buying, why the student opens it, and why free at the point of use is the whole argument rather than a pricing detail.',
               'Tie it back: every problem in this paper comes back to people taking the shortest path that works. This does not ask anyone to care more. It makes the good path the short one.',
-              'Concede the caveat on the slide before anyone raises it: licence terms, per-seat pricing and the procurement route are not modelled. Schools’ procurement is slow and that is a real risk to the model, not a detail.'],
-      visual:'Three cards name the field, the customer and the end user, then three columns beneath give the reason each party moves. The takeaway and the caveat arrive together, so the claim and its limit are read at the same time.',
+              'Nothing on the slide concedes anything now, so you have to: licence terms, per-seat pricing and the procurement route are not modelled. Schools’ procurement is slow, and that is a real risk to the model rather than a detail. Say it before you are asked.'],
+      visual:'Three cards name an example field, customer and end user, then three columns beneath give the reason each party moves, and the takeaway closes it. The particle field is off from here: this slide is read, not watched.',
       next:'Close on what it would take to find out — the pilot.' },
 
   12:{ duration:'50–65 seconds',
       points:['Open by saying the figures are estimates. All of them. Nothing has been quoted or costed with a supplier, and the slide says so above the table rather than in a footnote.',
-              'Say what it is scoped as: a pilot in one or two partner schools, a testbed rather than a deployment. That is why it is smaller than the figure in the white paper draft.',
+              'The title is doing the scoping now — a pilot, not a launch — and nothing under the table repeats it. Say it out loud: one or two partner schools, a testbed rather than a deployment, which is why these figures are smaller than the ones in the white paper draft.',
               'Walk the six phases quickly. The weight is in phase 01 — the software — and in phase 03, where a teacher’s own materials become their assistant. Phases 04 and 05 are where the educators and the students tell us it does not work.',
               'The total is 26–40 weeks and £22,500–£43,500, scaled down from the team’s own full-launch estimate of 32–50 weeks and £35,000–£70,000.',
               'If asked how the figures were reached: say honestly that they are the team’s estimate, not a costing. The number that matters is the shape — most of the money is building the thing, and most of the time is finding out whether teachers will actually feed it.'],
-      visual:'One table, nothing else. The estimate warning sits above it rather than under it, and the total is set off by a rule so the eye lands there last.',
+      visual:'One table, nothing else, on a still background. The estimate warning sits above it rather than under it, and the total is set off by a rule so the eye lands there last.',
       next:'Thank the room and take questions.' }
 };
 
@@ -4780,15 +4774,12 @@ function buildEditor(){
         ${field_('Heading','business.points.'+i+'.h')}
         ${field_('Body','business.points.'+i+'.b',{area:1,rows:3})}</div>`;
     });
-    h += field_('Business case — what is not modelled','business.caveat',{area:1,rows:2});
     h += `<div class="fgroup"><div class="hint"><b>Every roadmap figure is an estimate.</b>
       Nothing has been quoted or costed with a supplier. The total is written down as the team
       gave it and is not computed from the rows, so if you change a row, change the total too
       &mdash; the deck will not do it for you, and silently correct arithmetic would be a worse
       lie than an open estimate.</div></div>`;
     h += field_('Estimate warning','roadmap.note',{area:1,rows:2});
-    h += field_('Scope','roadmap.scope',{area:1,rows:2});
-    h += field_('What it was scaled down from','roadmap.fullLaunch',{area:1,rows:2});
     (DATA.roadmap && DATA.roadmap.phases || []).forEach((p,i) => {
       h += `<div class="ed-card"><div class="ch"><span class="cn">Phase ${esc(p.n||i+1)}</span></div>
         ${field_('Milestone','roadmap.phases.'+i+'.milestone')}
